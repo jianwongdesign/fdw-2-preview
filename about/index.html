@@ -8,7 +8,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.13.1
+Version: 0.13.2
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -21,6 +21,7 @@ License: GNU General Public License v2 or later
   font-display: swap;
 }
 :root, .editor-styles-wrapper {
+  --masthead-height: 88px;
   --paper: #faf9f5;
   --ink: #142b4d;
   --blue: #194185;
@@ -55,7 +56,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline: 3px solid 
 .wrap { width: min(90%,87rem); margin-inline: auto; }
 section[id] { scroll-margin-top: 20px; }
 .wp-site-blocks > * { margin-block-start: 0; }
-.masthead { display: flex; align-items: center; gap: clamp(18px,3.4vw,54px); min-height: 88px; border-bottom: 1px solid var(--rule); }
+.masthead { display: flex; align-items: center; gap: clamp(18px,3.4vw,54px); min-height: var(--masthead-height); border-bottom: 1px solid var(--rule); }
 .brand-logo { width: 149px; flex: none; }
 .brand-logo a,.brand-logo img { width: 100%; display: block; }
 .main-nav { margin-left: auto; }
@@ -175,7 +176,8 @@ section[id] { scroll-margin-top: 20px; }
   .contact-info { gap: 8px 14px; }
 }
 @media (max-width: 980px) {
-  .masthead { min-height: 75px; gap: 10px; }
+  :root, .editor-styles-wrapper { --masthead-height: 75px; }
+  .masthead { gap: 10px; }
   .brand-logo { width: 111px; }
   .masthead > .wp-block-buttons { margin-left: auto; }
   .nav-cta .wp-block-button__link { padding: 9px 13px; min-height: 42px; font-size: .86rem; gap: 8px; }
@@ -320,21 +322,21 @@ footer:has(.whatsapp-float) .foot { padding-right: calc(62px + env(safe-area-ins
 /* Photographic opening and editorial typography on the homepage. */
 
 .story-cover {
-  width: min(96%, 90rem); margin: 10px auto 0; display: grid; align-items: end;
+  width: 100%; margin: 0; display: grid; align-items: center;
   position: relative; isolation: isolate; color: #fff; background: #1b302e;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100vh - var(--masthead-height) - var(--wp-admin--admin-bar--height, 0px));
+  min-height: calc(100dvh - var(--masthead-height) - var(--wp-admin--admin-bar--height, 0px));
 }
-.story-cover-photo { position: absolute; inset: 0; z-index: -2; margin: 0; }
-.story-cover-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.story-cover-photo { position: absolute; inset: 0 0 0 32%; z-index: -2; margin: 0; }
+.story-cover-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .story-cover::after { content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg,rgba(12,26,29,.87),rgba(12,26,29,.64) 28%,transparent 67%),linear-gradient(0deg,rgba(12,26,29,.48),transparent 48%); }
-.story-cover-type { min-width: 0; padding: clamp(32px,5.4vw,86px); }
+  background: linear-gradient(90deg,#1b302e 32%,rgba(27,48,46,.91) 40%,rgba(27,48,46,.34) 53%,transparent 68%); }
+.story-cover-type { min-width: 0; padding: clamp(24px,4vh,48px) 5%; padding-inline-start: max(5%,calc((100% - 78rem) / 2)); }
 .story-cover-type h1,.story-service h2,.story-guide-band h2,.home-review blockquote p {
   font-family: var(--sans); font-weight: 550; letter-spacing: -.032em;
 }
-.story-cover-type h1 { font-size: clamp(3.7rem,7.4vw,7.1rem); line-height: .94; color: #fff; }
-.story-cover-type > p { max-width: 34ch; margin-top: 20px; font-size: clamp(1rem,1.3vw,1.2rem); }
+.story-cover-type h1 { font-size: clamp(2.8rem,5.8vw,6.1rem); line-height: .94; color: #fff; }
+.story-cover-type > p { max-width: min(34ch,40vw); margin-top: 20px; font-size: clamp(1rem,1.3vw,1.2rem); }
 .story-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 25px; }
 .story-actions .wp-block-button__link { color: #142b4d; background: #fff9eb; }
 .story-actions > p a { display: inline-flex; align-items: center; min-height: 44px; color: white; }
@@ -361,27 +363,21 @@ footer:has(.whatsapp-float) .foot { padding-right: calc(62px + env(safe-area-ins
 .story-guide-band .chapter { width: min(90%,74rem); }
 .home-visit { margin-block: clamp(38px,5.4vw,88px); }
 @media (max-width: 700px) {
-  .story-cover { width: 100%; margin-top: 0; }
-  .story-cover-photo img { object-position: 53% 28%; }
-  .story-cover::after { background: linear-gradient(0deg,rgba(12,26,29,.97),rgba(12,26,29,.84) 29%,rgba(12,26,29,.35) 53%,transparent 75%); }
-  .story-cover-type { padding: 24px 6% 30px; }
-  .story-cover-type h1 { font-size: clamp(3.25rem,12vw,5rem); }
-  .story-cover-type > p { margin-top: 14px; }
-  .story-actions { margin-top: 16px; gap: 4px 18px; padding-right: 28px; }
+  .story-cover { grid-template-rows: minmax(9rem,1fr) auto; }
+  .story-cover-photo { position: relative; inset: auto; align-self: stretch; }
+  .story-cover::after { content: none; }
+  .story-cover-type { padding: 22px 6% 26px; }
+  .story-cover-type h1 { font-size: clamp(2.5rem,10vw,4.4rem); }
+  .story-cover-type > p { max-width: 34ch; margin-top: 12px; }
+  .story-actions { margin-top: 14px; gap: 4px 18px; }
   .story-origins .origins { grid-template-columns: minmax(0,1fr); gap: 15px; }
   .story-origins .origin-list { display: flex; flex-wrap: wrap; gap: 10px 18px; }
 }
-@media (min-width: 1050px) {
-  .story-cover-photo { left: 24%; }
-  .story-cover::after { background: linear-gradient(90deg,#1b302e 0%,#1b302e 24%,rgba(27,48,46,.91) 31%,rgba(27,48,46,.26) 54%,transparent 70%),linear-gradient(0deg,rgba(12,26,29,.25),transparent 50%); }
-  .story-cover-type h1 { font-size: clamp(4.6rem,6.35vw,6.35rem); }
+@media (min-width: 701px) and (max-height: 480px) {
+  .story-cover-type { padding-block: 12px; }
+  .story-cover-type h1 { font-size: clamp(2.5rem,9vh,4rem); }
+  .story-cover-type > p,.story-actions { margin-top: 8px; }
 }
-@media (max-width: 700px) {
-  .story-cover-photo { bottom: 30%; }
-  .story-cover-photo img { object-position: 50% 40%; }
-  .story-cover::after { background: linear-gradient(0deg,#1b302e 0%,#1b302e 30%,rgba(27,48,46,.78) 43%,transparent 64%); }
-}
-
 
 button,input,select,textarea { font-family: inherit; }
 .story-gallery { display: grid; }
