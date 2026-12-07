@@ -8,7 +8,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.13.2
+Version: 0.13.3
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -321,11 +321,15 @@ footer:has(.whatsapp-float) .foot { padding-right: calc(62px + env(safe-area-ins
 
 /* Photographic opening and editorial typography on the homepage. */
 
+.home-opening {
+  display: grid;
+  grid-template-rows: minmax(min-content,1fr) auto;
+  min-height: calc(100vh - var(--masthead-height) - var(--wp-admin--admin-bar--height, 0px));
+  min-height: calc(100dvh - var(--masthead-height) - var(--wp-admin--admin-bar--height, 0px));
+}
 .story-cover {
   width: 100%; margin: 0; display: grid; align-items: center;
   position: relative; isolation: isolate; color: #fff; background: #1b302e;
-  min-height: calc(100vh - var(--masthead-height) - var(--wp-admin--admin-bar--height, 0px));
-  min-height: calc(100dvh - var(--masthead-height) - var(--wp-admin--admin-bar--height, 0px));
 }
 .story-cover-photo { position: absolute; inset: 0 0 0 32%; z-index: -2; margin: 0; }
 .story-cover-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
@@ -363,6 +367,8 @@ footer:has(.whatsapp-float) .foot { padding-right: calc(62px + env(safe-area-ins
 .story-guide-band .chapter { width: min(90%,74rem); }
 .home-visit { margin-block: clamp(38px,5.4vw,88px); }
 @media (max-width: 700px) {
+  .home-opening { display: block; min-height: 0; }
+  .home-opening .story-cover { min-height: min(68svh,36rem); }
   .story-cover { grid-template-rows: minmax(9rem,1fr) auto; }
   .story-cover-photo { position: relative; inset: auto; align-self: stretch; }
   .story-cover::after { content: none; }
@@ -415,6 +421,16 @@ button,input,select,textarea { font-family: inherit; }
   .record-fact { padding-left: 0; border: 0; }
 }
 @media (max-width: 380px) { .agency-record { grid-template-columns: minmax(0,1fr); } }
+
+@media (min-width: 701px) {
+  .home-opening .agency-record { padding-block: clamp(16px,2.5vh,40px); }
+  .home-opening .origins { padding-block: clamp(12px,1.8vh,24px); }
+}
+@media (min-width: 701px) and (max-height: 800px) {
+  .home-opening .story-cover-type { padding-block: 12px; }
+  .home-opening .story-cover-type h1 { font-size: clamp(2.8rem,min(5.8vw,9vh),5rem); }
+  .home-opening .story-actions,.home-opening .story-cover-type > p { margin-top: 12px; }
+}
 </style>
 </head>
 <body>
