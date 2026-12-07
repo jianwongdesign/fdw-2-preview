@@ -8,7 +8,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.12.0
+Version: 0.13.0
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -389,26 +389,35 @@ button,input,select,textarea { font-family: inherit; }
 .story-gallery > figure:first-child { z-index: 1; }
 .story-gallery > figure[hidden] { display: none; }
 .story-cover[data-gallery] { touch-action: pan-y pinch-zoom; }
-.story-gallery-controls {
-  position: absolute; top: clamp(14px,2vw,28px); right: clamp(14px,2vw,28px);
-  display: flex; align-items: center; color: white; background: #172d30;
-  border: 1px solid rgb(255 255 255 / 55%); border-radius: 4px;
+.gallery-playback {
+  position: absolute; top: 14px; right: 14px; display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; cursor: pointer; border-radius: 50%;
+  color: white; background: #172d30; border: 1px solid rgb(255 255 255 / 55%);
 }
-.story-gallery-controls button {
-  display: grid; place-items: center; width: 44px; height: 44px;
-  padding: 0; background: transparent; border: 0; color: inherit; cursor: pointer;
+.gallery-playback::before { content: ''; width: 8px; height: 12px; border-inline: 3px solid currentColor; }
+.gallery-playback[data-paused="true"]::before { width: 0; height: 0; border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .story-cover[data-gallery] .story-gallery > figure:not([hidden]) { animation: reveal-hero-photo .5s ease-out; }
+  @keyframes reveal-hero-photo { from { opacity: .45; } to { opacity: 1; } }
 }
-.story-gallery-controls button:hover { background: #345150; }
-.story-gallery-controls button:focus-visible { outline: 3px solid white; outline-offset: -4px; }
-.story-gallery-controls button::before {
-  content: ''; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(135deg);
-}
-.story-gallery-controls button:last-child::before { transform: rotate(-45deg); }
-.story-gallery-controls span { font-size: .82rem; font-variant-numeric: tabular-nums; padding-inline: 3px; }
-.story-gallery-controls .gallery-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
 .editor-styles-wrapper .story-gallery { position: static; display: flex; gap: 6px; z-index: auto; }
 .editor-styles-wrapper .story-gallery > figure { flex: 1; }
 .editor-styles-wrapper .story-gallery img { position: static; height: auto; }
+
+.agency-record { width: min(90%,78rem); display: grid; grid-template-columns: minmax(0,1.2fr) repeat(2,minmax(0,1fr)); gap: clamp(20px,4vw,64px); padding-block: clamp(30px,4vw,58px); border-bottom: 1px solid var(--rule); }
+.record-intro h2 { font-size: clamp(1.65rem,2.4vw,2.5rem); }
+.record-intro p,.record-fact p:last-child { max-width: 36ch; margin-top: 9px; }
+.record-intro a { display: inline-block; color: var(--blue); }
+.record-fact { padding-left: clamp(16px,2.5vw,40px); border-left: 1px solid var(--rule); }
+.record-number { color: var(--blue); font-size: clamp(2.5rem,4vw,4rem); font-weight: 550; letter-spacing: -.04em; line-height: 1; }
+.record-fact h3 { margin-top: 10px; font-size: 1.05rem; letter-spacing: -.015em; }
+.record-fact p:last-child { font-size: .93rem; }
+@media (max-width: 760px) {
+  .agency-record { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .record-intro { grid-column: 1/-1; }
+  .record-fact { padding-left: 0; border: 0; }
+}
+@media (max-width: 380px) { .agency-record { grid-template-columns: minmax(0,1fr); } }
 </style>
 </head>
 <body>
