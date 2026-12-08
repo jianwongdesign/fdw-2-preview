@@ -15,7 +15,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.15.2
+Version: 0.16.0
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -607,6 +607,63 @@ button,input,select,textarea { font-family: inherit; }
   .agency-location { margin: 0 10px 0 0; }
   .agency-introduction { padding-top: 5px; }
 }
+
+.story-origins .agency-record {
+  gap: clamp(12px,1.6vw,24px);
+  align-items: stretch;
+  border: 0;
+}
+.agency-record .record-intro { align-self: center; padding-right: 12px; }
+.agency-record .record-fact {
+  --fact-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzA0NzdjIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTYgMy41IDI2IDd2N2MwIDYuMi00LjEgMTAuOC0xMCAxNC01LjktMy4yLTEwLTcuOC0xMC0xNFY3eiIvPjxwYXRoIGQ9Im0xMS43IDE1LjQgMy4xIDMuMiA1LjktNi41Ii8+PC9zdmc+Cg==");
+  display: grid; align-content: start; align-items: center;
+  grid-template-columns: auto 1fr; column-gap: 12px;
+  padding: clamp(12px,1.4vw,22px); border: 0; border-radius: 6px 26px 6px 6px;
+  background: #f2eaf4; color: #493754;
+}
+.agency-record .record-placements { --fact-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzE1ZDg2IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJtMy41IDE0LjMgMTIuNS0xMCAxMi41IDEwTTcuMiAxMi40djE0aDE3LjZ2LTE0Ii8+PHBhdGggZD0iTTE2IDIyLjVzLTUuMS0zLTUuMS01LjdjMC0yLjUgMy4zLTMuMyA1LjEtLjkgMS44LTIuNCA1LjEtMS42IDUuMS45IDAgMi43LTUuMSA1LjctNS4xIDUuN1oiLz48L3N2Zz4K"); background: #e9f0f8; color: #314e6d; }
+.agency-record .record-fact::before {
+  content: ''; grid-area: 1/1; width: 36px; height: 36px; border-radius: 50%;
+  background: #fffaf9 var(--fact-icon) center/25px no-repeat;
+}
+.agency-record .record-number { grid-area: 1/2; font-size: clamp(2.1rem,3.4vw,3.55rem); font-weight: 720; }
+.agency-record .record-fact h3,.agency-record .record-fact p:last-child { grid-column: 1/-1; }
+.agency-record .record-fact h3 { margin-top: 5px; }
+.agency-record .record-fact p:last-child { margin-top: 3px; line-height: 1.35; }
+.story-origins .origins {
+  border-top: 1px solid var(--rule); border-bottom: 0;
+  grid-template-columns: minmax(200px,.85fr) minmax(0,2fr);
+}
+.story-origins .origins.has-country-strip { grid-template-columns: minmax(200px,.85fr) minmax(0,2fr) auto; gap: clamp(12px,2.4vw,36px); }
+.country-window { min-width: 0; overflow: clip; }
+.country-strip { display: flex; }
+.story-origins .country-strip .origin-list {
+  display: flex; flex: 0 0 auto; min-width: 100%; align-items: center; justify-content: space-around;
+  gap: 0; flex-wrap: nowrap; animation: country-scroll 32s linear infinite;
+}
+@keyframes country-scroll { to { transform: translateX(-100%); } }
+.story-origins .country-strip .origin-entry { padding-inline: clamp(12px,1.6vw,24px); }
+.story-origins .country-strip .origin-title { flex-wrap: nowrap; white-space: nowrap; }
+.country-window:hover .origin-list { animation-play-state: paused; }
+.country-toggle { width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid #bcb0c5; background: #f6f0f7; color: #624475; cursor: pointer; }
+.country-toggle::before { content: ''; width: 5px; height: 12px; border-inline: 3px solid currentColor; box-sizing: content-box; }
+.country-toggle[aria-pressed=true]::before { width: 0; height: 0; border: solid transparent; border-width: 6px 0 6px 9px; border-left-color: currentColor; }
+.country-toggle[hidden] { display: none; }
+.origins:is(.countries-still,:has(.country-window a:focus-visible)) .country-strip .origin-list { animation: none; min-width: 0; width: 100%; flex-wrap: wrap; justify-content: flex-start; row-gap: 6px; }
+.origins:is(.countries-still,:has(.country-window a:focus-visible)) .country-strip .country-copy { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .story-origins .country-strip .origin-list { animation: none; }
+}
+@media (max-width: 760px) {
+  .story-origins .origins,.story-origins .origins.has-country-strip { grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+  .has-country-strip .country-window { grid-column: 1/-1; grid-row: 2; padding-block: 5px; }
+  .has-country-strip .country-toggle { grid-area: 1/2; }
+  .story-origins .origins:not(.has-country-strip) .origin-list { grid-column: 1/-1; }
+}
+@media (min-width: 761px) and (max-height: 680px) {
+  .agency-record .record-fact { padding: 8px 15px; }
+  .agency-record .record-number { font-size: 2.25rem; }
+}
 </style>
 </head>
 <body>
@@ -636,21 +693,21 @@ button,input,select,textarea { font-family: inherit; }
 </div>
 </div>
 </section>
-<section class="wp-block-group story-origins">
+<section id="agency-at-a-glance" class="wp-block-group story-origins">
 <div class="wp-block-group agency-record wrap">
 <div class="wp-block-group record-intro">
 <h2 class="wp-block-heading">1.Alpha at a glance</h2>
 <p>Our Bukit Timah agency helps families across Singapore find domestic helpers. <a href="https://agencies.sg/agencies/1-alpha-employment-agency-21c0788/">View our agency record</a></p>
 </div>
-<div class="wp-block-group record-fact">
+<div class="wp-block-group record-fact record-licence">
 <p class="record-number">5 years</p>
 <h3 class="wp-block-heading">As a licensed agency</h3>
-<p>MOM licence 21C0788, issued on 28 November 2021.</p>
+<p>MOM licence 21C0788 · Issued 28 Nov 2021.</p>
 </div>
-<div class="wp-block-group record-fact">
+<div class="wp-block-group record-fact record-placements">
 <p class="record-number">282</p>
 <h3 class="wp-block-heading">Domestic helper placements</h3>
-<p>11 October 2025 to 11 October 2026, according to the MOM Employment Agency Directory.</p>
+<p>11 Oct 2025 – 11 Oct 2026 · MOM Employment Agency Directory.</p>
 </div>
 </div>
 <div class="wp-block-group origins wrap">
@@ -947,6 +1004,43 @@ document.querySelectorAll('.cap-picker').forEach((picker, pickerIndex) => {
     }
     desktop.addEventListener('change', adapt);
     adapt();
+});
+
+document.querySelectorAll('.story-origins .origins').forEach(section => {
+    const list = section.querySelector('.origin-list');
+    if (!list || list.querySelectorAll('a').length < 2) return;
+    const viewport = document.createElement('div');
+    viewport.className = 'country-window';
+    const strip = document.createElement('div');
+    strip.className = 'country-strip';
+    const copy = list.cloneNode(true);
+    copy.classList.add('country-copy');
+    copy.setAttribute('aria-hidden', 'true');
+    copy.removeAttribute('id');
+    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
+    list.before(viewport);
+    viewport.append(strip);
+    strip.append(list, copy);
+    const toggle = document.createElement('button');
+    toggle.className = 'country-toggle';
+    toggle.type = 'button';
+    toggle.setAttribute('aria-label', 'Pause country scrolling');
+    section.append(toggle);
+    section.classList.add('has-country-strip');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = false;
+    function update() {
+        section.classList.toggle('countries-still', paused || motion.matches);
+        toggle.hidden = motion.matches;
+        toggle.setAttribute('aria-pressed', String(paused));
+    }
+    toggle.addEventListener('click', () => {
+        paused = !paused;
+        update();
+    });
+    motion.addEventListener('change', update);
+    update();
 });
 const oldSections = {"agency":"about\/index.html","services":"services\/index.html","countries":"countries\/index.html","families":"reviews\/index.html","guide":"hiring-guide\/index.html","contact":"contact\/index.html"};
 const target = oldSections[location.hash.slice(1)];
