@@ -15,7 +15,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.15.1
+Version: 0.15.2
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -480,10 +480,10 @@ button,input,select,textarea { font-family: inherit; }
 .home-opening .story-cover-type h1 {
   --hero-type-size: clamp(2.65rem,min(4.85vw,9vh),4.8rem);
   font-family: var(--sans); font-size: calc(1.22 * var(--hero-type-size));
-  font-weight: 440; letter-spacing: -.046em; line-height: 1.01; color: #2f4769;
+  font-weight: 800; letter-spacing: -.045em; line-height: 1.01; color: #2f4769;
 }
-.story-cover-type h1 em { font-size: var(--hero-type-size); color: var(--purple); font-weight: 460; font-style: normal; }
-.home-opening .story-cover-type > p { max-width: 37ch; font-size: clamp(1rem,1.15vw,1.17rem); line-height: 1.55; }
+.story-cover-type h1 em { font-size: var(--hero-type-size); color: #71467f; font-weight: 720; font-style: normal; }
+.home-opening .story-cover-type > p { max-width: 46ch; font-weight: 480; font-size: clamp(1rem,1.15vw,1.17rem); line-height: 1.55; }
 .home-opening .story-cover-photo {
   grid-area: 1 / 2; position: relative; inset: auto; z-index: auto; align-self: stretch;
   margin: 0 0 8px 0; border-radius: clamp(48px,8vw,130px) 20px clamp(48px,8vw,130px) 20px;
@@ -520,6 +520,7 @@ button,input,select,textarea { font-family: inherit; }
   .home-opening .agency-record { padding-block: 8px; }
   .home-opening .origins { padding-block: 6px; }
   .home-opening .story-actions,.home-opening .story-cover-type > p { margin-top: 8px; }
+  .home-opening .story-cover-type > p { max-width: none; line-height: 1.4; }
   .home-opening .story-cover-type h1 { --hero-type-size: clamp(2.6rem,8vh,4rem); }
   .home-opening .gallery-playback { top: 18px; }
 }
@@ -627,7 +628,7 @@ button,input,select,textarea { font-family: inherit; }
 </div>
 <div class="wp-block-group story-cover-type">
 <h1 class="wp-block-heading">A helping hand<br><em>at home.</em></h1>
-<p>Tell us about your family’s routine. Our Bukit Timah team will help you find a domestic helper who fits into life at home.</p>
+<p>From your baby’s morning feed to lunch with Dad, every home has its routines. Our Bukit Timah team helps you shortlist and interview domestic helpers who fit yours.</p>
 <div class="wp-block-group story-actions">
 <div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://wa.me/6588832566">Chat with our team</a></div>
 </div>
