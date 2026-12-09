@@ -15,7 +15,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.18.1
+Version: 0.18.2
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -790,16 +790,31 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
 .banner-captions .story-actions .wp-block-button__link { width: 100%; }
 .banner-captions .story-actions .wp-block-button__link { justify-content: center; text-align: center; gap: 8px; padding-inline: 12px; }
 .banner-controls {
-  grid-area: 2 / 2; justify-self: center; display: flex; align-items: center; gap: 3px;
-  padding: 3px; border: 1px solid #d8cbdc; border-radius: 2rem; background: #fffaf6;
+  grid-area: 2 / 2; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr);
+  gap: clamp(5px,1.1vw,16px); min-width: 0;
 }
-.banner-controls button {
-  min-width: 44px; min-height: 44px; border: 0; border-radius: 2rem; cursor: pointer;
-  background: transparent; color: #55405f; font: 700 .92rem/1 var(--sans); padding: 0 12px;
+.banner-page {
+  display: flex; align-items: center; justify-content: flex-start; gap: clamp(5px,.8vw,12px);
+  min-width: 0; min-height: 48px; padding: 6px 2px 10px; border: 0; border-bottom: 3px solid #d9cfd5;
+  background: transparent; color: #584f60; cursor: pointer; font: 650 clamp(.875rem,1.1vw,1rem)/1.2 var(--sans);
 }
-.banner-controls .banner-arrow { font-size: 1.6rem; padding: 0; }
-.banner-controls button:hover { background: #f0e3f0; }
-.banner-controls button[aria-current=true] { background: #68447d; color: white; }
+.banner-page img { width: clamp(27px,3.2vw,44px); height: clamp(27px,3.2vw,44px); object-fit: cover; border-radius: 10px 3px; }
+.banner-page[aria-current=true] { color: #603b70; border-color: #784a85; font-weight: 800; }
+.banner-page[aria-current=true] img { outline: 2px solid #784a85; outline-offset: 1px; }
+@media (hover: hover) { .banner-page:hover { background: #f3e9ec; color: #603b70; } }
+.banner-transport {
+  position: absolute; z-index: 2; bottom: 12px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; padding: 2px; border: 1px solid #d8cbdc;
+  border-radius: 2rem; background: #fffcf7; box-shadow: 0 2px 8px #30233825;
+}
+.banner-transport .banner-arrow,.home-opening .banner-transport .gallery-playback {
+  display: grid; place-items: center; position: static; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; padding: 0; background: transparent; color: #624375; cursor: pointer;
+}
+.banner-transport .banner-arrow { font: 650 1.6rem/1 var(--sans); }
+.home-opening .banner-transport .gallery-playback { background: #f1e8f1; }
+.banner-transport button:hover { background-color: #e7d9e9; }
+@media (forced-colors: active) { .banner-page[aria-current=true] { border-bottom-color: Highlight; } }
 @container (max-width: 23rem) {
   .home-opening .banner-captions .story-actions { grid-template-columns: minmax(0,10rem) auto; gap: 8px; }
   .home-opening .banner-captions .story-actions a { font-size: .9rem; }
@@ -808,8 +823,7 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
   .home-opening .story-cover:has(.banner-captions) { grid-template-rows: auto auto auto; row-gap: 12px; }
   .home-opening .story-cover-photo { margin-bottom: 0; }
   .banner-captions { grid-area: 3 / 1; margin-top: 3px; }
-  .banner-controls { grid-area: 2 / 1; gap: 0; }
-  .banner-controls .banner-page { padding-inline: 10px; }
+  .banner-controls { grid-area: 2 / 1; }
 }
 .agency-pillars { margin-top: 1.2rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 22px; }
 .agency-pillar { border-top: 2px solid #d6c6db; padding-top: 10px; }
@@ -1142,6 +1156,7 @@ document.querySelectorAll('.story-cover').forEach(cover => {
     playback.addEventListener('keydown', event => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
+        paused = true;
         show(current + (event.key === 'ArrowLeft' ? -1 : 1));
         schedule();
     });
@@ -1187,7 +1202,12 @@ document.querySelectorAll('.story-cover').forEach(cover => {
             button.addEventListener('click', () => selectBanner(current + direction));
             return button;
         }
-        controls.append(arrow(-1, 'Previous banner', '‹'));
+        const transport = document.createElement('div');
+        transport.className = 'banner-transport';
+        transport.setAttribute('role', 'group');
+        transport.setAttribute('aria-label', 'Slideshow controls');
+        transport.append(arrow(-1, 'Previous banner', '‹'), playback, arrow(1, 'Next banner', '›'));
+        gallery.append(transport);
         banners.forEach((banner, index) => {
             const button = document.createElement('button');
             button.type = 'button';
@@ -1195,6 +1215,13 @@ document.querySelectorAll('.story-cover').forEach(cover => {
             button.textContent = topicLabels[banner.id] || String(index + 1);
             const heading = banner.querySelector('h1,h2')?.textContent || 'Homepage banner';
             button.setAttribute('aria-label', button.textContent + ': ' + heading + ', ' + (index + 1) + ' of ' + count);
+            const photo = photos[index % photos.length].querySelector('img');
+            if (photo) {
+                const thumbnail = document.createElement('img');
+                thumbnail.alt = '';
+                thumbnail.src = photo.currentSrc || photo.src;
+                button.prepend(thumbnail);
+            }
             if (banner.id) button.setAttribute('aria-controls', banner.id);
             button.setAttribute('aria-current', String(index === current));
             button.addEventListener('click', () => selectBanner(index));
@@ -1208,7 +1235,6 @@ document.querySelectorAll('.story-cover').forEach(cover => {
             pageButtons.push(button);
             controls.append(button);
         });
-        controls.append(arrow(1, 'Next banner', '›'));
         cover.append(controls);
         cover.addEventListener('focusin', event => {
             if (event.target.closest('.banner-copy')) {
