@@ -15,7 +15,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.17.5
+Version: 0.18.0
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -517,6 +517,11 @@ button,input,select,textarea { font-family: inherit; }
   :is(.questions,.home-cover-links,.cap-option,.agency-profile) summary {
     transition: background-color .18s ease-out, box-shadow .18s ease-out;
   }
+}
+@media (max-width: 360px) {
+  .masthead.wrap { gap: .3rem; }
+  .masthead .brand-logo { width: 5.3rem; }
+  .agency-menu .nav-panel > summary { padding-inline: .35rem; }
 }
 </style>
 </head>
