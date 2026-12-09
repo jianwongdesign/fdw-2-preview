@@ -15,7 +15,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.17.1
+Version: 0.17.5
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -469,7 +469,8 @@ button,input,select,textarea { font-family: inherit; }
 .agency-menu .nav-group > ul { position: absolute; top: 100%; left: -.55rem; min-width: 12rem; }
 .agency-menu .nav-group a,.agency-menu .wp-block-navigation__submenu-container a { display: block; padding: .65rem .8rem; border-radius: 8px; color: #32455d; }
 .agency-menu .nav-group a:hover,.agency-menu .wp-block-navigation__submenu-container a:hover { background: #f3edf5; }
-.agency-menu a.menu-contact,.agency-menu .menu-contact > a { display: inline-flex; align-items: center; min-height: 40px; padding: .45rem .95rem; border-radius: 2rem; color: #fff; background: #654679; }
+.agency-menu a.menu-contact,.agency-menu .menu-contact > a { display: inline-flex; align-items: center; min-height: 40px; padding: .45rem .95rem; border-radius: 2rem; color: #603b70; background: #f4eaf3; }
+.agency-menu a.menu-contact:is(:hover,:focus-visible),.agency-menu .menu-contact > a:is(:hover,:focus-visible) { background: #e9d9eb; }
 @media (max-width:1199px) {
   .masthead .agency-languages { margin-inline-start: auto; }
   .masthead .agency-menu { order: 3; margin: 0; }
@@ -481,6 +482,41 @@ button,input,select,textarea { font-family: inherit; }
   .agency-menu .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none; }
   .agency-menu .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex; padding: 10px; }
   .agency-menu .wp-block-navigation__responsive-container.is-menu-open { background: #fffcf9; }
+}
+
+/* Keep the same targets and spacing while giving each control a visible response. */
+@media (hover: hover) and (pointer: fine) {
+  .agency-menu :is(.wp-block-navigation-submenu__toggle,.nav-group > summary):hover {
+    color: #624173;
+    text-decoration: underline 2px;
+    text-underline-offset: .32em;
+  }
+  :is(main,footer) :is(p,h3) a:not(.family-link a):hover,
+  .route-links a:hover,.agency-menu a:not(.menu-contact,.menu-contact > a):hover {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .32em;
+  }
+  :is(.wp-block-button__link,.family-link a,.whatsapp-float a,.agency-menu .menu-contact > a,
+      .agency-menu a.menu-contact,.cap-tabs button,.country-toggle,.gallery-playback):hover {
+    box-shadow: 0 4px 12px rgb(61 42 77 / 22%);
+    translate: 0 var(--action-lift,0px);
+  }
+  .agency-languages:hover .language-track { box-shadow: 0 0 0 3px #76558429; }
+  :is(.questions,.home-cover-links,.cap-option,.agency-profile) summary:hover {
+    background-color: color-mix(in srgb,currentColor 8%,transparent);
+    box-shadow: inset 0 -2px currentColor;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root { --action-lift: -2px; }
+  :is(.wp-block-button__link,.family-link a,.whatsapp-float a,.menu-contact > a,a.menu-contact,
+      .cap-tabs button,.country-toggle,.gallery-playback,.language-track) {
+    transition: translate .18s ease-out, box-shadow .18s ease-out, background-color .18s ease-out;
+  }
+  :is(.questions,.home-cover-links,.cap-option,.agency-profile) summary {
+    transition: background-color .18s ease-out, box-shadow .18s ease-out;
+  }
 }
 </style>
 </head>
