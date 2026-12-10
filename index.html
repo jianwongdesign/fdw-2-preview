@@ -16,7 +16,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.18.8
+Version: 0.18.9
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -521,6 +521,9 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
   .masthead .brand-logo { width: 5.3rem; }
   .agency-menu .nav-panel > summary { padding-inline: .35rem; }
 }
+
+.google-feedback { max-width: 52rem; padding-block: clamp(28px, 4vw, 52px); }
+.google-feedback .grwidget-embed { margin-block: 18px; }
 /* Locally hosted rounded type for the family-facing homepage. */
 @font-face {
   font-family: Nunito;
@@ -678,10 +681,21 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 .photo-credit { font-size: .72rem; margin-top: 8px; }
 .agency-introduction > p:not(.family-link) { margin-top: 20px; max-width: 45ch; }
 .family-visit.home-visit { display: block; width: 100%; margin: 0; }
-.family-visit .home-review { background: #e4edf8; border-radius: 0; text-align: center; padding: clamp(48px,6vw,96px) 6%; }
-.family-visit .home-review h2 { font-size: 1rem; font-weight: 600; }
-.family-visit .home-review blockquote { max-width: 55rem; margin: 22px auto; }
-.family-visit .home-review blockquote p { max-width: none; font-size: clamp(1.8rem,3.55vw,3.5rem); line-height: 1.16; letter-spacing: -.035em; }
+.family-visit .home-review { padding: clamp(32px, 4vw, 58px) 5%; background: #e4edf8; border-radius: 0; text-align: center; }
+.family-visit .home-review h2 { font: 500 clamp(2rem, 3.2vw, 3rem)/1.1 var(--sans); letter-spacing: -.035em; }
+.featured-reviews {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  max-width: 68rem; margin: 22px auto 14px; text-align: start;
+}
+.review-card {
+  display: grid; grid-template-rows: auto 1fr auto; gap: 14px; margin: 0;
+  padding: clamp(18px, 2vw, 26px); background: #fffdf9; border: 1px solid #ced9e5; border-radius: 14px;
+}
+.review-stars { color: #925a13; font-size: 1rem; letter-spacing: .12em; line-height: 1; }
+.family-visit .review-card blockquote { margin: 0; }
+.family-visit .review-card blockquote p { font: 500 1.0625rem/1.5 var(--sans); color: #31425d; letter-spacing: normal; max-width: none; }
+.review-card figcaption { display: grid; gap: 2px; padding-top: 12px; border-top: 1px solid #dae1e9; color: #344963; }
+.review-card time { color: #526379; font-size: .875rem; }
 .family-visit .home-office { background: var(--paper); border-radius: 0; width: min(90%,78rem); margin: auto; padding: clamp(38px,5vw,78px) 0; }
 @media (min-width: 761px) {
   .family-visit .home-office { display: grid; grid-template-columns: 1fr 1.1fr; column-gap: 7%; align-content: center; }
@@ -885,13 +899,13 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
   .banner-controls button { padding-block: 4px; min-height: 44px; }
   .agency-introduction { min-width: 0; }
   .story-origins .agency-record { padding-block: 32px; gap: 18px; }
-  :is(.agency-pillars,.care-choices,.helper-options) {
+  :is(.agency-pillars,.care-choices,.helper-options,.featured-reviews) {
     display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 89%;
     align-items: stretch; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #baaac0 transparent;
     padding-block: 4px 12px;
   }
-  :is(.agency-pillars,.care-choices,.helper-options) > * { min-width: 0; margin-block: 0; scroll-snap-align: start; }
+  :is(.agency-pillars,.care-choices,.helper-options,.featured-reviews) > * { min-width: 0; margin-block: 0; scroll-snap-align: start; }
   .agency-pillars .agency-pillar,.helper-options > div { padding: 20px; background: #f5edf4; border-radius: 3px 16px 3px 3px; }
   .care-choices .care-row { grid-template-rows: auto 1fr; margin: 0; }
   .care-choices .care-photo { min-height: 0; height: clamp(130px,39vw,220px); }
@@ -920,9 +934,6 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
     visibility: hidden;
   }
 }
-
-.family-visit .grwidget-embed { max-width: 52rem; margin: 24px auto; }
-.family-visit .home-review:has([data-grw-review]) > blockquote { display: none; }
 </style>
 </head>
 <body>
@@ -1131,13 +1142,25 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
 </div>
 <section class="wp-block-group home-visit family-visit">
 <div id="google-reviews" class="wp-block-group home-review">
-<h2 class="wp-block-heading">What families say about 1.Alpha</h2>
-<p><a href="https://social-lightsalmon-rabbit-38.hostingersite.com/#google-reviews">View the live Google reviews on the staging site</a></p>
-
-<blockquote class="wp-block-quote">
-<p>“Angie was sincere and most helpful in sourcing for a helper according to my requirements.”</p>
-<cite>Claudia Ng</cite></blockquote>
-<p><a href="reviews/index.html">More family stories</a> · <a href="https://share.google/cA7vHMlhRLJ0Vrem0">Read reviews on Google</a></p>
+<h2 class="wp-block-heading">Five-star reviews from families</h2>
+<div class="featured-reviews">
+  <figure class="review-card">
+    <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote><p>“Our helper has now been working with my family for 3 months, and we are happy with her performance.”</p></blockquote>
+    <figcaption><strong>Happy N</strong><time datetime="2026-09-11">11 Sep 2026</time></figcaption>
+  </figure>
+  <figure class="review-card">
+    <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote><p>“This is our second time engaging this agency, and the service has been consistently excellent.”</p></blockquote>
+    <figcaption><strong>woo family</strong><time datetime="2026-06-22">22 Jun 2026</time></figcaption>
+  </figure>
+  <figure class="review-card">
+    <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+    <blockquote><p>“Manager Angie was also sharp, experienced and easy to talk to.”</p></blockquote>
+    <figcaption><strong>ivy wang</strong><time datetime="2026-05-18">18 May 2026</time></figcaption>
+  </figure>
+</div>
+<p><a href="reviews/index.html#google-feedback">More family stories</a> · <a href="https://share.google/cA7vHMlhRLJ0Vrem0">Read reviews on Google</a></p>
 </div>
 <div class="wp-block-group home-office">
 <h2 class="wp-block-heading">Visit us in Bukit Timah</h2>
@@ -1469,7 +1492,8 @@ document.querySelectorAll('.home-enquiry').forEach(panel => {
 for (const [selector, label] of [
     ['.agency-pillars', 'Agency values'],
     ['.care-choices', 'Care services'],
-    ['.helper-options', 'Helper options']
+    ['.helper-options', 'Helper options'],
+    ['.featured-reviews', 'Featured reviews']
 ]) {
     document.querySelectorAll(selector).forEach(track => {
         const cards = Array.from(track.children);
@@ -1933,7 +1957,18 @@ window.oneAlphaChinese = {
   "Caregiver Training Grant – 1.Alpha Employment Agency": "看护者培训津贴 | 1.Alpha Employment Agency",
   "Find a domestic helper for your family with 1.Alpha in Bukit Timah. Explore infant care, elderly care, transfer helpers and caregiver training in Singapore.": "1.Alpha 位于武吉知马，为新加坡家庭介绍女佣。了解婴儿照护、长者照护、转雇女佣及看护者培训服务。",
   "Please enter your enquiry.": "请输入咨询内容。",
-  "Map of Bukit Timah Shopping Centre, 170 Upper Bukit Timah Road": "武吉知马购物中心地图，地址为武吉知马上段 170 号"
+  "Map of Bukit Timah Shopping Centre, 170 Upper Bukit Timah Road": "武吉知马购物中心地图，地址为武吉知马上段 170 号",
+  "Five-star reviews from families": "雇主家庭的五星好评",
+  "5 out of 5 stars": "五星（满分五星）",
+  "Featured reviews": "精选评价",
+  "Previous card in featured reviews": "上一条精选评价",
+  "Next card in featured reviews": "下一条精选评价",
+  "11 Sep 2026": "2026年9月11日",
+  "22 Jun 2026": "2026年6月22日",
+  "18 May 2026": "2026年5月18日",
+  "“Our helper has now been working with my family for 3 months, and we are happy with her performance.”": "「我们的女佣已经在我家工作了三个月，我们对她的表现很满意。」",
+  "“This is our second time engaging this agency, and the service has been consistently excellent.”": "「这是我们第二次选择这家中介，他们的服务一直都非常好。」",
+  "“Manager Angie was also sharp, experienced and easy to talk to.”": "「经理 Angie 反应敏捷、经验丰富，也很容易沟通。」"
 };
 // Translate the current document in place, retaining form values, focus and component state.
 (() => {
