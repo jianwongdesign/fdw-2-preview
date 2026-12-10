@@ -15,7 +15,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.18.3
+Version: 0.18.4
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -835,29 +835,49 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
 
 .browse-cards { display: none; }
 @media (max-width: 700px) {
-  .home-opening .story-cover:has(.banner-captions) { row-gap: 8px; padding: 8px 5% 20px; }
-  .home-opening .story-cover-photo { height: clamp(145px,min(45vw,27svh),245px); }
-  .home-opening .banner-captions { row-gap: 10px; }
-  .home-opening .banner-captions .banner-copy > p { line-height: 1.45; }
+  .home-opening .story-cover:has(.banner-captions) { align-content: center;
+    row-gap: clamp(18px, 2.8svh, 28px);
+    padding: clamp(16px, 2.8svh, 28px) 6% 28px; }
+  .home-opening .story-cover-photo { height: clamp(150px, min(80vw, 38svh), 360px); }
+  .home-opening .banner-captions { row-gap: clamp(14px, 2svh, 20px); margin-top: 0; }
+  .home-opening .banner-captions .banner-copy > p { line-height: 1.55; }
   .banner-controls button { padding-block: 4px; min-height: 44px; }
   .agency-introduction { min-width: 0; }
+  .story-origins .agency-record { padding-block: 32px; gap: 18px; }
   :is(.agency-pillars,.care-choices,.helper-options) {
     display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 89%;
-    align-items: stretch; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+    align-items: stretch; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #baaac0 transparent;
-    padding-block: 4px 8px;
+    padding-block: 4px 12px;
   }
   :is(.agency-pillars,.care-choices,.helper-options) > * { min-width: 0; margin-block: 0; scroll-snap-align: start; }
-  .agency-pillars .agency-pillar,.helper-options > div { padding: 14px; background: #f5edf4; border-radius: 3px 16px 3px 3px; }
+  .agency-pillars .agency-pillar,.helper-options > div { padding: 20px; background: #f5edf4; border-radius: 3px 16px 3px 3px; }
   .care-choices .care-row { grid-template-rows: auto 1fr; margin: 0; }
   .care-choices .care-photo { min-height: 0; height: clamp(130px,39vw,220px); }
-  .care-choices .care-copy { justify-content: flex-start; padding: 18px; }
+  .care-choices .care-copy { justify-content: flex-start; padding: 22px; }
   .care-choices .family-link { margin-top: auto; padding-top: 15px; }
   .care-choices .care-copy > p:not(.family-link) { margin-top: 10px; }
-  .browse-cards { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+  .browse-cards { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 6px; }
   .browse-cards span { color: #624e6e; font-variant-numeric: tabular-nums; font-size: .86rem; }
   .browse-cards button { background: #f2e9f3; color: #60436c; }
   .browse-cards button:disabled { opacity: .38; cursor: default; }
+}
+
+/* Give the opening banner its own screen and keep its links above the contact shortcuts. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .home-opening .story-cover:has(.banner-captions) {
+    min-height: calc(100svh - var(--masthead-height) - var(--wp-admin--admin-bar--height, 0px));
+    padding-bottom: max(76px, calc(64px + env(safe-area-inset-bottom)));
+  }
+}
+@media (max-width: 700px) and (max-height: 740px) {
+  .home-opening .story-cover:has(.banner-captions) { row-gap: 14px; padding-top: 12px; }
+  .home-opening .story-cover-photo { height: clamp(145px, calc(100svh - 485px), 245px); }
+}
+@media (max-width: 700px) {
+  .banner-links-near-bottom :is(.home-enquiry, .whatsapp-float):not(:focus-within, [open]) {
+    visibility: hidden;
+  }
 }
 </style>
 </head>
@@ -1121,6 +1141,18 @@ document.querySelectorAll('.home-cover-links').forEach(list => {
         });
     });
 });
+
+// Let the banner links clear the fixed contact buttons on short screens.
+const homeCaptions = document.querySelector('.home-opening .banner-captions');
+if (homeCaptions && 'IntersectionObserver' in window) {
+    const contactClearance = new IntersectionObserver(([entry]) => {
+        if (entry.rootBounds) {
+            document.body.classList.toggle('banner-links-near-bottom',
+                entry.boundingClientRect.bottom > entry.rootBounds.bottom);
+        }
+    }, { rootMargin: '0px 0px -84px', threshold: [0, 1] });
+    contactClearance.observe(homeCaptions);
+}
 
 document.querySelectorAll('.story-cover').forEach(cover => {
     const gallery = cover.querySelector('.story-gallery');
