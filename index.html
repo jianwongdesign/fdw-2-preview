@@ -48,7 +48,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.18.15
+Version: 0.18.16
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -1046,6 +1046,9 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
 .press-mentions a { display: inline-block; color: #654577; font-size: 1.12rem; font-weight: 750; padding-block: 4px; }
 @media (max-width: 800px) { .home-press { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .press-mentions { grid-template-columns: 1fr; gap: 14px; } }
+@media (min-width: 541px) {
+  .footer-bar { padding-inline-end: calc(155px + env(safe-area-inset-right)); }
+}
 </style>
 </head>
 <body>
