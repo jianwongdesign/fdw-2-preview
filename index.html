@@ -48,7 +48,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.18.16
+Version: 0.18.17
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -1039,7 +1039,8 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
   }
 }
 
-.home-press { width: min(90%,78rem); display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.8fr); gap: clamp(18px,3vw,44px); align-items: center; padding-block: clamp(28px,4vw,58px); }
+.home-opening:has(.home-press) { grid-template-rows: minmax(min-content,1fr) auto auto; }
+.home-press { border-bottom: 1px solid var(--rule); width: min(90%,78rem); display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.8fr); gap: clamp(18px,3vw,44px); align-items: center; padding-block: clamp(18px,2.2vw,32px); }
 .home-press h2 { font-size: clamp(1.65rem,2.6vw,2.65rem); color: #324d70; }
 .press-mentions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
 .press-mentions p { padding-inline-start: 16px; border-inline-start: 2px solid #cdbbd4; }
@@ -1095,6 +1096,13 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
 <p><a href="hiring-guide/index.html">Hiring guide</a></p>
 </div>
 </div>
+</div>
+</section>
+<section id="featured-in" class="wp-block-group home-press wrap">
+<h2 class="wp-block-heading">Featured in</h2>
+<div class="wp-block-group press-mentions">
+<p><a href="https://www.bestinsingapore.co/top-maid-agencies-singapore/">Best in Singapore</a><br>Featured in its guide to Singapore’s top 25 maid agencies.</p>
+<p><a href="https://www.bestreviews.sg/alpha-employment-agency-review/">Best Reviews SG</a><br>Read the review of 1.Alpha’s helper matching and training.</p>
 </div>
 </section>
 <section id="agency-at-a-glance" class="wp-block-group story-origins">
@@ -1255,13 +1263,6 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
 </div>
 </section>
 </div>
-<section id="featured-in" class="wp-block-group home-press wrap">
-<h2 class="wp-block-heading">Media features &amp; recognition</h2>
-<div class="wp-block-group press-mentions">
-<p><a href="https://www.bestinsingapore.co/top-maid-agencies-singapore/">Best in Singapore</a><br>Featured in its guide to Singapore’s top 25 maid agencies.</p>
-<p><a href="https://www.bestreviews.sg/alpha-employment-agency-review/">Best Reviews SG</a><br>Read the review of 1.Alpha’s helper matching and training.</p>
-</div>
-</section>
 <section class="wp-block-group home-visit family-visit">
 <div id="google-reviews" class="wp-block-group home-review">
 <h2 class="wp-block-heading">Five-star reviews from families</h2>
@@ -2250,6 +2251,7 @@ window.oneAlphaChinese = {
   "Verify licence 21C0788": "查询执照 21C0788",
   "Best in Singapore guide": "Best in Singapore 指南",
   "Best Reviews SG feature": "Best Reviews SG 报道",
+  "Featured in": "媒体报道",
   "Media features & recognition": "媒体报道与认可",
   "Featured in its guide to Singapore’s top 25 maid agencies.": "入选该刊的新加坡 25 家优秀女佣中介指南。",
   "Read the review of 1.Alpha’s helper matching and training.": "了解该刊对 1.Alpha 女佣配对和培训服务的评价。",
