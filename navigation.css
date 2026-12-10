@@ -1,0 +1,124 @@
+/* Shared agency header in the published review pages. */
+:root { --masthead-height: 72px; }
+.preview-header { --ink: #142b4d; }
+.preview-header .masthead { border: 0; color: var(--ink); }
+html { scrollbar-gutter: stable; }
+/* Shared site navigation */
+header:has(> .masthead) {
+  flex: none;
+  position: relative;
+  z-index: 10;
+  background: #fff;
+  color: var(--ink);
+}
+.masthead.wrap {
+  --sans: Arial, Helvetica, sans-serif;
+  --action-lift: 0px;
+  position: relative;
+  block-size: var(--masthead-height);
+  font-family: var(--sans);
+  width: min(calc(100% - 2rem), 78rem);
+  gap: clamp(.6rem,1.4vw,1.25rem);
+}
+.masthead .brand-logo { width: 6.5rem; }
+.masthead .brand-logo img { aspect-ratio: 404 / 159; }
+.agency-languages { display: inline-flex; align-items: center; min-height: 44px; flex: none; text-decoration: none; }
+button.agency-languages { appearance: none; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.language-track { display: inline-grid; grid-template-columns: minmax(4.05rem,max-content) minmax(2.9rem,max-content); align-items: center; text-align: center; padding: 3px; border: 1px solid #cbbfd2; border-radius: 2rem; background: #f5eff6; }
+.language-track span { padding: .28rem .55rem; border-radius: 2rem; color: #584562; font: 700 .78rem/1.35 var(--sans); white-space: nowrap; }
+.agency-languages[data-current="en"] [lang="en"],.agency-languages[data-current="zh"] [lang="zh"] { color: white; background: #654679; }
+.agency-languages:hover .language-track { border-color: #765584; }
+@media (forced-colors: active) {
+  .agency-languages[data-current="en"] [lang="en"],.agency-languages[data-current="zh"] [lang="zh"] { outline: 1px solid Highlight; }
+}
+.agency-menu ul { list-style: none; }
+.agency-menu .nav-list { padding: 0; margin: 0; }
+.agency-menu .nav-list,.agency-menu .wp-block-navigation__container { display: flex; align-items: center; gap: clamp(.55rem,1vw,1.15rem); }
+.agency-menu a,.agency-menu summary,.agency-menu .wp-block-navigation-item__content { font: 700 .88rem/1.35 var(--sans); white-space: nowrap; }
+.agency-menu summary { display: flex; align-items: center; cursor: pointer; list-style: none; }
+.agency-menu summary::-webkit-details-marker { display: none; }
+.agency-menu a { text-decoration: none; }
+.agency-menu a:hover,.agency-menu summary:hover,.agency-menu a[aria-current="page"] { color: #624173; text-decoration: underline; text-underline-offset: .3em; }
+.agency-menu .nav-panel > summary { display: none; }
+.agency-menu .nav-group { position: relative; }
+.agency-menu .nav-group > summary { min-height: 44px; gap: .32rem; }
+.agency-menu .nav-group > summary::after { content: ''; width: .35rem; height: .35rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.agency-menu .nav-group[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.nav-list > .menu-linked-parent { position: relative; display: flex; align-items: center; }
+.nav-list > .menu-linked-parent .nav-group { position: static; }
+.agency-menu .menu-linked-parent > .nav-group > summary,
+.agency-menu .menu-linked-parent > button.wp-block-navigation__submenu-icon {
+  width: 26px; min-height: 36px; margin: 0; padding: 0; align-items: center; justify-content: center;
+}
+.agency-menu .menu-linked-parent > button.wp-block-navigation__submenu-icon svg { width: 12px; height: 12px; }
+.agency-menu .nav-group > ul,.agency-menu .wp-block-navigation__submenu-container {
+  padding: .45rem; margin: 0; border: 1px solid #ddd4e1; background: #fffcf9; border-radius: 14px; box-shadow: 0 12px 32px #3823401a;
+}
+.agency-menu .nav-group > ul { position: absolute; top: 100%; left: -.55rem; min-width: 12rem; }
+.agency-menu .nav-group a,.agency-menu .wp-block-navigation__submenu-container a { display: block; padding: .65rem .8rem; border-radius: 8px; color: #32455d; }
+.agency-menu .nav-group a:hover,.agency-menu .wp-block-navigation__submenu-container a:hover { background: #f3edf5; }
+.agency-menu a.menu-contact,.agency-menu .menu-contact > a { display: inline-flex; align-items: center; min-height: 40px; padding: .45rem .95rem; border-radius: 2rem; color: #603b70; background: #f4eaf3; }
+.agency-menu a.menu-contact:is(:hover,:focus-visible),.agency-menu .menu-contact > a:is(:hover,:focus-visible) { background: #e9d9eb; }
+@media (min-width: 1200px) {
+  .agency-menu .nav-panel { display: none; }
+  .agency-menu :is(.wp-block-navigation__container,.nav-list) {
+    flex-wrap: nowrap;
+    gap: clamp(.4rem,calc(3vw - 1.8rem),.875rem);
+  }
+  /* Reserve room for both languages on the standard nine-link menu, including before fonts load. */
+  .agency-menu :is(.wp-block-navigation__container,.nav-list):has(> li:nth-child(9):last-child) {
+    display: grid;
+    grid-template-columns: minmax(2.7rem,max-content) minmax(4.2rem,max-content) minmax(6.55rem,max-content)
+      minmax(8.25rem,max-content) minmax(9rem,max-content) minmax(5.65rem,max-content)
+      minmax(5.5rem,max-content) minmax(3.75rem,max-content) minmax(6.85rem,max-content);
+  }
+  .agency-menu :is(.wp-block-navigation__container,.nav-list) > li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .agency-menu :is(.wp-block-navigation__container,.nav-list) > li > :is(a,button),
+  .agency-menu .nav-group > summary { display: inline-flex; align-items: center; min-height: 44px; }
+  .agency-menu .menu-linked-parent > button.wp-block-navigation__submenu-icon,
+  .agency-menu .menu-linked-parent > .nav-group > summary { min-height: 44px; }
+  .agency-menu .menu-contact > a,.agency-menu a.menu-contact { width: 100%; justify-content: center; }
+  .agency-menu .nav-list > li > .nav-group { position: static; }
+  .agency-menu .nav-group > ul,
+  #page-top .has-child > .wp-block-navigation__submenu-container {
+    inset-inline-start: 0;
+    width: 14rem;
+    min-width: 14rem;
+  }
+  .agency-menu .nav-group > ul a,.agency-menu .wp-block-navigation__submenu-container a { white-space: normal; }
+  .agency-menu .menu-toggle-parent > .wp-block-navigation__submenu-icon { pointer-events: none; }
+  .agency-menu .menu-toggle-parent > .wp-block-navigation-submenu__toggle::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+}
+@media (width < 1200px) {
+  .agency-menu .nav-panel:not([open]) + .nav-list { display: none; }
+  .masthead .agency-languages { margin-inline-start: auto; }
+  .masthead .agency-menu { order: 3; margin: 0; }
+  .agency-menu .nav-panel > summary { display: flex; min-height: 44px; gap: .45rem; padding-inline: .6rem; }
+  .agency-menu .nav-panel > summary::before { content: ''; width: 1rem; height: .5rem; border-block: 2px solid; }
+  .agency-menu .nav-list { position: absolute; right: 0; top: 100%; display: block; width: min(100%,24rem); max-height: calc(100dvh - var(--masthead-height) - 1rem); overflow: auto; overscroll-behavior: contain; padding: .55rem .8rem; border: 1px solid #ddd4e1; border-radius: 14px; background: #fffcf9; box-shadow: 0 12px 32px #3823401a; }
+  .agency-menu .nav-list > li > a,.agency-menu .nav-group > summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding-inline: .75rem; }
+  .agency-menu .nav-group > ul { position: static; background: #f5f0f6; border: 0; box-shadow: none; }
+  .nav-list > .menu-linked-parent { display: grid; }
+  .nav-list > .menu-linked-parent > a,.nav-list > .menu-linked-parent > details { grid-area: 1 / 1; align-self: start; }
+  .nav-list > .menu-linked-parent > a { z-index: 1; margin-right: 44px; }
+  .agency-menu .menu-linked-parent > .nav-group > summary { width: 44px; min-height: 44px; margin-left: auto; }
+  .agency-menu .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none; }
+  .agency-menu .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex; padding: 10px; }
+  .agency-menu .wp-block-navigation__responsive-container.is-menu-open { background: #fffcf9; }
+}
+
+@media (max-width: 360px) {
+  .masthead.wrap { gap: .3rem; }
+  .masthead .brand-logo { width: 5.3rem; }
+  .agency-menu .nav-panel > summary { padding-inline: .35rem; }
+}
