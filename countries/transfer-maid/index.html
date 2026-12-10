@@ -48,7 +48,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.18.12
+Version: 0.18.13
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -556,6 +556,33 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 
 .google-feedback { max-width: 52rem; padding-block: clamp(28px, 4vw, 52px); }
 .google-feedback .grwidget-embed { margin-block: 18px; }
+
+/* About Us */
+.about-opening,.about-values-inner,.about-credentials { width: min(90%,76rem); }
+.about-opening { gap: clamp(24px,5vw,78px); }
+.about-opening h1 { font-size: clamp(2.35rem,4.1vw,4.25rem); color: #304b6d; line-height: 1.07; }
+.about-opening .about-image img { aspect-ratio: 5/4; object-fit: cover; border-radius: 12px 64px 12px 12px; }
+.about-opening a,.about-evidence a { color: #614276; font-weight: 650; }
+.about-values { background: #eeebf2; }
+.about-values-inner,.about-credentials { padding-block: clamp(34px,4.5vw,72px); }
+.about-values-inner { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.45fr); gap: clamp(28px,5vw,76px); }
+.about-section-intro h2,.about-credentials h2 { font-size: clamp(1.9rem,3.1vw,3.2rem); color: #304b6d; }
+.about-section-intro p { margin-top: 14px; max-width: 38ch; }
+.about-pillars,.about-evidence { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px clamp(20px,3vw,44px); }
+.about-pillar { border-top: 2px solid #b7a3bf; padding-top: 12px; }
+.about-pillar h3,.about-evidence h3 { font-size: clamp(1.25rem,1.7vw,1.6rem); color: #624775; }
+.about-pillar p,.about-evidence p { margin-top: 8px; }
+.about-evidence { margin-top: 24px; }
+.about-evidence-item { border-left: 3px solid #c7b6cf; padding-left: clamp(15px,2vw,28px); }
+.about-evidence-item a { display: inline-block; padding-block: 4px; }
+@media (max-width: 850px) {
+  .about-values-inner { grid-template-columns: 1fr; }
+  .about-section-intro p { max-width: 60ch; }
+}
+@media (max-width: 600px) {
+  .about-opening .about-image img { aspect-ratio: 8/5; border-top-right-radius: 40px; }
+  .about-pillars,.about-evidence { grid-template-columns: 1fr; gap: 18px; }
+}
 </style>
 </head>
 <body>
@@ -683,7 +710,7 @@ window.oneAlphaChinese = {
   "Photo by LN9267": "摄影：LN9267",
   "CC BY-SA 4.0": "CC BY-SA 4.0",
   "· cropped": "· 图片已裁剪",
-  "The 4As of 1.Alpha Employment Agency": "1.Alpha 的四项服务承诺",
+  "The 4As of 1.Alpha Employment Agency": "1.Alpha 女佣中介的四项服务承诺",
   "From the first interview to the first week at home, here’s what you can expect from our team.": "从第一次面试到女佣到家的第一周，我们这样陪您走过每一步。",
   "Attentive": "细心聆听",
   "We ask about care routines, languages and daily tasks before drawing up your shortlist.": "我们先了解家人的照护习惯、常用语言和日常事务，再为您筛选人选。",
@@ -1039,7 +1066,24 @@ window.oneAlphaChinese = {
   "Review page 7": "评价第 7 页",
   "“Excellent customer service and pool of helpers!”": "「客服非常出色，可供选择的女佣也很不错！」",
   "“1-Alpha was exceptional and v prompt in getting back to us with many profiles that fit our requirements.”": "「1-Alpha 的服务出色，很快就回复了我们，并提供了许多符合要求的人选资料。」",
-  "“Angie is very responsive and helpful throughout the process, from application to post-placement support.”": "「从申请到安置后的跟进，Angie 总是很快回复，也很乐于提供帮助。」"
+  "“Angie is very responsive and helpful throughout the process, from application to post-placement support.”": "「从申请到安置后的跟进，Angie 总是很快回复，也很乐于提供帮助。」",
+  "More than finding a helper. Finding the right fit for your family.": "找到家务帮手，更要找到适合您一家的那一位。",
+  "At 1.Alpha Employment Agency in Bukit Timah, we start by asking what a typical day looks like for your family. You might need a steady hand with your baby, company for an elderly parent or someone who can manage meals and daily household tasks.": "在武吉知马的 1.Alpha 女佣中介，我们会先了解您家里一天的生活。您可能需要有人帮忙照顾宝宝、陪伴年长的父母，或打理三餐和日常家务。",
+  "We are a MOM-licensed employment agency in Singapore. We help you meet domestic helpers from the Philippines, Myanmar, Indonesia and Mizoram in India, and guide you from your first interview through to placement.": "我们是持有新加坡人力部执照的职业介绍所，为您介绍来自菲律宾、缅甸、印度尼西亚及印度米佐拉姆邦的家务帮手，从初次面试到上工，全程为您提供指导。",
+  "Talk to our Bukit Timah team": "联系武吉知马团队",
+  "Your family’s needs come first. Here’s what you can expect when you hire a domestic helper through our agency.": "我们以您一家的需求为先。通过我们聘请家务帮手时，您可以期待以下四项服务。",
+  "We ask about your routines, the languages you speak at home and the care your family needs. These details shape the shortlist we prepare for you.": "我们了解您家的作息、常用语言及照护需求，再据此挑选合适的人选。",
+  "We explain the hiring costs up front so you can see what each fee covers and plan your budget before you decide.": "我们会事先说明聘请费用及各项收费涵盖的服务，方便您做好预算再作决定。",
+  "We prepare you for interviews and paperwork, and respond promptly when you have a question about the next step.": "我们协助您准备面试和所需文件。对下一步有疑问时，团队会及时答复。",
+  "You can speak to the same Bukit Timah team while choosing a helper and after she starts. Tell us what is working and where you could use a hand.": "从挑选帮手到她上工后，您都可以联系武吉知马团队，聊聊相处情况，以及家里还需要哪些协助。",
+  "Recognised for our commitment to quality": "专业资质与媒体认可",
+  "MOM employment agency licence": "新加坡人力部职业介绍所执照",
+  "Our licence number is 21C0788. Enter this number in the Ministry of Manpower’s EA Directory to check our agency record.": "我们的执照号码是 21C0788。您可在人力部的职业介绍所名录中输入此号码，查询我们的机构资料。",
+  "Check licence 21C0788 with MOM": "向人力部查询执照 21C0788",
+  "Featured in Singapore agency guides": "新加坡媒体报道",
+  "Best in Singapore includes 1.Alpha in its guide to maid agencies. Best Reviews SG also covers our approach to selecting and preparing helpers.": "Best in Singapore 在女佣中介指南中介绍了 1.Alpha。Best Reviews SG 也报道了我们筛选和培训家务帮手的方式。",
+  "Read the Best in Singapore guide": "阅读 Best in Singapore 指南",
+  "Read the Best Reviews SG feature": "阅读 Best Reviews SG 报道"
 };
 // Translate the current document in place, retaining form values, focus and component state.
 (() => {
