@@ -48,7 +48,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.18.17
+Version: 0.18.18
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -602,6 +602,50 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
   .footer-bar { gap: 2px 18px; padding-right: 0; padding-bottom: 48px; }
   .footer-bar .agency-channels { width: 100%; }
 }
+
+.about-evidence { gap: 16px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.about-evidence-item { padding: clamp(18px,2vw,28px); background: #fffdfa; border: 1px solid #d9cddc; border-radius: 14px; align-content: center; }
+.recognition-badge { display: grid; grid-template-columns: 78px 1fr; gap: 15px; align-items: center; background: #fffaec; border-color: #dbc78d; }
+.award-mark img { display: block; width: 100%; height: auto; }
+.badge-copy p { margin-top: 4px; }
+.badge-copy p:last-child { font-size: .86rem; }
+.infant-intro,.infant-section { width: min(90%,74rem); padding-block: clamp(32px,4vw,64px); }
+.infant-intro,.infant-match,.infant-faq { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(26px,5vw,72px); align-items: center; }
+.infant-intro h1 { color: #304b6d; font-size: clamp(2.55rem,4.9vw,4.75rem); }
+.infant-section h2 { color: #304b6d; font-size: clamp(1.85rem,3vw,3rem); }
+.infant-hero-photo img { width: 100%; display: block; aspect-ratio: 3/2; object-fit: cover; border-radius: 10px 54px 10px 54px; }
+.infant-intro p,.infant-section p { margin-top: 12px; max-width: 60ch; }
+.infant-intro .wp-block-buttons,.infant-section .wp-block-buttons { margin-top: 20px; }
+.infant-intro .wp-block-button__link,.infant-section .wp-block-button__link { background: #624577; border-radius: 24px; }
+.infant-assistance { background: #f3eef4; }
+.infant-duties { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px 28px; margin-top: 24px; }
+.infant-duty { padding: 14px 0 2px; border-top: 2px solid #c2aecb; }
+.infant-duty h3 { font-size: 1.27rem; color: #624577; }
+.infant-duty p { margin-top: 5px; }
+.infant-reasons ul { margin: 0; padding-inline-start: 1.35em; }
+.infant-reasons li { padding: 8px 0; border-bottom: 1px solid #d9cddc; }
+.infant-reasons li::marker { color: #795185; }
+.infant-faq { border-top: 1px solid #d9cddc; align-items: start; }
+.infant-faq .questions { min-width: 0; }
+.infant-contact { background: #eae4ee; }
+@media (max-width: 900px) {
+  .about-evidence { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .recognition-badge { grid-column: 1/-1; }
+}
+@media (max-width: 700px) {
+  .infant-intro,.infant-match,.infant-faq { grid-template-columns: 1fr; gap: 22px; }
+  .infant-hero-photo img { aspect-ratio: 2/1; }
+  .infant-duties { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 18px; }
+}
+@media (max-width: 520px) {
+  .about-evidence { grid-template-columns: 1fr; }
+}
+.infant-duty::before { content: ''; display: block; width: 28px; height: 28px; margin-bottom: 10px; background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAxNDQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY1NDU3NyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoMzAgMTIgMTIpIj48cGF0aCBkPSJNOCA4aDh2M2wxIDJ2NmEyIDIgMCAwIDEtMiAySDlhMiAyIDAgMCAxLTItMnYtNmwxLTJ6TTggOFY2aDJWNGEyIDIgMCAwIDEgNCAwdjJoMnYyTTggMTRoM20tMyAzaDMiLz48L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQpIj48cGF0aCBkPSJNMiAxMmgyMGwtMiA1YTMgMyAwIDAgMS0zIDJIN2EzIDMgMCAwIDEtMy0yek01IDEyVjVhMiAyIDAgMCAxIDQgME02IDE5bC0xIDJtMTMtMiAxIDIiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjciIHI9IjIiLz48L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDgpIj48cGF0aCBkPSJNMyA2aDE4djZjMCA0LTUgOC05IDktNC0xLTktNS05LTl6TTMgMTBoMThNNCAxM2M0IDAgNiAyIDYgNm0xMC02Yy00IDAtNiAyLTYgNiIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MikiPjxwYXRoIGQ9Ik01IDEwaDE0djlINXpNNCAyMGgxNk03IDEwVjdoMTB2M005IDdWNGg2djNNMTEgMTVsMSAxIDItMyIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NikiPjxwYXRoIGQ9Ik0xMiAyMFMzIDE0IDMgOGE0LjUgNC41IDAgMCAxIDktMSA0LjUgNC41IDAgMCAxIDkgMWMwIDYtOSAxMi05IDEyeiIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjApIj48cGF0aCBkPSJtMiAxMSAxMC04IDEwIDhNNSAxMHYxMWgxNFYxME0xMCAyMXYtN2g0djciLz48L2c+Cjwvc3ZnPgo=") 0 center / 600% 100% no-repeat; }
+.infant-duty:nth-child(2)::before { background-position-x: 20%; }
+.infant-duty:nth-child(3)::before { background-position-x: 40%; }
+.infant-duty:nth-child(4)::before { background-position-x: 60%; }
+.infant-duty:nth-child(5)::before { background-position-x: 80%; }
+.infant-duty:nth-child(6)::before { background-position-x: 100%; }
 </style>
 </head>
 <body>
@@ -1181,7 +1225,45 @@ window.oneAlphaChinese = {
   "Read the review of 1.Alpha’s helper matching and training.": "了解该刊对 1.Alpha 女佣配对和培训服务的评价。",
   "Domestic helper matching in Singapore for infant care, elderly care and everyday help at home.": "为新加坡家庭介绍合适的家务帮手，协助照顾宝宝、陪伴长辈和打理家务。",
   "Hiring a helper": "聘请家务帮手",
-  "Design by AdCendes": "网站设计：AdCendes"
+  "Design by AdCendes": "网站设计：AdCendes",
+  "Awards & recognition": "奖项与认可",
+  "Best Maid Agency": "最佳女佣中介",
+  "Badge from The Best Singapore": "The Best Singapore 徽章",
+  "Enquire Now": "立即咨询",
+  "Caring Support for Your Little One": "为宝宝提供贴心照护",
+  "Caring for a baby takes time, patience and attention. Find a domestic helper in Singapore who can support your baby’s daily routines and give your family an extra pair of hands.": "照顾宝宝需要时间、耐心和细心。我们为新加坡家庭介绍合适的家务帮手，分担宝宝的日常照护，让家人多一双帮忙的手。",
+  "Supporting Your Baby’s Everyday Needs": "照顾宝宝的日常所需",
+  "Your helper can share these daily tasks, depending on her experience and the routines you agree together.": "您可以按照帮手的经验，与她商定如何分担以下日常工作。",
+  "Feeding & Burping": "喂奶与拍嗝",
+  "Help with bottle feeds and burping, following your baby’s usual routine.": "按照宝宝的日常习惯，协助用奶瓶喂奶和拍嗝。",
+  "Bathing & Hygiene": "洗澡与清洁",
+  "Lend a hand at bath time and keep your baby clean and comfortable.": "协助给宝宝洗澡，保持身体清洁舒适。",
+  "Diaper Care": "更换尿布",
+  "Change diapers and gently clean your baby at each change.": "协助更换尿布，并在每次更换时为宝宝轻柔清洁。",
+  "Bottle Sterilisation": "奶瓶消毒",
+  "Wash and sterilise bottles and feeding equipment for the next feed.": "清洗并消毒奶瓶和喂奶用具，为下一次喂奶做好准备。",
+  "Baby Comfort": "安抚宝宝",
+  "Soothe and settle your baby in the ways your family prefers.": "按照家人熟悉的方式安抚宝宝，陪宝宝安静下来。",
+  "Household Support": "家务协助",
+  "Help with laundry, meals and everyday chores around your baby’s routine.": "配合宝宝的作息，分担洗衣、准备餐点和日常家务。",
+  "Finding the Right Support for Your Baby": "为宝宝寻找合适的帮手",
+  "Tell us your baby’s age, your daily routine and what you’d like help with. We recommend helpers whose experience and skills fit your household.": "告诉我们宝宝的年龄、日常作息，以及希望帮手协助的事。我们会根据她的经验和技能，为您家推荐合适的人选。",
+  "How to Hire a Maid": "了解如何聘请女佣",
+  "Personalised helper recommendations": "按您家的需要推荐帮手",
+  "Training centres in helpers’ home countries": "帮手在原居地的培训中心受训",
+  "Household skills training before placement": "上工前接受家务技能培训",
+  "Guidance throughout the hiring process": "聘请过程中全程提供指导",
+  "Common Questions About Infant Care": "婴儿照护常见问题",
+  "Can I hire a helper with prior infant care experience?": "可以聘请有婴儿照护经验的帮手吗？",
+  "Yes. Share your baby’s age and care needs so we can shortlist helpers who have cared for babies at a similar stage.": "可以。告诉我们宝宝的年龄和照护需要，我们会优先推荐照顾过相近月龄宝宝的帮手。",
+  "What infant care duties can a helper assist with?": "帮手可以协助哪些婴儿照护工作？",
+  "Depending on her experience, she can help with feeds, baths, diaper changes, bottle sterilisation and settling your baby.": "视经验而定，她可协助喂奶、洗澡、换尿布、消毒奶瓶及安抚宝宝。",
+  "Can the helper also handle household chores?": "帮手也可以分担家务吗？",
+  "Yes. Discuss chores during selection so you can agree which tasks fit around your baby’s care.": "可以。挑选帮手时可一起讨论家务安排，商定如何配合宝宝的照护需要。",
+  "Can I interview the helper before hiring?": "聘请前可以面试帮手吗？",
+  "Yes. We help arrange interviews so you can ask about previous infant care duties and discuss your family’s routine.": "可以。我们会协助安排面试，让您了解帮手过去的育儿工作，并与她讨论家里的作息。",
+  "Let’s Find the Right Support for Your Family": "一起为您的家庭寻找合适的帮手",
+  "Tell our team what your family needs. We’ll help you find a suitable domestic helper.": "告诉我们您家的需要，我们会协助您寻找合适的家务帮手。"
 };
 // Translate the current document in place, retaining form values, focus and component state.
 (() => {
