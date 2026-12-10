@@ -15,7 +15,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.18.2
+Version: 0.18.3
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -399,13 +399,6 @@ button,input,select,textarea { font-family: inherit; }
 .story-gallery > figure:first-child { z-index: 1; }
 .story-gallery > figure[hidden] { display: none; }
 .story-cover[data-gallery] { touch-action: pan-y pinch-zoom; }
-.gallery-playback {
-  position: absolute; top: 14px; right: 14px; display: grid; place-items: center;
-  width: 44px; height: 44px; padding: 0; cursor: pointer; border-radius: 50%;
-  color: white; background: #172d30; border: 1px solid rgb(255 255 255 / 55%);
-}
-.gallery-playback::before { content: ''; width: 8px; height: 12px; border-inline: 3px solid currentColor; }
-.gallery-playback[data-paused="true"]::before { width: 0; height: 0; border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: currentColor; }
 @media (prefers-reduced-motion: no-preference) {
   .story-cover[data-gallery] .story-gallery > figure:not([hidden]) { animation: reveal-hero-photo .5s ease-out; }
   @keyframes reveal-hero-photo { from { opacity: .45; } to { opacity: 1; } }
@@ -498,7 +491,7 @@ button,input,select,textarea { font-family: inherit; }
     text-underline-offset: .32em;
   }
   :is(.wp-block-button__link,.family-link a,.whatsapp-float a,.agency-menu .menu-contact > a,
-      .agency-menu a.menu-contact,.cap-tabs button,.country-toggle,.gallery-playback):hover {
+      .agency-menu a.menu-contact,.cap-tabs button,.country-toggle):hover {
     box-shadow: 0 4px 12px rgb(61 42 77 / 22%);
     translate: 0 var(--action-lift,0px);
   }
@@ -511,7 +504,7 @@ button,input,select,textarea { font-family: inherit; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :root { --action-lift: -2px; }
   :is(.wp-block-button__link,.family-link a,.whatsapp-float a,.menu-contact > a,a.menu-contact,
-      .cap-tabs button,.country-toggle,.gallery-playback,.language-track) {
+      .cap-tabs button,.country-toggle,.language-track) {
     transition: translate .18s ease-out, box-shadow .18s ease-out, background-color .18s ease-out;
   }
   :is(.questions,.home-cover-links,.cap-option,.agency-profile) summary {
