@@ -16,7 +16,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.18.7
+Version: 0.18.8
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -640,21 +640,36 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 .care-elder .family-link a { background: #355675; }
 .care-elder .family-link a:hover { background: #243f59; }
 .care-elder .care-photo { grid-area: 1 / 1; border-radius: 64px 0 0 0; }
-.home-capabilities { background: #f0edf5; padding-block: clamp(44px,6vw,90px); }
+.home-capabilities { background: #f0edf5; padding-block: clamp(30px, 3.4vw, 50px); }
+.home-capabilities > .home-shell { width: min(90%, 68rem); }
+.home-capabilities h2 { margin-bottom: clamp(18px, 2vw, 28px); font-size: clamp(2rem, 3.2vw, 3.15rem); }
 .cap-picker [hidden] { display: none; }
-.cap-picker.cap-desktop { display: grid; grid-template-columns: minmax(250px,.85fr) minmax(0,1.5fr); gap: clamp(26px,4vw,65px); align-items: start; }
-.cap-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; position: sticky; top: 24px; }
-.cap-tabs button { text-align: start; display: grid; align-content: space-between; gap: 16px; min-height: 112px; border-radius: 16px; border: 1px solid #cfc8d7; background: #fffdfb; color: #455675; padding: 15px 17px; font: 600 1rem/1.27 var(--sans); cursor: pointer; }
+.cap-picker.cap-desktop { display: grid; gap: 14px; }
+.cap-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.cap-tabs button {
+  display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px;
+  padding: 8px 12px; border: 1px solid #cfc8d7; border-radius: 10px;
+  background: #faf8fb; color: #455675; font: 650 1rem/1.25 var(--sans); cursor: pointer;
+}
+.cap-tabs svg { flex: none; width: 20px; height: 20px; }
 .cap-tabs button[aria-selected=true] { color: white; background: #604577; border-color: #604577; }
 .cap-tabs button:hover:not([aria-selected=true]) { background: #e6ddec; }
 .cap-option { border-bottom: 1px solid var(--rule); }
-.cap-option > summary { padding: 16px 4px; cursor: pointer; color: #493959; font-weight: 650; }
+.cap-option > summary { padding: 14px 4px; cursor: pointer; color: #493959; font-weight: 650; }
 .cap-desktop .cap-option { border: 0; }
 .cap-desktop .cap-option > summary,.cap-name { display: none; }
-.cap-content { display: grid; gap: 12px; }
-.cap-content p { max-width: 58ch; }
-.cap-desktop .cap-name { display: block; color: #463650; font-weight: 550; font-size: clamp(1.4rem,2vw,2rem); margin-top: 5px; }
-.cap-photo img { display: block; width: 100%; height: clamp(160px,18vw,245px); object-fit: cover; border-radius: 12px 48px 12px 12px; }
+.cap-content { display: grid; gap: 10px; }
+.cap-photo img { display: block; width: 100%; height: clamp(150px, 42vw, 230px); object-fit: cover; border-radius: 12px 30px 12px 12px; }
+.cap-desktop .cap-content {
+  display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1fr);
+  grid-template-rows: minmax(8px,1fr) auto auto minmax(8px,1fr); column-gap: clamp(22px, 3vw, 44px); row-gap: 8px;
+  min-height: clamp(176px, 15vw, 214px); background: #fffdfb; border-radius: 12px; overflow: hidden;
+}
+.cap-desktop .cap-photo { grid-column: 1; grid-row: 1 / -1; position: relative; margin: 0; }
+.cap-desktop .cap-photo img { position: absolute; inset: 0; height: 100%; border-radius: 0; }
+.cap-desktop .cap-name,.cap-desktop .cap-content p { grid-column: 2; margin: 0; padding-right: clamp(18px, 3vw, 42px); }
+.cap-desktop .cap-name { display: block; grid-row: 2; font-size: clamp(1.4rem, 2vw, 1.85rem); line-height: 1.14; color: #463650; font-weight: 600; }
+.cap-desktop .cap-content p { grid-row: 3; max-width: 53ch; line-height: 1.5; }
 .agency-feature { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.95fr); align-items: start; gap: clamp(24px,7vw,100px); }
 .agency-location { position: relative; margin-top: clamp(18px,3.2vw,52px); }
 .agency-location-photo img { width: 100%; height: clamp(245px,27vw,390px); display: block; object-fit: cover; border-radius: 12px 48px 12px 12px; }
@@ -701,7 +716,7 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
   .care-row + .care-row { margin-top: 24px; }
   .care-row .care-copy { grid-area: 2 / 1; border-radius: 0 0 32px 10px; padding: 25px; }
   .cap-content { padding-bottom: 18px; }
-  .cap-photo img { height: clamp(150px,46vw,270px); }
+
   .agency-location { margin: 0 10px 0 0; }
   .agency-introduction { padding-top: 5px; }
 }
@@ -1069,7 +1084,7 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
 </div>
 </div>
 </section>
-<section class="wp-block-group home-capabilities">
+<section id="placement-support" class="wp-block-group home-capabilities">
 <div class="wp-block-group home-shell">
 <h2 class="wp-block-heading">Support beyond maid placement</h2>
 <div class="wp-block-group cap-picker">
