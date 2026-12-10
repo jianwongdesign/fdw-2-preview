@@ -1,8 +1,40 @@
 <!doctype html>
-<html lang="en-SG">
+<html lang="en-SG" translate="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<script>
+(() => {
+    const host = "jianwongdesign.github.io";
+    const oldHost = host.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog';
+    if (location.hostname !== oldHost) return;
+    const url = new URL(location.href);
+    url.hostname = host;
+    const lang = url.searchParams.get('_x_tr_tl') === 'en' ? 'en' : 'zh';
+    for (const key of Array.from(url.searchParams.keys())) {
+        if (key.startsWith('_x_tr_')) url.searchParams.delete(key);
+    }
+    url.searchParams.set('lang', lang);
+    if (window === window.top) {
+        location.replace(url.href);
+        return;
+    }
+    // Some translation wrappers only allow visitors to leave after a tap.
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.querySelector('.agency-languages');
+        if (!toggle) return;
+        const link = document.createElement('a');
+        link.className = toggle.className;
+        link.href = url.href;
+        link.target = '_top';
+        link.dataset.current = lang;
+        link.setAttribute('aria-label', lang === 'zh' ? '打开本站中文版' : 'Open the English site');
+        link.append(...toggle.childNodes);
+        toggle.replaceWith(link);
+    }, {once: true});
+})();
+</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Family reviews | 1.Alpha Employment Agency</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
@@ -16,7 +48,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.18.11
+Version: 0.18.12
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -1033,7 +1065,7 @@ window.oneAlphaChinese = {
 
     const originalLanguage = document.documentElement.lang || 'en';
     const preference = 'oneAlphaLanguage';
-    const ignored = 'script,style,svg,noscript,[translate="no"],[contenteditable],#wpadminbar,.grwidget-embed';
+    const ignored = 'script,style,svg,noscript,:not(html)[translate="no"],[contenteditable],#wpadminbar,.grwidget-embed';
     const attributes = ['alt', 'aria-label', 'placeholder', 'title', 'content'];
     const originals = new WeakMap();
     let language = 'en';
