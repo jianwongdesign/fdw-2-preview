@@ -48,7 +48,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.18.13
+Version: 0.18.14
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -561,14 +561,14 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 .about-opening,.about-values-inner,.about-credentials { width: min(90%,76rem); }
 .about-opening { gap: clamp(24px,5vw,78px); }
 .about-opening h1 { font-size: clamp(2.35rem,4.1vw,4.25rem); color: #304b6d; line-height: 1.07; }
-.about-opening .about-image img { aspect-ratio: 5/4; object-fit: cover; border-radius: 12px 64px 12px 12px; }
+.about-opening .about-image img { aspect-ratio: 8/5; object-fit: cover; border-radius: 12px 64px 12px 12px; }
 .about-opening a,.about-evidence a { color: #614276; font-weight: 650; }
 .about-values { background: #eeebf2; }
 .about-values-inner,.about-credentials { padding-block: clamp(34px,4.5vw,72px); }
-.about-values-inner { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.45fr); gap: clamp(28px,5vw,76px); }
+.about-values-inner { display: grid; gap: clamp(20px,2.3vw,32px); }
 .about-section-intro h2,.about-credentials h2 { font-size: clamp(1.9rem,3.1vw,3.2rem); color: #304b6d; }
-.about-section-intro p { margin-top: 14px; max-width: 38ch; }
 .about-pillars,.about-evidence { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px clamp(20px,3vw,44px); }
+.about-pillars { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .about-pillar { border-top: 2px solid #b7a3bf; padding-top: 12px; }
 .about-pillar h3,.about-evidence h3 { font-size: clamp(1.25rem,1.7vw,1.6rem); color: #624775; }
 .about-pillar p,.about-evidence p { margin-top: 8px; }
@@ -576,12 +576,12 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 .about-evidence-item { border-left: 3px solid #c7b6cf; padding-left: clamp(15px,2vw,28px); }
 .about-evidence-item a { display: inline-block; padding-block: 4px; }
 @media (max-width: 850px) {
-  .about-values-inner { grid-template-columns: 1fr; }
-  .about-section-intro p { max-width: 60ch; }
+  .about-pillars { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 600px) {
   .about-opening .about-image img { aspect-ratio: 8/5; border-top-right-radius: 40px; }
-  .about-pillars,.about-evidence { grid-template-columns: 1fr; gap: 18px; }
+  .about-pillars { gap: 18px; }
+  .about-evidence { grid-template-columns: 1fr; gap: 18px; }
 }
 /* Locally hosted rounded type for the family-facing homepage. */
 @font-face {
@@ -1019,6 +1019,14 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
     visibility: hidden;
   }
 }
+
+.home-press { width: min(90%,78rem); display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.8fr); gap: clamp(18px,3vw,44px); align-items: center; padding-block: clamp(28px,4vw,58px); }
+.home-press h2 { font-size: clamp(1.65rem,2.6vw,2.65rem); color: #324d70; }
+.press-mentions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.press-mentions p { padding-inline-start: 16px; border-inline-start: 2px solid #cdbbd4; }
+.press-mentions a { display: inline-block; color: #654577; font-size: 1.12rem; font-weight: 750; padding-block: 4px; }
+@media (max-width: 800px) { .home-press { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .press-mentions { grid-template-columns: 1fr; gap: 14px; } }
 </style>
 </head>
 <body>
@@ -1225,6 +1233,13 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
 </div>
 </section>
 </div>
+<section id="featured-in" class="wp-block-group home-press wrap">
+<h2 class="wp-block-heading">Media features &amp; recognition</h2>
+<div class="wp-block-group press-mentions">
+<p><a href="https://www.bestinsingapore.co/top-maid-agencies-singapore/">Best in Singapore</a><br>Featured in its guide to Singapore’s top 25 maid agencies.</p>
+<p><a href="https://www.bestreviews.sg/alpha-employment-agency-review/">Best Reviews SG</a><br>Read the review of 1.Alpha’s helper matching and training.</p>
+</div>
+</section>
 <section class="wp-block-group home-visit family-visit">
 <div id="google-reviews" class="wp-block-group home-review">
 <h2 class="wp-block-heading">Five-star reviews from families</h2>
@@ -2180,7 +2195,19 @@ window.oneAlphaChinese = {
   "Featured in Singapore agency guides": "新加坡媒体报道",
   "Best in Singapore includes 1.Alpha in its guide to maid agencies. Best Reviews SG also covers our approach to selecting and preparing helpers.": "Best in Singapore 在女佣中介指南中介绍了 1.Alpha。Best Reviews SG 也报道了我们筛选和培训家务帮手的方式。",
   "Read the Best in Singapore guide": "阅读 Best in Singapore 指南",
-  "Read the Best Reviews SG feature": "阅读 Best Reviews SG 报道"
+  "Read the Best Reviews SG feature": "阅读 Best Reviews SG 报道",
+  "Looking for help with infant care, elderly care or daily housework? Our Bukit Timah team matches your family with a domestic helper who fits your routine.": "需要人手照顾宝宝、陪伴长辈或打理家务？武吉知马团队会按您一家的生活习惯，推荐合适的家务帮手。",
+  "We’re a MOM-licensed employment agency in Singapore, recruiting helpers from the Philippines, Myanmar, Indonesia and Mizoram in India.": "我们是新加坡人力部持牌职业介绍所，介绍来自菲律宾、缅甸、印度尼西亚和印度米佐拉姆邦的家务帮手。",
+  "We listen to your care needs and shortlist helpers with relevant experience.": "我们先了解您家的照护需求，再推荐有相关经验的帮手。",
+  "We explain each fee up front so you can plan your budget.": "我们事先说明每项收费，方便您安排预算。",
+  "We help you prepare for interviews and answer your questions promptly.": "我们协助您准备面试，并及时解答疑问。",
+  "From your first enquiry to placement, you can call us for advice.": "从初次咨询到帮手上工，您都可以来电与我们商量。",
+  "Verify licence 21C0788": "查询执照 21C0788",
+  "Best in Singapore guide": "Best in Singapore 指南",
+  "Best Reviews SG feature": "Best Reviews SG 报道",
+  "Media features & recognition": "媒体报道与认可",
+  "Featured in its guide to Singapore’s top 25 maid agencies.": "入选该刊的新加坡 25 家优秀女佣中介指南。",
+  "Read the review of 1.Alpha’s helper matching and training.": "了解该刊对 1.Alpha 女佣配对和培训服务的评价。"
 };
 // Translate the current document in place, retaining form values, focus and component state.
 (() => {
