@@ -36,19 +36,21 @@
 </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Caregiver Training Grant | 1.Alpha Employment Agency</title>
+<title>Caregivers Training Grant (CTG) in Singapore | 1.Alpha</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
+<link rel="canonical" href="https://jianwongdesign.github.io/fdw-2-preview/caregiver-training-grant/">
+<meta name="description" content="Learn how Singapore&#039;s Caregivers Training Grant supports eligible families arranging training for a helper. Check AIC&#039;s eligibility guidance and approved courses.">
+<meta name="keywords" content="Caregivers Training Grant, CTG Singapore, caregiver training subsidy Singapore">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1.Alpha Employment Agency">
-<meta property="og:title" content="Help with caregiver training costs | 1.Alpha Employment Agency">
-<meta property="og:description" content="The Agency for Integrated Care (AIC) administers Singapore’s Caregivers Training Grant. It can help cover the cost of approved courses for eligible caregivers, including domestic helpers.">
+<meta property="og:title" content="Caregivers Training Grant (CTG) in Singapore | 1.Alpha">
+<meta property="og:description" content="Learn how Singapore&#039;s Caregivers Training Grant supports eligible families arranging training for a helper. Check AIC&#039;s eligibility guidance and approved courses.">
 <meta property="og:url" content="https://jianwongdesign.github.io/fdw-2-preview/caregiver-training-grant/">
 <meta property="og:image" content="https://jianwongdesign.github.io/fdw-2-preview/kitchen-in-bukit-timah.webp">
-<meta property="og:image:alt" content="Two women preparing vegetables together in a kitchen.">
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.18.18
+Version: 0.22.0
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -61,7 +63,10 @@ License: GNU General Public License v2 or later
   font-display: swap;
 }
 :root, .editor-styles-wrapper {
-  --masthead-height: 88px;
+  --masthead-height: 72px;
+  --section-follow-top: calc(var(--wp-admin--admin-bar--height, 0px) + 24px);
+  --feedback-time: 160ms;
+  --feedback-ease: cubic-bezier(.2,.7,.25,1);
   --paper: #faf9f5;
   --ink: #142b4d;
   --blue: #194185;
@@ -71,7 +76,7 @@ License: GNU General Public License v2 or later
   --display: var(--sans);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body, .editor-styles-wrapper {
   margin: 0;
   background: var(--paper);
@@ -94,9 +99,9 @@ a:hover { text-decoration-thickness: 2px; }
 a:focus-visible,button:focus-visible,summary:focus-visible { outline: 3px solid #ca6035; outline-offset: 4px; }
 ::selection { color: #fff; background: var(--blue); }
 .wrap { width: min(90%,87rem); margin-inline: auto; }
-section[id] { scroll-margin-top: 20px; }
+:where(main [id]) { scroll-margin-block-start: var(--section-follow-top); }
 .wp-site-blocks > * { margin-block-start: 0; }
-.masthead { display: flex; align-items: center; gap: clamp(18px,3.4vw,54px); min-height: var(--masthead-height); border-bottom: 1px solid var(--rule); }
+.masthead { display: flex; align-items: center; gap: clamp(18px,3.4vw,54px); min-height: var(--masthead-height); }
 .brand-logo { width: 149px; flex: none; }
 .brand-logo a,.brand-logo img { width: 100%; display: block; }
 .main-nav { margin-left: auto; }
@@ -149,16 +154,25 @@ section[id] { scroll-margin-top: 20px; }
 .agency-panel .inline-action { margin-top: 14px; font-weight: 600; }
 .agency-panel .licence-line { width: 100%; max-width: none; margin-top: auto; padding-top: 26px; font-size: .8rem; letter-spacing: .025em; color: #e6eefc; }
 .chapter,.contact { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.3fr); gap: 10%; padding-block: clamp(54px,6.6vw,104px); }
-@media (width > 700px) {
-  .chapter > :first-child,
-  .contact > .contact-lead {
-    position: sticky;
-    top: calc(var(--wp-admin--admin-bar--height, 0px) + 24px);
+/* The taller column defines the row and bounds the shorter column's sticky travel. */
+@media screen and (min-width: 701px) {
+  :is(.chapter,.contact,.visit-desk,.care-match,.infant-match,.care-faq,.infant-faq) > *,
+  #countries > .origins-heading > * {
     align-self: start;
+    position: sticky;
+    top: var(--section-follow-top);
   }
+  :is(.about-opening,.care-intro,.infant-intro) > * {
+    position: sticky;
+    top: var(--section-follow-top);
+  }
+}
+@media screen and (min-width: 981px) {
+  .service-row > * { align-self: start; position: sticky; top: var(--section-follow-top); }
 }
 .service-row { display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); gap: 8%; border-top: 1px solid var(--rule); padding-block: 23px; }
 .service-row:last-child { border-bottom: 1px solid var(--rule); }
+.service-row h2 { font-size: clamp(1.35rem,2.2vw,2rem); }
 .service-row p,.questions p { max-width: 65ch; }
 .guide-band { background: var(--light); }
 .questions details { border-bottom: 1px solid var(--rule); }
@@ -187,6 +201,144 @@ section[id] { scroll-margin-top: 20px; }
 .origin-title { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .origin-title .origin-flag { flex: none; margin: 0; }
 .origin-flag img { display: block; width: auto; height: 25px; outline: 1px solid rgb(20 43 77 / 14%); }
+.selection-width { width: min(90%,78rem); }
+.selection-page {
+  display: grid; grid-template-columns: 1fr 1.04fr;
+  background: #f5ebd9; border-radius: 8px 32px 8px 32px;
+}
+/* WordPress resets the first content block's top margin. */
+#countries.selection-page { margin-block-start: clamp(20px,2.6vw,40px); }
+.selection-lead { align-self: center; padding: clamp(24px,3.4vw,52px); }
+.selection-lead h1 { max-width: 20ch; color: #253e59; font-size: clamp(2.25rem,3.55vw,3.6rem); }
+.selection-lead p { max-width: 46ch; margin-top: 14px; }
+.selection-lead .wp-block-buttons { margin-top: 20px; }
+.selection-window { position: relative; min-height: clamp(260px,26vw,385px); }
+.selection-window img,.selection-consult-photo img {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.selection-window img { border-radius: 0 32px 8px 0; object-position: 50% 54%; }
+.selection-width .wp-block-button__link { background: #624577; border-radius: 24px; }
+.region-comparison { padding-top: clamp(26px,3.2vw,48px); }
+.region-comparison h2 { font-size: clamp(1.65rem,2.6vw,2.45rem); }
+.region-comparison > p { margin-block: .6rem 1.1rem; }
+.region-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.region-card {
+  --card-inset: clamp(14px,1.4vw,22px);
+  display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 12px;
+  min-width: 0; background: #fffdf9; border: 1px solid #dad0df; border-radius: 16px;
+}
+.region-media { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 15px 15px 0 0; }
+.region-media .region-photo,.region-photo img { display: block; width: 100%; height: 100%; }
+.region-photo img { object-fit: cover; object-position: center 16%; }
+.region-card:has(a:focus-visible) { border-color: #795185; }
+@media (hover: hover) and (pointer: fine) {
+  .region-card:has(a:hover) { border-color: #ab93b5; box-shadow: 0 5px 16px rgb(64 43 74 / 10%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .region-card { transition: border-color var(--feedback-time) ease, box-shadow var(--feedback-time) ease; }
+}
+.region-media .region-flag {
+  position: absolute; left: 12px; bottom: 10px; margin: 0; padding: 3px;
+  background: white; border-radius: 4px; box-shadow: 0 1px 5px rgb(20 43 77 / 20%);
+}
+.region-flag img { display: block; width: 24px; height: auto; }
+.region-card h3 { margin: 4px var(--card-inset) 0; font-size: clamp(1.1rem,1.6vw,1.4rem); }
+.region-card .region-topics { display: grid; align-content: start; gap: 7px; margin: 0 var(--card-inset); padding: 0; list-style: none; }
+.region-topics li { display: flex; align-items: baseline; gap: 9px; font-size: .96rem; line-height: 1.4; }
+.region-topics li::before {
+  content: ''; align-self: flex-start; flex: none; width: 19px; height: 19px; margin-top: 1px;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAxMjAgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY4NDg3OSIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPGc+CiAgICA8cGF0aCBkPSJNNSA0LjVoMTRhMiAyIDAgMCAxIDIgMnY5YTIgMiAwIDAgMS0yIDJoLThsLTUuNSA0di00SDVhMiAyIDAgMCAxLTItMnYtOWEyIDIgMCAwIDEgMi0yWiIvPgogICAgPHBhdGggZD0iTTcuNSA5LjVoOW0tOSA0SDE0Ii8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0KSI+CiAgICA8cGF0aCBkPSJNNS41IDMuNWg5bDQgNHYxM2gtMTN6TTE0IDMuNVY4aDQuNU05IDEyaDYuNU05IDE2aDUiLz4KICA8L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDgpIj4KICAgIDxwYXRoIGQ9Ik0yLjUgMTFoMTlhOS41IDkuNSAwIDAgMS0xOSAwWk05IDIwaDZNNyA3LjVjLTItMiAyLTIuNSAwLTVNMTIgNy41Yy0yLTIgMi0yLjUgMC01TTE3IDcuNWMtMi0yIDItMi41IDAtNSIvPgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MikiPgogICAgPHBhdGggZD0iTTE5IDdWNGwtMTMgMmEzIDMgMCAwIDAtMi41IDN2OWEyIDIgMCAwIDAgMiAyaDE1VjdINm0xNC41IDRoLTVhMi41IDIuNSAwIDAgMCAwIDVoNSIvPgogICAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxMy41IiByPSIuNiIgZmlsbD0iIzY4NDg3OSIgc3Ryb2tlPSJub25lIi8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk2KSI+CiAgICA8cmVjdCB4PSIzLjUiIHk9IjUiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxNiIgcng9IjIiLz4KICAgIDxwYXRoIGQ9Ik03LjUgMi41VjdtOS00LjVWN20tMTMgMy41aDE3bS0xMiA1IDIgMiA0LjUtNC41Ii8+CiAgPC9nPgo8L3N2Zz4K") var(--topic-position,0%) center / 500% 100% no-repeat;
+}
+.topic-notes { --topic-position: 25%; }
+.topic-meal { --topic-position: 50%; }
+.topic-wallet { --topic-position: 75%; }
+.topic-calendar { --topic-position: 100%; }
+.region-topics :is(.topic-basket,.topic-care,.topic-home)::before {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MiIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDcyIDI0IiBzdHJva2U9IiM2ODQ4NzkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxnPgogICAgPHBhdGggZD0ibTYuNSAxMCA0LTYuNU0xNy41IDEwbC00LTYuNU0yLjUgMTBoMTlsLTIuNyAxMGgtMTR6TTkgMTMuNWwuNSAzTTE1IDEzLjVsLS41IDMiLz4KICA8L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQpIj4KICAgIDxwYXRoIGQ9Ik0xMiAyMC41IDQuNCAxM0E1LjMgNS4zIDAgMCAxIDEyIDUuNiA1LjMgNS4zIDAgMCAxIDE5LjYgMTNaIi8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4KSI+CiAgICA8cGF0aCBkPSJtMi41IDExIDkuNS04IDkuNSA4TTUuNSA5LjVWMjFoMTNWOS41TTEwIDIxdi02aDR2NiIvPgogIDwvZz4KPC9zdmc+Cg==");
+  background-size: 300% 100%;
+}
+.topic-care { --topic-position: 50%; }
+.topic-home { --topic-position: 100%; }
+.region-card .wp-block-buttons { align-self: end; margin: 2px var(--card-inset) 16px; }
+.region-card .wp-block-button__link { min-height: 44px; padding: 8px 15px; background: #f1ebf4; color: #533661; }
+.selection-width .wp-block-button__link:hover { background: #493158; color: #fff; }
+.comparison-enquiry {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 24px;
+  margin-block: 22px 0; padding: 4px 0 4px 18px; border-left: 3px solid #c8b5d2;
+}
+.comparison-enquiry p:first-child { font-size: .9rem; color: #505d69; }
+.comparison-enquiry .wp-block-buttons { grid-column: 2; grid-row: 1 / 3; }
+.selection-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding-block: clamp(32px,4vw,64px); }
+.selection-option {
+  --option-ink: #5b3e67; --option-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xOSAxMGMwIDUtNyAxMS03IDExUzUgMTUgNSAxMGE3IDcgMCAxIDEgMTQgMFoiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEwIiByPSIyLjEiLz48L3N2Zz4K");
+  display: flex; flex-direction: column; align-items: start; gap: 14px;
+  padding: clamp(22px,2.6vw,40px); background: #f1ebf3; border-radius: 18px 0 0 18px;
+}
+.selection-option + .selection-option {
+  --option-ink: #315952; --option-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Im0yIDExIDEwLTggMTAgOE01IDl2MTJoMTRWOW0tOSAxMnYtNmg0djYiLz48L3N2Zz4K");
+  background: #e6efea; border-radius: 0 18px 18px 0;
+}
+.selection-option h2 { color: var(--option-ink); font-size: clamp(1.55rem,2.25vw,2.15rem); max-width: 22ch; }
+.selection-option h2::before {
+  content: ''; display: block; width: 32px; height: 32px; margin-bottom: 12px;
+  background: var(--option-ink); mask: var(--option-icon) center/contain no-repeat;
+}
+.selection-option p { max-width: 54ch; }
+.selection-option .wp-block-buttons { margin-top: auto; }
+.selection-option .wp-block-button__link {
+  padding: 5px 0; min-height: 44px; background: transparent; border: 0; border-radius: 0;
+  color: var(--option-ink); text-decoration: underline; text-underline-offset: .25em;
+}
+.selection-option .wp-block-button__link:hover { background: transparent; color: var(--option-ink); box-shadow: none; }
+.selection-contact { background: #362c46; color: #fffaf4; }
+.selection-consult {
+  display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); align-items: center;
+  gap: clamp(28px,5vw,84px); padding-block: clamp(28px,3.5vw,50px);
+}
+.selection-consult-photo { position: relative; aspect-ratio: 1.88; }
+.selection-consult-photo img { border-radius: 40px 6px 40px 6px; object-position: center 43%; }
+.selection-consult-copy h2 { max-width: 22ch; color: inherit; font-size: clamp(1.9rem,3.2vw,2.9rem); }
+.selection-consult-copy p { max-width: 50ch; margin-block: 12px 18px; color: #f1e9f0; }
+.selection-consult .wp-block-button__link { background: #fff3df; color: #432e53; }
+.selection-consult .wp-block-button__link:hover { background: #fff; color: #432e53; }
+.selection-steps { background: #f4f0e9; }
+.selection-checks .hiring-support strong { color: #624577; }
+@media (max-width: 1080px) {
+  .region-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .selection-page { grid-template-columns: 1fr; border-radius: 8px 22px 8px 22px; }
+  .selection-lead { padding: 24px; }
+  .selection-lead h1 { font-size: clamp(2rem,6.5vw,2.7rem); }
+  .selection-window { min-height: 0; height: clamp(140px,40vw,230px); }
+  .selection-window img { border-radius: 0 0 8px 22px; }
+  .comparison-enquiry { grid-template-columns: 1fr; gap: 7px; }
+  .comparison-enquiry .wp-block-buttons { grid-area: auto; margin-top: 3px; }
+  .selection-options { grid-template-columns: 1fr; }
+  .selection-option { border-radius: 16px 16px 0 0; gap: 10px; }
+  .selection-option + .selection-option { border-radius: 0 0 16px 16px; }
+  .selection-option h2 { display: flex; align-items: start; gap: 12px; max-width: none; }
+  .selection-option h2::before { flex: none; width: 25px; height: 25px; margin: 0; }
+  .selection-consult { grid-template-columns: 1fr; gap: 22px; }
+  .selection-consult-photo { aspect-ratio: 2.35; }
+}
+@media (max-width: 560px) {
+  .region-grid { grid-template-columns: 1fr; gap: 10px; }
+  .region-card {
+    grid-row: auto; grid-template: auto auto auto / 30% minmax(0,1fr);
+    column-gap: 14px; row-gap: 6px;
+  }
+  .region-media { grid-row: 1 / 4; aspect-ratio: auto; min-height: 100%; border-radius: 15px 0 0 15px; }
+  .region-media .region-photo { position: absolute; inset: 0; }
+  .region-philippines .region-photo img { object-position: 55% center; }
+  .region-media .region-flag { left: 8px; bottom: 8px; }
+  .region-card h3 { margin: 12px 10px 0 0; }
+  .region-card .region-topics { margin: 0 8px 0 0; gap: 4px; }
+  .region-topics li { font-size: .9rem; gap: 6px; }
+  .region-card .wp-block-buttons { margin: 0 8px 5px 0; }
+  .region-card .wp-block-button__link { padding: 4px 0; background: transparent; }
+  .region-card .wp-block-button__link:hover { background: transparent; color: #493158; text-decoration: underline; }
+}
 .feedback-band { background: var(--blue); color: white; }
 .feedback-intro p,.guide-heading p { margin-top: 20px; }
 .featured-feedback { font-size: clamp(1.4rem,2.45vw,2.4rem); line-height: 1.3; letter-spacing: -.025em; }
@@ -200,6 +352,115 @@ section[id] { scroll-margin-top: 20px; }
 .press-link { margin-top: 16px; }
 .question-topic h3 { margin-bottom: 15px; }
 .question-topic + .question-topic { margin-top: 32px; }
+
+/* FAQ topic index and independently expanding question columns. */
+.faq-page.wrap { width: min(92%, 74rem); padding-block: clamp(12px, 2vw, 30px) clamp(32px, 5vw, 72px); }
+.faq-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+  padding: clamp(22px, 3.3vw, 46px);
+  background: #efe9f2;
+  border-radius: 12px 38px 12px 12px;
+}
+.faq-intro h1 { color: #304b6d; font-size: clamp(2.2rem, 4.2vw, 4rem); }
+.faq-intro p { max-width: 54ch; margin-top: 12px; }
+.faq-heading .faq-topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.faq-topic-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 14px;
+  color: #573866;
+  background: #fffcfa;
+  border: 1px solid #d5c8da;
+  border-radius: 24px;
+  font-size: .93rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.faq-topic-links a::after { content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-1px) rotate(45deg); }
+.faq-topic-links a:hover { border-color: #795185; }
+.faq-filters { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 6px 12px; align-items: end; }
+.faq-filters label { display: grid; gap: 6px; font-weight: 650; font-size: .93rem; }
+.faq-filters :is(input, select) {
+  width: 100%; min-width: 0; min-height: 46px; padding: 8px 11px;
+  border: 1px solid #b9a9c1; border-radius: 8px; background-color: #fffdfa;
+  color: var(--ink); font: 400 1rem/1.4 var(--sans);
+}
+.faq-filters input::placeholder { color: #655f69; }
+.faq-filters :is(input, select):focus-visible { outline: 2px solid #654679; outline-offset: 2px; }
+.faq-filter-feedback {
+  grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; min-height: 44px; color: #51495a; font-size: .9rem;
+}
+.faq-filter-feedback button {
+  flex: none; padding: 6px 0; min-height: 44px; border: 0; background: transparent;
+  color: #604073; font: inherit; font-weight: 650; text-decoration: underline; cursor: pointer;
+}
+.faq-page [hidden] { display: none; }
+.faq-page .faq-topic { margin-top: clamp(24px, 2.5vw, 36px); }
+.faq-topic h2 { margin: 0 0 clamp(20px, 2vw, 28px); color: #304b6d; font-size: clamp(1.45rem, 2.1vw, 2rem); }
+.faq-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(12px, 1.4vw, 20px); }
+.faq-columns > .faq-stack { margin: 0; }
+.faq-stack { display: grid; gap: 6px; }
+.faq-stack > details { margin: 0; border: 1px solid #d9d0dd; border-radius: 9px; background: #fffdfa; }
+.faq-stack summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+  padding: 6px clamp(14px, 1.5vw, 22px);
+  font-weight: 650;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+.faq-stack summary::-webkit-details-marker { display: none; }
+.faq-stack summary::after {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #654679;
+  background: linear-gradient(currentColor, currentColor) center / 10px 1.5px no-repeat,
+              linear-gradient(currentColor, currentColor) center / 1.5px 10px no-repeat, #f3edf4;
+}
+.faq-stack details[open] summary::after { background-size: 10px 1.5px, 0 0; }
+.faq-stack summary:is(:hover, :focus-visible), .faq-stack details[open] summary { color: #654679; }
+.faq-stack details > :is(p, ul) { margin: 0 clamp(14px, 1.5vw, 22px) 12px; line-height: 1.55; }
+.faq-stack details > ul { padding-inline-start: 1.3em; }
+.faq-stack details > :last-child:not(summary) { margin-bottom: 18px; }
+.faq-sources { color: #604073; font-size: .93rem; }
+@media (max-width: 760px) {
+  .faq-heading { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 680px) {
+  .faq-heading .faq-topic-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .faq-topic-links a { width: 100%; height: 100%; justify-content: space-between; gap: 5px; padding-inline: 10px; font-size: .87rem; line-height: 1.25; }
+  .faq-topic-links a::after { flex: none; }
+  .faq-columns { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .faq-stack summary { min-height: 48px; }
+}
+@media (forced-colors: active) {
+  .faq-stack summary::after { width: 8px; height: 8px; border: solid ButtonText; border-width: 0 2px 2px 0; border-radius: 0; transform: rotate(45deg); }
+  .faq-stack details[open] summary::after { transform: rotate(225deg); }
+}
+.faq-columns:has(> .faq-stack[hidden]) > .faq-stack:not([hidden]) { grid-column: 1 / -1; }
+@media (max-width: 560px) {
+  .faq-filters { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
 @media (max-width: 700px) {
   .origins-heading { display: block; }
   .origins-heading > p { margin-top: 14px; }
@@ -214,7 +475,6 @@ section[id] { scroll-margin-top: 20px; }
   .contact-info { gap: 8px 14px; }
 }
 @media (max-width: 980px) {
-  :root, .editor-styles-wrapper { --masthead-height: 75px; }
   .masthead { gap: 10px; }
   .brand-logo { width: 111px; }
   .masthead > .wp-block-buttons { margin-left: auto; }
@@ -248,6 +508,7 @@ section[id] { scroll-margin-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .wp-block-button__link:hover::after { transform: none; }
   .wp-block-button__link::after { transition: none; }
 }
 
@@ -293,6 +554,21 @@ body:has(> .preview-header),.wp-site-blocks:has(> .site-main) {
   min-height: 100vh;
 }
 body > #content,.wp-site-blocks > .site-main { flex: 1; }
+
+/* Place the gap on main so WordPress block margin resets cannot collapse it. */
+main:is(.site-main, #content) {
+  padding-block-end: clamp(36px, 4.5vw, 64px);
+}
+
+/* Unboxed final sections get their outer spacing from main. */
+main:is(.site-main, #content) :is(.policy-page, .join-layout, .contact-office):last-child {
+  margin-block-end: 0;
+}
+main:is(.site-main, #content) :is(.about-credentials, .article-index, .journal-story, .country-page, .faq-page, .route-links, .training-curriculum, .reading):last-child,
+main:is(.site-main, #content) .family-visit > .home-office:last-child {
+  padding-block-end: 0;
+}
+
 .contact-band { background: var(--light); }
 .contact-lead > p { margin-top: 14px; max-width: 38ch; }
 .contact-info { align-self: center; }
@@ -460,11 +736,27 @@ button,input,select,textarea { font-family: inherit; }
 }
 
 /* Shared site navigation */
-.masthead.wrap { position: relative; z-index: 10; gap: clamp(.6rem,1.4vw,1.5rem); }
-.masthead .brand-logo { width: clamp(6.1rem,8vw,8rem); }
+header:has(> .masthead) {
+  flex: none;
+  position: relative;
+  z-index: 10;
+  background: #fff;
+  color: var(--ink);
+}
+.masthead.wrap {
+  --sans: Arial, Helvetica, sans-serif;
+  --action-lift: 0px;
+  position: relative;
+  block-size: var(--masthead-height);
+  font-family: var(--sans);
+  width: min(calc(100% - 2rem), 78rem);
+  gap: clamp(.6rem,1.4vw,1.25rem);
+}
+.masthead .brand-logo { width: 6.5rem; }
+.masthead .brand-logo img { aspect-ratio: 404 / 159; }
 .agency-languages { display: inline-flex; align-items: center; min-height: 44px; flex: none; text-decoration: none; }
 button.agency-languages { appearance: none; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.language-track { display: inline-flex; align-items: center; padding: 3px; border: 1px solid #cbbfd2; border-radius: 2rem; background: #f5eff6; }
+.language-track { display: inline-grid; grid-template-columns: minmax(4.05rem,max-content) minmax(2.9rem,max-content); align-items: center; text-align: center; padding: 3px; border: 1px solid #cbbfd2; border-radius: 2rem; background: #f5eff6; }
 .language-track span { padding: .28rem .55rem; border-radius: 2rem; color: #584562; font: 700 .78rem/1.35 var(--sans); white-space: nowrap; }
 .agency-languages[data-current="en"] [lang="en"],.agency-languages[data-current="zh"] [lang="zh"] { color: white; background: #654679; }
 .agency-languages:hover .language-track { border-color: #765584; }
@@ -484,6 +776,13 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 .agency-menu .nav-group > summary { min-height: 44px; gap: .32rem; }
 .agency-menu .nav-group > summary::after { content: ''; width: .35rem; height: .35rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
 .agency-menu .nav-group[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.nav-list > .menu-linked-parent { position: relative; display: flex; align-items: center; }
+.nav-list > .menu-linked-parent .nav-group { position: static; }
+.agency-menu .menu-linked-parent > .nav-group > summary,
+.agency-menu .menu-linked-parent > button.wp-block-navigation__submenu-icon {
+  width: 26px; min-height: 36px; margin: 0; padding: 0; align-items: center; justify-content: center;
+}
+.agency-menu .menu-linked-parent > button.wp-block-navigation__submenu-icon svg { width: 12px; height: 12px; }
 .agency-menu .nav-group > ul,.agency-menu .wp-block-navigation__submenu-container {
   padding: .45rem; margin: 0; border: 1px solid #ddd4e1; background: #fffcf9; border-radius: 14px; box-shadow: 0 12px 32px #3823401a;
 }
@@ -492,7 +791,48 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 .agency-menu .nav-group a:hover,.agency-menu .wp-block-navigation__submenu-container a:hover { background: #f3edf5; }
 .agency-menu a.menu-contact,.agency-menu .menu-contact > a { display: inline-flex; align-items: center; min-height: 40px; padding: .45rem .95rem; border-radius: 2rem; color: #603b70; background: #f4eaf3; }
 .agency-menu a.menu-contact:is(:hover,:focus-visible),.agency-menu .menu-contact > a:is(:hover,:focus-visible) { background: #e9d9eb; }
-@media (max-width:1199px) {
+@media (min-width: 1200px) {
+  .agency-menu .nav-panel { display: none; }
+  .agency-menu :is(.wp-block-navigation__container,.nav-list) {
+    flex-wrap: nowrap;
+    gap: clamp(.4rem,calc(3vw - 1.8rem),.875rem);
+  }
+  /* Reserve room for both languages on the standard nine-link menu, including before fonts load. */
+  .agency-menu :is(.wp-block-navigation__container,.nav-list):has(> li:nth-child(9):last-child) {
+    display: grid;
+    grid-template-columns: minmax(2.7rem,max-content) minmax(4.2rem,max-content) minmax(6.55rem,max-content)
+      minmax(8.25rem,max-content) minmax(9rem,max-content) minmax(5.65rem,max-content)
+      minmax(5.5rem,max-content) minmax(3.75rem,max-content) minmax(6.85rem,max-content);
+  }
+  .agency-menu :is(.wp-block-navigation__container,.nav-list) > li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .agency-menu :is(.wp-block-navigation__container,.nav-list) > li > :is(a,button),
+  .agency-menu .nav-group > summary { display: inline-flex; align-items: center; min-height: 44px; }
+  .agency-menu .menu-linked-parent > button.wp-block-navigation__submenu-icon,
+  .agency-menu .menu-linked-parent > .nav-group > summary { min-height: 44px; }
+  .agency-menu .menu-contact > a,.agency-menu a.menu-contact { width: 100%; justify-content: center; }
+  .agency-menu .nav-list > li > .nav-group { position: static; }
+  .agency-menu .nav-group > ul,
+  #page-top .has-child > .wp-block-navigation__submenu-container {
+    inset-inline-start: 0;
+    width: 14rem;
+    min-width: 14rem;
+  }
+  .agency-menu .nav-group > ul a,.agency-menu .wp-block-navigation__submenu-container a { white-space: normal; }
+  .agency-menu .menu-toggle-parent > .wp-block-navigation__submenu-icon { pointer-events: none; }
+  .agency-menu .menu-toggle-parent > .wp-block-navigation-submenu__toggle::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+}
+@media (width < 1200px) {
+  .agency-menu .nav-panel:not([open]) + .nav-list { display: none; }
   .masthead .agency-languages { margin-inline-start: auto; }
   .masthead .agency-menu { order: 3; margin: 0; }
   .agency-menu .nav-panel > summary { display: flex; min-height: 44px; gap: .45rem; padding-inline: .6rem; }
@@ -500,6 +840,10 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
   .agency-menu .nav-list { position: absolute; right: 0; top: 100%; display: block; width: min(100%,24rem); max-height: calc(100dvh - var(--masthead-height) - 1rem); overflow: auto; overscroll-behavior: contain; padding: .55rem .8rem; border: 1px solid #ddd4e1; border-radius: 14px; background: #fffcf9; box-shadow: 0 12px 32px #3823401a; }
   .agency-menu .nav-list > li > a,.agency-menu .nav-group > summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding-inline: .75rem; }
   .agency-menu .nav-group > ul { position: static; background: #f5f0f6; border: 0; box-shadow: none; }
+  .nav-list > .menu-linked-parent { display: grid; }
+  .nav-list > .menu-linked-parent > a,.nav-list > .menu-linked-parent > details { grid-area: 1 / 1; align-self: start; }
+  .nav-list > .menu-linked-parent > a { z-index: 1; margin-right: 44px; }
+  .agency-menu .menu-linked-parent > .nav-group > summary { width: 44px; min-height: 44px; margin-left: auto; }
   .agency-menu .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none; }
   .agency-menu .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex; padding: 10px; }
   .agency-menu .wp-block-navigation__responsive-container.is-menu-open { background: #fffcf9; }
@@ -539,6 +883,36 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
     transition: background-color .18s ease-out, box-shadow .18s ease-out;
   }
 }
+
+/* Give links, disclosure rows and menus the same response without moving their hit areas. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.agency-menu, main, .footer-shell, .cookie-panel) :where(a, button, summary) {
+    transition: color var(--feedback-time) var(--feedback-ease),
+      background-color var(--feedback-time) var(--feedback-ease),
+      border-color var(--feedback-time) var(--feedback-ease),
+      box-shadow var(--feedback-time) var(--feedback-ease);
+  }
+  :is(.questions, .journal-contents) summary::after { transition: transform .18s var(--feedback-ease); }
+  .faq-stack summary::after { transition: background-size .18s var(--feedback-ease); }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    :is(.questions, .faq-stack) details { interpolate-size: allow-keywords; }
+    :is(.questions, .faq-stack) details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size .18s var(--feedback-ease), content-visibility .18s allow-discrete;
+    }
+    :is(.questions, .faq-stack) details[open]::details-content { block-size: auto; }
+  }
+}
+.faq-stack summary { border-radius: 8px; }
+.faq-stack summary:focus-visible { outline-offset: -3px; }
+.faq-stack details[open] { border-color: #bdaac8; }
+@media (hover: hover) and (pointer: fine) {
+  .faq-stack summary:hover, .journal-contents a:hover { background-color: #f2ecf4; }
+  .testimonial-reader .testimonial-dismiss:hover { background: #f3edf4; border-radius: 50%; }
+  .office-visit-form summary:hover, .testimonial-full summary:hover { text-decoration: underline; }
+}
+html:has(.testimonial-reader[open]) { overflow: hidden; }
 @media (max-width: 360px) {
   .masthead.wrap { gap: .3rem; }
   .masthead .brand-logo { width: 5.3rem; }
@@ -609,33 +983,45 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 .award-mark img { display: block; width: 100%; height: auto; }
 .badge-copy p { margin-top: 4px; }
 .badge-copy p:last-child { font-size: .86rem; }
-.infant-intro,.infant-section { width: min(90%,74rem); padding-block: clamp(32px,4vw,64px); }
-.infant-intro,.infant-match,.infant-faq { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(26px,5vw,72px); align-items: center; }
-.infant-intro h1 { color: #304b6d; font-size: clamp(2.55rem,4.9vw,4.75rem); }
-.infant-section h2 { color: #304b6d; font-size: clamp(1.85rem,3vw,3rem); }
-.infant-hero-photo img { width: 100%; display: block; aspect-ratio: 3/2; object-fit: cover; border-radius: 10px 54px 10px 54px; }
-.infant-intro p,.infant-section p { margin-top: 12px; max-width: 60ch; }
-.infant-intro .wp-block-buttons,.infant-section .wp-block-buttons { margin-top: 20px; }
-.infant-intro .wp-block-button__link,.infant-section .wp-block-button__link { background: #624577; border-radius: 24px; }
-.infant-assistance { background: #f3eef4; }
-.infant-duties { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px 28px; margin-top: 24px; }
-.infant-duty { padding: 14px 0 2px; border-top: 2px solid #c2aecb; }
-.infant-duty h3 { font-size: 1.27rem; color: #624577; }
-.infant-duty p { margin-top: 5px; }
-.infant-reasons ul { margin: 0; padding-inline-start: 1.35em; }
-.infant-reasons li { padding: 8px 0; border-bottom: 1px solid #d9cddc; }
-.infant-reasons li::marker { color: #795185; }
-.infant-faq { border-top: 1px solid #d9cddc; align-items: start; }
-.infant-faq .questions { min-width: 0; }
-.infant-contact { background: #eae4ee; }
+:is(.care-intro,.care-section,.infant-intro,.infant-section) { width: min(90%,74rem); padding-block: clamp(32px,4vw,64px); }
+:is(.care-intro,.care-match,.care-faq,.infant-intro,.infant-match,.infant-faq) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(26px,5vw,72px); align-items: center; }
+:is(.care-intro,.infant-intro) h1 { color: #304b6d; font-size: clamp(2.55rem,4.9vw,4.75rem); }
+:is(.care-section,.infant-section) h2 { color: #304b6d; font-size: clamp(1.85rem,3vw,3rem); }
+:is(.care-hero-photo,.infant-hero-photo) img { width: 100%; display: block; aspect-ratio: 3/2; object-fit: cover; border-radius: 10px 54px 10px 54px; }
+:is(.care-intro,.care-section,.infant-intro,.infant-section) p { margin-top: 12px; max-width: 60ch; }
+:is(.care-intro,.care-section,.infant-intro,.infant-section) .wp-block-buttons { margin-top: 20px; }
+:is(.care-intro,.care-section,.infant-intro,.infant-section) .wp-block-button__link { background: #624577; border-radius: 24px; }
+:is(.care-assistance,.infant-assistance) { background: #f3eef4; }
+:is(.care-duties,.infant-duties) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px 28px; margin-top: 24px; }
+:is(.care-duty,.infant-duty) { padding: 14px 0 2px; border-top: 2px solid #c2aecb; }
+:is(.care-duty,.infant-duty) h3 { font-size: 1.27rem; color: #624577; }
+:is(.care-duty,.infant-duty) p { margin-top: 5px; }
+:is(.care-reasons,.infant-reasons) ul { margin: 0; padding-inline-start: 1.35em; }
+:is(.care-reasons,.infant-reasons) li { padding: 8px 0; border-bottom: 1px solid #d9cddc; }
+:is(.care-reasons,.infant-reasons) li::marker { color: #795185; }
+:is(.care-faq,.infant-faq) { border-top: 1px solid #d9cddc; align-items: start; }
+:is(.care-faq,.infant-faq) .questions { min-width: 0; }
+:is(.care-contact,.infant-contact) { background: #eae4ee; }
+.hiring-process { background: #f3eef4; }
+.hiring-steps { margin: 0; padding-inline-start: 2rem; }
+.hiring-steps li { padding: .85rem 0 .95rem .45rem; border-bottom: 1px solid #d9cddc; }
+.hiring-steps li:first-child { padding-top: 0; }
+.hiring-steps li::marker,.hiring-steps strong { color: #624577; font-size: 1.17rem; font-weight: 700; }
+.hiring-steps strong { line-height: 1.35; }
+.hiring-support { margin: 0; padding: 0; list-style: none; }
+.hiring-support li { position: relative; padding: .7rem 0 .7rem 1.8rem; border-bottom: 1px solid #d9cddc; }
+.hiring-support li::before {
+  content: ""; position: absolute; inset-inline-start: .15rem; top: 1.03rem;
+  width: .43rem; height: .75rem; border: solid #795185; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
 @media (max-width: 900px) {
   .about-evidence { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .recognition-badge { grid-column: 1/-1; }
 }
 @media (max-width: 700px) {
-  .infant-intro,.infant-match,.infant-faq { grid-template-columns: 1fr; gap: 22px; }
-  .infant-hero-photo img { aspect-ratio: 2/1; }
-  .infant-duties { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 18px; }
+  :is(.care-intro,.care-match,.care-faq,.infant-intro,.infant-match,.infant-faq) { grid-template-columns: 1fr; gap: 22px; }
+  :is(.care-hero-photo,.infant-hero-photo) img { aspect-ratio: 2/1; }
+  :is(.care-duties,.infant-duties) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 18px; }
 }
 @media (max-width: 520px) {
   .about-evidence { grid-template-columns: 1fr; }
@@ -646,8 +1032,132 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 .infant-duty:nth-child(4)::before { background-position-x: 60%; }
 .infant-duty:nth-child(5)::before { background-position-x: 80%; }
 .infant-duty:nth-child(6)::before { background-position-x: 100%; }
+
+.care-duty::before {
+  content: ""; display: block; width: 36px; height: 36px; margin-bottom: 10px;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAxNDQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY1NDU3NyIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPCEtLSBQZXJzb25hbCBjYXJlOiBzaG93ZXIgLS0+CiAgPGc+CiAgICA8cGF0aCBkPSJNNCAyMVY3YTQgNCAwIDAgMSA4IDB2MW0tNSA1YTUgNSAwIDAgMSAxMCAwem0yIDN2MW0zLTF2Mm0zLTJ2MW0tNSAzdjFtNC0xdjEiLz4KICA8L2c+CiAgPCEtLSBNb2JpbGl0eTogd2Fsa2luZyB3aXRoIGEgY2FuZSAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNCkiPgogICAgPGNpcmNsZSBjeD0iMTIiIGN5PSI0IiByPSIyIi8+CiAgICA8cGF0aCBkPSJtNyAxMyAyLTUgMy0xIDIgNSAzIDFtLTYtNS0xIDcgNCAzIDEgNG0tNS03LTEgNC0zIDNtMTEtOWExLjUgMS41IDAgMCAxIDMgMHY4Ii8+CiAgPC9nPgogIDwhLS0gTWVhbCBwcmVwYXJhdGlvbjogY292ZXJlZCBkaXNoIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4KSI+CiAgICA8cGF0aCBkPSJNMyAxNmE5IDkgMCAwIDEgMTggMHptLTEgM2gyMG0tMTAtMTJWNW0tMSAwaDIiLz4KICA8L2c+CiAgPCEtLSBDb21wYW5pb25zaGlwOiBjb252ZXJzYXRpb24gLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzIpIj4KICAgIDxwYXRoIGQ9Ik0xNiAxMGE2IDYgMCAwIDEtNiA2SDhsLTUgMyAxLTVhNiA2IDAgMCAxLTEuNS00QTYuNSA2LjUgMCAwIDEgOSA0aDFhNiA2IDAgMCAxIDYgNnoiLz4KICAgIDxwYXRoIGQ9Ik0xOC41IDlhNS41IDUuNSAwIDAgMSAyIDhsMSA0LTQtMmgtMmE1IDUgMCAwIDEtNC0xLjUiLz4KICA8L2c+CiAgPCEtLSBEYWlseSB3ZWxsYmVpbmc6IGEgZ2xhc3Mgb2Ygd2F0ZXIgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYpIj4KICAgIDxwYXRoIGQ9Ik01IDNoMTRsLTEuNyAxN2ExLjUgMS41IDAgMCAxLTEuNSAxLjNIOC4yQTEuNSAxLjUgMCAwIDEgNi43IDIwek02IDEwcTMtMiA2IDB0NiAwIi8+CiAgPC9nPgogIDwhLS0gSG91c2Vob2xkIHN1cHBvcnQ6IGEgY2xlYW4gaG9tZSAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjApIj4KICAgIDxwYXRoIGQ9Im0yIDExIDktOCA1LjUgNW0tMTIgMlYyMWgxM3YtNk05IDIxdi02aDR2Nm02LTE4IDEgMyAzIDEtMyAxLTEgMy0xLTMtMy0xIDMtMXoiLz4KICA8L2c+Cjwvc3ZnPgo=") var(--icon-position,0%) center / 600% 100% no-repeat;
+}
+.duty-mobility { --icon-position: 20%; }
+.duty-meals { --icon-position: 40%; }
+.duty-company { --icon-position: 60%; }
+.duty-wellbeing { --icon-position: 80%; }
+.duty-household { --icon-position: 100%; }
+.training-benefits { overflow: hidden; border-radius: 10px 48px 10px 28px; background: #f0eaf1; }
+.training-photo img { display: block; width: 100%; aspect-ratio: 1.85; object-fit: cover; object-position: 50% 18%; }
+.training-benefits h2 { margin: 16px 24px 4px; font-size: 1.2rem; color: #564167; }
+.training-benefits .hiring-support { padding: 0 24px 18px; }
+.training-benefits li { padding-block: 5px; border: 0; }
+.training-benefits li::before { top: 9px; }
+.training-about { background: #eaf1ee; }
+.training-partner-mark { width: fit-content; margin-top: 18px; padding: 8px 16px; background: #fff; border-radius: 8px; }
+.training-partner-mark img { display: block; width: 125px; height: auto; }
+.training-provider-copy > p:first-child { margin-top: 0; }
+.training-provider-copy .inline-action { font-weight: 600; color: #564167; }
+.care-duty:is(.duty-emergency,.duty-medication)::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDQ4IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NTQ1NzciIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxnPgogICAgPHJlY3QgeD0iMi41IiB5PSI3IiB3aWR0aD0iMTkiIGhlaWdodD0iMTQiIHJ4PSIyLjUiLz4KICAgIDxwYXRoIGQ9Ik04IDdWNWEyIDIgMCAwIDEgMi0yaDRhMiAyIDAgMCAxIDIgMnYybS00IDR2Nm0tMy0zaDYiLz4KICA8L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQpIj4KICAgIDxwYXRoIGQ9Ik00LjUgMTIuNWw4LThhNSA1IDAgMCAxIDcgN2wtOCA4YTUgNSAwIDAgMS03LTd6TTguNSA4LjVsNyA3Ii8+CiAgPC9nPgo8L3N2Zz4K"); background-size: 200% 100%; }
+.duty-medication { --icon-position: 100%; }
+.testimonials-hero { background: #f3efea; }
+.testimonials-hero .care-hero-photo img { aspect-ratio: 1.95; object-position: center 42%; }
+.testimonial-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.testimonial-heading h2 { max-width: 22ch; }
+.testimonial-reviews .testimonial-heading .wp-block-buttons { flex: none; margin: 0; }
+.testimonial-feed { padding-top: 26px; }
+.testimonial-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(12px,1.4vw,20px); }
+.testimonial-score,.testimonial-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(18px,1.8vw,28px); border-radius: 16px; }
+.testimonial-score { justify-content: center; align-items: flex-start; color: #263e55; background: #e8eeea; }
+.testimonial-score:only-child { grid-column: 1 / -1; }
+.testimonial-score-label { font-weight: 650; }
+.testimonial-score-number { display: flex; align-items: baseline; gap: .3em; margin-top: 4px; line-height: 1; }
+.testimonial-score-number strong { font-size: clamp(3.25rem,5vw,4.75rem); font-weight: 550; letter-spacing: -.075em; }
+.testimonial-score-number > span,.testimonial-count { color: #465e62; }
+.testimonial-score a { margin-top: 16px; font-weight: 600; }
+.testimonial-card { background: #fffefa; border: 1px solid #ddd6ce; color: #253d57; }
+.testimonial-card.testimonial-feature { grid-column: span 2; background: #554066; color: #fffaf5; border-color: #554066; }
+.testimonial-byline { display: grid; grid-template-columns: 40px minmax(0,1fr) auto; gap: 10px; align-items: center; }
+.testimonial-avatar { width: 40px; height: 40px; display: grid; place-items: center; position: relative; overflow: hidden; border-radius: 50%; background: #eee8f0; color: #564167; }
+.testimonial-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.testimonial-byline h3 { font: 650 1rem/1.25 var(--sans); letter-spacing: -.015em; overflow-wrap: anywhere; }
+.testimonial-byline time { display: block; margin-top: 2px; color: #576371; font-size: .8rem; }
+.testimonial-rating { color: #956415; font-size: .92rem; letter-spacing: .05em; white-space: nowrap; }
+.testimonial-feature .testimonial-rating { color: #ffda8a; }
+.testimonial-feature .testimonial-byline time { color: #eee3f0; }
+.testimonial-card blockquote,.testimonial-reader blockquote { margin: 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+.testimonial-card > .testimonial-excerpt { margin-block: 17px 20px; line-height: 1.55; }
+.testimonial-feature > .testimonial-excerpt { max-width: 29ch; font-weight: 500; font-size: clamp(1.6rem,2.45vw,2.35rem); letter-spacing: -.035em; line-height: 1.14; }
+.testimonial-links { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 12px; margin-top: auto; }
+.testimonial-original,.testimonial-full summary { color: #59456a; font: 600 .88rem/1.45 var(--sans); text-decoration: underline; text-underline-offset: .18em; }
+.testimonial-feature .testimonial-original,.testimonial-feature .testimonial-full summary { color: inherit; }
+.testimonial-full summary { cursor: pointer; list-style: none; }
+.testimonial-full summary::-webkit-details-marker { display: none; }
+.testimonial-full:not([open]) .testimonial-close,.testimonial-full[open] .testimonial-open,
+.testimonial-card:has(.testimonial-full[open]) > .testimonial-excerpt { display: none; }
+.testimonial-full[open] { flex-basis: 100%; margin-top: 15px; }
+.testimonial-full[open] .testimonial-verbatim { margin-block: 10px; }
+.testimonial-verbatim { white-space: pre-line; }
+.testimonial-reader { box-sizing: border-box; width: min(35rem,calc(100% - 2rem)); max-height: 80vh; max-height: 80dvh; margin: auto; padding: clamp(20px,4vw,36px); color: var(--ink); background: #fffefa; border: 1px solid #d8cddc; border-radius: 18px; box-shadow: 0 18px 80px #19283a40; overscroll-behavior: contain; }
+.testimonial-reader::backdrop { background: #1c243b8c; }
+.testimonial-reader .testimonial-byline { margin-right: 36px; }
+.testimonial-reader blockquote { margin-block: 20px; }
+.testimonial-reader .testimonial-dismiss { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: none; background: transparent; color: #59456a; cursor: pointer; }
+.testimonial-dismiss::before,.testimonial-dismiss::after { content: ''; position: absolute; top: 50%; left: 30%; width: 40%; height: 2px; background: currentColor; transform: rotate(45deg); }
+.testimonial-dismiss::after { transform: rotate(-45deg); }
+.testimonial-dismiss:focus-visible { outline-offset: -4px; border-radius: 50%; }
+.testimonial-contact p:first-child { margin-top: 0; }
+@media (max-width: 1000px) {
+  .testimonial-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .testimonial-card.testimonial-feature { grid-column: auto; }
+}
+@media (max-width: 650px) {
+  .testimonial-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .testimonial-feed { padding-top: 18px; }
+  .testimonial-grid { grid-template-columns: minmax(0,1fr); }
+  .testimonial-score { display: grid; grid-template-columns: auto 1fr; align-items: center; justify-content: start; gap: 0 16px; }
+  .testimonial-score-number { grid-column: 1; grid-row: 1 / 3; margin: 0; }
+  .testimonial-score-label,.testimonial-count { grid-column: 2; }
+  .testimonial-score a { grid-column: 1 / -1; margin-top: 8px; }
+}
+@media (max-width: 520px) {
+  .care-duties { grid-template-columns: 1fr; }
+  .care-duty { display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; }
+  .care-duty::before { grid-row: 1 / 3; }
+}
+
+.press-logos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 12px; }
+.press-logos .publisher-mark { min-width: 0; margin: 0; }
+.press-logos .publisher-mark a { display: flex; width: 100%; height: 100%; min-height: 56px; align-items: center; justify-content: center; padding: 12px; background: #fff; border: 1px solid #d4c9d9; border-radius: 9px; }
+.press-logos .publisher-mark-dark a { background: #222536; border-color: #222536; }
+.press-logos .publisher-mark img { display: block; width: 100%; max-width: 168px; height: auto; }
+.press-logos a:is(:hover,:focus-visible) { box-shadow: 0 0 0 2px #82628d; }
+.about-evidence .press-logos { margin-top: 12px; grid-template-columns: 1fr; gap: 8px; }
+.about-evidence .publisher-mark a { padding-block: 8px; min-height: 44px; }
+.about-evidence .publisher-mark img { max-width: 148px; }
+
+.accreditation-logos { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); align-items: center; gap: clamp(10px,2vw,28px); margin-block: 20px; padding: clamp(10px,2vw,24px); background: white; border: 1px solid #ddd2dc; border-radius: 16px; }
+.accreditation-logos > figure { margin: 0; min-width: 0; }
+.accreditation-logos img { display: block; margin: auto; width: 100%; max-width: 170px; height: clamp(68px,8vw,108px); object-fit: contain; }
+.about-credentials > h3 { margin-top: 1.25rem; }
+@media (max-width: 640px) {
+  .accreditation-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .accreditation-logos > figure { width: calc((100% - 28px)/3); }
+}
+
+/* Legal pages, cookie preferences and the map's direct link. */
+.policy-page { width: min(90%, 46rem); margin: clamp(34px, 6vw, 82px) auto; }
+.policy-page h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.06; }
+.policy-page h2 { margin: 2rem 0 .65rem; font-size: clamp(1.35rem, 2.2vw, 1.8rem); line-height: 1.2; }
+.policy-page p { line-height: 1.65; margin: .65rem 0; overflow-wrap: anywhere; }
+.policy-page h1 + p { margin-top: 1.2rem; font-size: 1.15rem; }
+.cookie-panel { position: fixed; z-index: 1001; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); width: min(27rem, calc(100% - 32px)); max-height: 70vh; overflow: auto; box-sizing: border-box; padding: 20px 22px; border: 1px solid #d2c5d7; border-radius: 16px; background: #fffcf9; box-shadow: 0 4px 30px #2f21342b; color: #192e49; }
+.cookie-panel h2 { padding-right: 32px; font-size: 1.35rem; color: #3d2949; line-height: 1.2; }
+.cookie-panel p { font-size: .93rem; line-height: 1.45; margin: 8px 0; }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.cookie-actions button { flex: 1 1 auto; background: #efe8f1; border: 1px solid #bba8c5; border-radius: 24px; color: #50365d; font: inherit; font-weight: 650; font-size: .9rem; padding: 8px 12px; min-height: 44px; cursor: pointer; }
+.cookie-actions button:hover { background: #e3d7e8; }
+.cookie-close { position: absolute; top: 5px; right: 6px; width: 44px; height: 44px; background: transparent; color: #50365d; border: 0; font-size: 1.55rem; cursor: pointer; }
+.cookie-panel [role=alert] { color: #8a332f; }
+.cookie-panel[hidden], .cookie-panel [hidden], .footer-bar [hidden], .map-placeholder[hidden] { display: none; }
+a.office-map.map-placeholder { display: grid; place-content: center; text-align: center; padding: 1rem; color: #365445; background: #e7eee9; }
+a.office-map.map-placeholder[hidden] { display: none; }
 </style>
-<link rel="stylesheet" href="../navigation.css?v=9">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -660,7 +1170,7 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 </header>
 <main id="content"><div class="wp-block-group chapter country-page wrap">
 <div class="wp-block-group country-lead">
-<h1 class="wp-block-heading">Help with caregiver training costs</h1>
+<h1 class="wp-block-heading">Caregivers Training Grant in Singapore</h1>
 </div>
 <div class="wp-block-group country-detail">
 <p class="country-intro">The Agency for Integrated Care (AIC) administers Singapore’s Caregivers Training Grant. It can help cover the cost of approved courses for eligible caregivers, including domestic helpers.</p>
@@ -686,7 +1196,7 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 </div>
 <div class="wp-block-group footer-pages">
 <h2 class="wp-block-heading">Our agency</h2>
-<p><a href="../about/index.html">About Us</a><br><a href="../reviews/index.html">Testimonials</a><br><a href="../hiring-guide/index.html">Hiring guide</a><br><a href="../contact/index.html">Contact Us</a></p>
+<p><a href="../about/index.html">About Us</a><br><a href="../reviews/index.html">Testimonials</a><br><a href="../how-to-hire-a-maid/index.html">How to Hire a Maid</a><br><a href="../contact/index.html">Contact Us</a></p>
 </div>
 <div class="wp-block-group footer-office">
 <h2 class="wp-block-heading">Visit our office</h2>
@@ -695,7 +1205,7 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 </div>
 </div>
 <div class="wp-block-group footer-bar">
-<p class="agency-channels"><a href="https://wa.me/6588832566">WhatsApp</a> <a href="https://www.instagram.com/1.alphaemploymentagency/">Instagram</a> <a href="https://www.facebook.com/profile.php?id=100088337870947">Facebook</a> <a href="https://share.google/cA7vHMlhRLJ0Vrem0">Google reviews</a></p>
+<p class="agency-channels"><a href="https://wa.me/6588832566">WhatsApp</a> <a href="https://www.instagram.com/1.alphaemploymentagency/">Instagram</a> <a href="https://www.facebook.com/profile.php?id=100088337870947">Facebook</a> <a href="https://share.google/cA7vHMlhRLJ0Vrem0">Google reviews</a> <a href="../privacy-policy/index.html">Privacy Policy</a> <a href="../terms-of-use/index.html">Terms of Use</a> <a href="#cookie-settings" data-cookie-settings hidden>Cookie settings</a></p>
 <p><a href="https://adcendes.com.sg/">Design by AdCendes</a></p>
 <p><a href="#page-top">Back to top</a></p>
 </div>
@@ -703,7 +1213,135 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 </div>
 <figure class="wp-block-image size-full whatsapp-float"><a href="https://wa.me/6588832566"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0gMTIuMDExNzE5IDIgQyA2LjUwNTcxODcgMiAyLjAyMzQ4NDQgNi40NzgzNzUgMi4wMjE0ODQ0IDExLjk4NDM3NSBDIDIuMDIwNDg0NCAxMy43NDQzNzUgMi40ODE0Njg3IDE1LjQ2MjU2MyAzLjM1NTQ2ODggMTYuOTc2NTYyIEwgMiAyMiBMIDcuMjMyNDIxOSAyMC43NjM2NzIgQyA4LjY5MTQyMTkgMjEuNTU5NjcyIDEwLjMzMzg1OSAyMS45Nzc1MTYgMTIuMDA1ODU5IDIxLjk3ODUxNiBMIDEyLjAwOTc2NiAyMS45Nzg1MTYgQyAxNy41MTQ3NjYgMjEuOTc4NTE2IDIxLjk5NTA0NyAxNy40OTkxNDEgMjEuOTk4MDQ3IDExLjk5NDE0MSBDIDIyLjAwMDA0NyA5LjMyNTE0MDYgMjAuOTYyMTcyIDYuODE1NzM0NCAxOS4wNzYxNzIgNC45Mjc3MzQ0IEMgMTcuMTkwMTcyIDMuMDQwNzM0NCAxNC42ODM3MTkgMi4wMDEgMTIuMDExNzE5IDIgeiBNIDEyLjAwOTc2NiA0IEMgMTQuMTQ1NzY2IDQuMDAxIDE2LjE1MzEwOSA0LjgzMzc5NjkgMTcuNjYyMTA5IDYuMzQxNzk2OSBDIDE5LjE3MTEwOSA3Ljg1MTc5NjkgMjAuMDAwMDQ3IDkuODU4MTg3NSAxOS45OTgwNDcgMTEuOTkyMTg4IEMgMTkuOTk2MDQ3IDE2LjM5NjE4NyAxNi40MTM4MTIgMTkuOTc4NTE2IDEyLjAwNzgxMiAxOS45Nzg1MTYgQyAxMC42NzQ4MTIgMTkuOTc3NTE2IDkuMzU0NDA2MiAxOS42NDI4MTIgOC4xOTE0MDYyIDE5LjAwNzgxMiBMIDcuNTE3NTc4MSAxOC42NDA2MjUgTCA2Ljc3MzQzNzUgMTguODE2NDA2IEwgNC44MDQ2ODc1IDE5LjI4MTI1IEwgNS4yODUxNTYyIDE3LjQ5NjA5NCBMIDUuNTAxOTUzMSAxNi42OTUzMTIgTCA1LjA4Nzg5MDYgMTUuOTc2NTYyIEMgNC4zODk4OTA2IDE0Ljc2ODU2MiA0LjAyMDQ4NDQgMTMuMzg3Mzc1IDQuMDIxNDg0NCAxMS45ODQzNzUgQyA0LjAyMzQ4NDQgNy41ODIzNzUgNy42MDY3NjU2IDQgMTIuMDA5NzY2IDQgeiBNIDguNDc2NTYyNSA3LjM3NSBDIDguMzA5NTYyNSA3LjM3NSA4LjAzOTU0NjkgNy40Mzc1IDcuODEwNTQ2OSA3LjY4NzUgQyA3LjU4MTU0NjkgNy45MzY1IDYuOTM1NTQ2OSA4LjUzOTU3ODEgNi45MzU1NDY5IDkuNzY3NTc4MSBDIDYuOTM1NTQ2OSAxMC45OTU1NzggNy44MzAwNzgxIDEyLjE4MjYwOSA3Ljk1NTA3ODEgMTIuMzQ5NjA5IEMgOC4wNzkwNzgxIDEyLjUxNTYwOSA5LjY4MTc1IDE1LjExNTIzNCAxMi4yMTg3NSAxNi4xMTUyMzQgQyAxNC4zMjY3NSAxNi45NDYyMzQgMTQuNzU0ODkxIDE2Ljc4MjIzNCAxNS4yMTI4OTEgMTYuNzQwMjM0IEMgMTUuNjcwODkxIDE2LjY5OTIzNCAxNi42OTA0MzggMTYuMTM3Njg3IDE2Ljg5ODQzOCAxNS41NTQ2ODggQyAxNy4xMDY0MzcgMTQuOTcxNjg3IDE3LjEwNjkyMiAxNC40NzAxODcgMTcuMDQ0OTIyIDE0LjM2NzE4OCBDIDE2Ljk4MjkyMiAxNC4yNjMxODggMTYuODE2NDA2IDE0LjIwMTE3MiAxNi41NjY0MDYgMTQuMDc2MTcyIEMgMTYuMzE3NDA2IDEzLjk1MTE3MiAxNS4wOTAzMjggMTMuMzQ4NjI1IDE0Ljg2MTMyOCAxMy4yNjU2MjUgQyAxNC42MzIzMjggMTMuMTgyNjI1IDE0LjQ2NDgyOCAxMy4xNDA2MjUgMTQuMjk4ODI4IDEzLjM5MDYyNSBDIDE0LjEzMjgyOCAxMy42NDA2MjUgMTMuNjU1NzY2IDE0LjIwMTE4NyAxMy41MDk3NjYgMTQuMzY3MTg4IEMgMTMuMzYzNzY2IDE0LjUzNDE4OCAxMy4yMTg3NSAxNC41NTY2NDEgMTIuOTY4NzUgMTQuNDMxNjQxIEMgMTIuNzE4NzUgMTQuMzA1NjQxIDExLjkxNDkzOCAxNC4wNDE0MDYgMTAuOTYwOTM4IDEzLjE5MTQwNiBDIDEwLjIxODkzNyAxMi41MzA0MDYgOS43MTgyNjU2IDExLjcxNDg0NCA5LjU3MjI2NTYgMTEuNDY0ODQ0IEMgOS40MjcyNjU2IDExLjIxNTg0NCA5LjU1ODU5MzggMTEuMDc5MDc4IDkuNjgzNTkzOCAxMC45NTUwNzggQyA5Ljc5NTU5MzggMTAuODQzMDc4IDkuOTMxNjQwNiAxMC42NjM1NzggMTAuMDU2NjQxIDEwLjUxNzU3OCBDIDEwLjE4MDY0MSAxMC4zNzE1NzggMTAuMjIzNjQxIDEwLjI2NzU2MiAxMC4zMDY2NDEgMTAuMTAxNTYyIEMgMTAuMzg5NjQxIDkuOTM1NTYyNSAxMC4zNDcxNTYgOS43ODkwNjI1IDEwLjI4NTE1NiA5LjY2NDA2MjUgQyAxMC4yMjMxNTYgOS41MzkwNjI1IDkuNzM3NjI1IDguMzA2NSA5LjUxNTYyNSA3LjgxMjUgQyA5LjMyODYyNSA3LjM5NzUgOS4xMzExMjUgNy4zODc4NTk0IDguOTUzMTI1IDcuMzgwODU5NCBDIDguODA4MTI1IDcuMzc0ODU5NCA4LjY0MjU2MjUgNy4zNzUgOC40NzY1NjI1IDcuMzc1IHoiLz48L3N2Zz4K" alt="Chat with 1.Alpha on WhatsApp"/></a></figure>
 </footer>
-<script>
+    <section id="cookie-settings" class="cookie-panel" aria-labelledby="cookie-title" data-endpoint="" data-version="1" hidden>
+        <h2 id="cookie-title">Use optional cookies?</h2>
+        <p>Optional services load Google Maps, review media and third-party site tools. You can change your choice in the footer.</p>
+        <p data-current="accepted" hidden>Your current choice is to accept optional cookies.</p>
+        <p data-current="declined" hidden>Your current choice is to decline optional cookies.</p>
+        <p role="alert" data-save-error hidden>We could not save your choice. Please try again.</p>
+        <div class="cookie-actions">
+            <button type="button" data-choice="accepted">Accept optional</button>
+            <button type="button" data-choice="declined">Decline optional</button>
+        </div>
+        <button type="button" class="cookie-close" aria-label="Close cookie settings" hidden>×</button>
+    </section>
+    <script>
+(() => {
+    function initialise() {
+        const panel = document.querySelector('#cookie-settings');
+        if (!panel) return;
+        const {endpoint, version} = panel.dataset;
+        const buttons = [...panel.querySelectorAll('[data-choice]')];
+        const close = panel.querySelector('.cookie-close');
+        const error = panel.querySelector('[data-save-error]');
+        const settings = document.querySelector('[data-cookie-settings]');
+        const media = [...document.querySelectorAll('template[data-cookie-media]')];
+        const restored = [];
+        let loaded = false;
+        let scriptsStarted = false;
+        let pending = null;
+        let saved = read();
+        let opener;
+
+        function read() {
+            let value = '';
+            if (endpoint) {
+                value = (document.cookie.match(/(?:^|;\s*)alpha_cookie_choice=([^;]*)/) || [])[1];
+            } else {
+                try {
+                    const local = JSON.parse(localStorage.getItem('alpha_cookie_preview'));
+                    if (local && local.expires > Date.now()) value = local.value;
+                } catch {}
+            }
+            return ['accepted','declined'].find(choice => value === version + '.' + choice) || '';
+        }
+        function loadMedia() {
+            if (loaded) return;
+            loaded = true;
+            for (const template of media) {
+                // Reach only provides newsletter embeds. An enquiry form has no use for its script.
+                if (template.content.querySelector('#hostinger-reach-embed-js') && !document.querySelector('[data-reach-form]')) continue;
+                const fragment = document.importNode(template.content, true);
+                if (template.dataset.cookieMedia === 'map') template.previousElementSibling.hidden = true;
+                // The enqueued Trustindex script initialises the restored widget.
+                if (template.dataset.cookieMedia === 'widget' && document.querySelector('template[data-cookie-media="script"]')) {
+                    for (const script of fragment.querySelectorAll('script:not([src])')) {
+                        if (script.textContent.includes('tiLoaderFallback')) script.remove();
+                    }
+                }
+                if (fragment.querySelector('script[src]')) scriptsStarted = true;
+                restored.push(...fragment.childNodes);
+                template.after(fragment);
+            }
+        }
+        function show() {
+            panel.hidden = false;
+            close.hidden = !saved;
+            error.hidden = true;
+            for (const line of panel.querySelectorAll('[data-current]')) line.hidden = line.dataset.current !== saved;
+        }
+        function hide() {
+            panel.hidden = true;
+            if (opener) opener.focus({preventScroll:true});
+        }
+        function sync() {
+            saved = read();
+            if (saved === 'accepted') loadMedia();
+            else if (loaded) {
+                if (scriptsStarted) { location.reload(); return; }
+                // Keep any in-progress form, including selected files, in the current document.
+                for (const node of restored.splice(0)) node.remove();
+                for (const map of document.querySelectorAll('.map-placeholder')) map.hidden = false;
+                loaded = false;
+            }
+            if (saved) hide();
+            else show();
+        }
+        if (settings) {
+            settings.hidden = false;
+            settings.addEventListener('click', event => {
+                event.preventDefault();
+                opener = settings;
+                show();
+                buttons[0].focus({preventScroll:true});
+            });
+        }
+        close.addEventListener('click', hide);
+        panel.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && saved && !buttons[0].disabled) hide();
+        });
+        async function choose(choice) {
+            if (choice === saved) { hide(); return; }
+            for (const button of buttons) button.disabled = true;
+            close.disabled = true;
+            error.hidden = true;
+            try {
+                if (endpoint) {
+                    if (!pending || pending.choice !== choice) pending = {event:crypto.randomUUID(), choice, version};
+                    const result = await fetch(endpoint, {method:'POST', credentials:'same-origin',
+                        headers:{'Content-Type':'application/json'}, body:JSON.stringify(pending)});
+                    if (!result.ok || (await result.json()).choice !== choice) throw new Error();
+                } else {
+                    localStorage.setItem('alpha_cookie_preview', JSON.stringify({value:version + '.' + choice, expires:Date.now() + 180 * 86400000}));
+                }
+                if (read() !== choice) throw new Error();
+                pending = null;
+                sync();
+            } catch {
+                error.hidden = false;
+            } finally {
+                for (const button of buttons) button.disabled = false;
+                close.disabled = false;
+            }
+        }
+        for (const button of buttons) button.addEventListener('click', () => choose(button.dataset.choice));
+        sync();
+        window.addEventListener('pageshow', event => { if (event.persisted) sync(); });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && read() !== saved) sync(); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialise, {once:true});
+    else initialise();
+})();
 (() => {
   const panel = document.querySelector('.nav-panel');
   if (!panel) return;
@@ -755,6 +1393,453 @@ button.agency-languages { appearance: none; padding: 0; border: 0; background: t
 })();
 // Simplified Chinese copy shared by the WordPress theme and static preview.
 window.oneAlphaChinese = {
+  "Find a domestic helper in Singapore with our Bukit Timah maid agency. Compare helper profiles and tell us about your family's childcare, eldercare or household needs.": "联系我们在武吉知马的女佣中介，在新加坡寻找适合您家庭的家务帮手。比较人选资料，告诉我们您在育儿、长者照护或家务上的需要。",
+  "Meet the team at 1.Alpha, a licensed maid agency in Bukit Timah. See how we shortlist domestic helpers, arrange interviews and support families after placement.": "认识 1.Alpha 武吉知马持牌女佣中介团队，了解我们如何筛选家务帮手、安排面试，并在帮手到职后继续支持雇主家庭。",
+  "See how our domestic helper matching service works, from household requirements and candidate interviews to pre-arrival preparation and support after placement.": "了解新加坡家务帮手如何配对与安置，从家庭需求和面试，到抵达前的准备与到职后的支持。",
+  "Explore helpers from Indonesia, Myanmar, the Philippines and Mizoram, India. Compare language skills, household experience and hiring options for your family.": "了解来自印尼、缅甸、菲律宾及印度米佐拉姆的家务帮手，比较语言、家务经验及适合您家的聘用方式。",
+  "Looking for an Indonesian helper? Ask about Bahasa Indonesia or Malay, favourite meals and previous care experience, then arrange an interview with 1.Alpha.": "寻找印尼家务帮手？与 1.Alpha 安排面试，了解人选的印尼语或马来语沟通能力、熟悉的菜式及过往照护经验。",
+  "Explore domestic helpers from Myanmar. Discuss the languages you use at home, cooking preferences, prior household experience and hiring costs with our team.": "了解来自缅甸的家务帮手。告诉我们家人使用的语言和饮食习惯，一起了解人选的家务经验与聘用费用。",
+  "Find a Filipino domestic helper for your household in Singapore. Discuss spoken and written English, childcare experience and everyday duties at the interview.": "在新加坡为家人寻找菲律宾家务帮手。面试时可了解英语沟通与书写能力、育儿经验及日常家务分工。",
+  "Explore domestic helpers from Mizoram, India. Check each candidate's languages, household skills and availability with our Singapore agency before interviewing.": "了解来自印度米佐拉姆的家务帮手。面试前可向我们核实人选掌握的语言、家务技能及可到职日期。",
+  "Looking for a helper already in Singapore? Review a transfer helper's previous duties, reason for transfer and possible start date before arranging an interview.": "寻找已在新加坡的家务帮手？安排面试前，先了解人选以前负责的工作、转雇原因及可能的到职时间。",
+  "Find an elderly care helper for a parent in Singapore. Discuss experience with personal care, meals, mobility and companionship to find support for daily life at home.": "在新加坡为长辈寻找照护帮手。与我们讨论个人护理、膳食、行动协助及陪伴方面的经验，让家人在家得到日常支持。",
+  "Looking for a domestic helper with infant care experience in Singapore? Discuss feeding, bathing, naps and the support your family needs as your baby grows.": "在新加坡寻找有婴儿照护经验的家务帮手？谈谈喂奶、洗澡、小睡安排，以及宝宝成长过程中家人需要的协助。",
+  "Follow four steps to hire a domestic helper in Singapore, from describing your household needs and interviewing candidates to arranging documents and preparing for arrival.": "了解在新加坡聘请家务帮手的四个步骤，从说明家庭需要和安排面试，到准备文件及迎接帮手到家。",
+  "Find answers about maid agency fees, the monthly levy, insurance, work permits and rest days. Learn what Singapore employers should check before hiring a helper.": "查询新加坡女佣中介费用、每月征税、保险、工作准证及休息日，了解雇主在聘用帮手前应确认的事项。",
+  "Explore caregiver training for domestic helpers supporting seniors at home. See the skills covered, including personal care, mobility, meal preparation and companionship.": "了解为家务帮手提供的居家长者照护培训，包括个人护理、协助行动、准备膳食及陪伴。",
+  "Learn how Singapore's Caregivers Training Grant supports eligible families arranging training for a helper. Check AIC's eligibility guidance and approved courses.": "了解新加坡照护者培训补助金如何帮助符合条件的家庭安排帮手受训，并查看护联中心的资格说明及获批课程。",
+  "Read Google reviews of 1.Alpha Employment Agency. Hear how Singapore families describe helper interviews, the matching process and the support they received.": "阅读 1.Alpha 雇佣中介的 Google 评价，了解新加坡家庭在帮手面试、配对和到职支持方面的真实经历。",
+  "Read practical guides for families employing a domestic helper in Singapore, from interview questions and the first week at home to sharing an elderly parent's care routine.": "阅读为新加坡雇主家庭编写的实用指南，从帮手面试和到家第一周，到向帮手介绍长辈的日常照护安排。",
+  "Looking for domestic helper work in Singapore? Register your skills, languages and employment experience so 1.Alpha can discuss suitable opportunities with you.": "想在新加坡从事家务帮手工作？向 1.Alpha 登记您的技能、掌握的语言及工作经验，一起了解适合的机会。",
+  "Contact our Bukit Timah maid agency about hiring a domestic helper. Send a family enquiry or find our phone number, opening hours and Bukit Timah Shopping Centre address.": "联系武吉知马女佣中介，咨询聘请家务帮手。您也可查询联系电话、营业时间和武吉知马购物中心的办公地址。",
+  "Read how 1.Alpha Employment Agency handles family enquiries, helper registrations, cookies and privacy requests, and how to contact us about your personal data.": "了解 1.Alpha 如何处理家庭咨询、帮手求职登记、Cookie 与隐私申请，以及如何就个人资料联系我们。",
+  "Read the terms for using the 1.Alpha Employment Agency website, including family enquiries, domestic helper registrations and information about agency services.": "查阅 1.Alpha 雇佣中介网站的使用条款，包括家庭咨询、家务帮手登记及中介服务信息。",
+  "Plan a domestic helper interview around a real day in your home. Ask about past experience, compare expectations and leave time for the helper's own questions.": "根据家中的日常安排准备面试问题，了解帮手过去的经验、确认双方期望，并留时间让帮手提问。",
+  "Welcome a new domestic helper with a home tour, a shared meal and a simple check-in. Use these first-week tips to agree on routines and hear the helper's questions.": "借助家居介绍、共进一餐和简短交流迎接新帮手。用第一周的实用建议与帮手协商日常安排，倾听她的问题。",
+  "Build a one-page elderly care routine with your parent and domestic helper. Set out daily preferences, practical reminders and who to call when plans change.": "与长辈和家务帮手一起制作一页照护安排，记录日常喜好、实用提醒和计划有变时的联系人。",
+  "Maid Agency in Bukit Timah | About 1.Alpha": "武吉知马女佣中介简介 | 1.Alpha 雇佣中介",
+  "Domestic Helper Matching & Placement in Singapore | 1.Alpha": "新加坡家务帮手配对与安置服务 | 1.Alpha 雇佣中介",
+  "Choosing a Domestic Helper in Singapore | 1.Alpha": "在新加坡选择家务帮手 | 1.Alpha 雇佣中介",
+  "Indonesian Maid Agency in Singapore | 1.Alpha": "新加坡印尼女佣中介 | 1.Alpha 雇佣中介",
+  "Myanmar Maid Agency in Singapore | 1.Alpha": "新加坡缅甸女佣中介 | 1.Alpha 雇佣中介",
+  "Filipino Maid Agency in Singapore | 1.Alpha": "新加坡菲律宾女佣中介 | 1.Alpha 雇佣中介",
+  "Mizoram Helpers in Singapore | 1.Alpha Maid Agency": "在新加坡聘请米佐拉姆家务帮手 | 1.Alpha 雇佣中介",
+  "Transfer Maid Agency in Singapore | 1.Alpha": "新加坡转雇女佣中介 | 1.Alpha 雇佣中介",
+  "Elderly Care Helpers in Singapore | 1.Alpha Maid Agency": "新加坡长者照护帮手 | 1.Alpha 雇佣中介",
+  "Infant Care Helpers in Singapore | 1.Alpha Maid Agency": "新加坡婴儿照护帮手 | 1.Alpha 雇佣中介",
+  "How to Hire a Maid in Singapore | 1.Alpha Hiring Guide": "如何在新加坡聘请女佣 | 1.Alpha 雇佣中介",
+  "Hiring a Maid in Singapore FAQ | Costs, Levy & Permits": "新加坡聘请女佣常见问题：费用、征税与准证 | 1.Alpha 雇佣中介",
+  "Caregiver Training for Domestic Helpers in Singapore | 1.Alpha": "新加坡家务帮手照护培训 | 1.Alpha 雇佣中介",
+  "Caregivers Training Grant (CTG) in Singapore | 1.Alpha": "新加坡照护者培训补助金 | 1.Alpha 雇佣中介",
+  "1.Alpha Employment Agency Reviews | Singapore Families": "新加坡家庭对 1.Alpha 的评价",
+  "Domestic Helper Guides for Singapore Families | 1.Alpha": "新加坡家庭雇用家务帮手实用指南 | 1.Alpha 雇佣中介",
+  "Domestic Helper Jobs in Singapore | Register with 1.Alpha": "新加坡家务帮手求职登记 | 1.Alpha 雇佣中介",
+  "Contact 1.Alpha Maid Agency | Bukit Timah, Singapore": "联系武吉知马 1.Alpha 女佣中介",
+  "Privacy Policy | 1.Alpha Employment Agency": "1.Alpha 隐私政策",
+  "Website Terms of Use | 1.Alpha Employment Agency": "1.Alpha 网站使用条款",
+  "Domestic Helper Interview Questions for Families | 1.Alpha": "家务帮手面试问题 | 1.Alpha 雇佣中介",
+  "Your First Week with a New Domestic Helper | 1.Alpha": "与新家务帮手相处的第一周 | 1.Alpha 雇佣中介",
+  "Sharing an Elderly Parent’s Care Routine with a Helper | 1.Alpha": "如何与帮手分享长者的日常照护安排 | 1.Alpha 雇佣中介",
+  "Meet Our Maid Agency in Bukit Timah": "认识我们在武吉知马的女佣中介",
+  "Domestic Helper Matching and Placement": "家务帮手配对与安置",
+  "Domestic Helper Guides for Families": "家庭雇用家务帮手实用指南",
+  "Choose a Domestic Helper for Your Family": "为家人选择合适的家务帮手",
+  "Caregivers Training Grant in Singapore": "新加坡照护者培训补助金",
+  "Elderly Care Helpers for Your Family": "为家人寻找长者照护帮手",
+  "Infant Care Helpers for Your Baby": "为宝宝寻找婴儿照护帮手",
+  "Hiring a Maid in Singapore: Common Questions": "在新加坡聘请女佣的常见问题",
+  "What Families Say About 1.Alpha": "客户家庭对 1.Alpha 的评价",
+  "Looking for Domestic Helper Work in Singapore?": "想在新加坡找家务帮手工作吗？",
+  "Talk to Us About Hiring a Helper": "联系我们，了解如何聘请家务帮手",
+  "Our maid agency in Bukit Timah helps families across Singapore find a domestic helper for childcare, elderly care and everyday life at home.": "我们位于武吉知马的女佣中介协助全新加坡的家庭寻找家务帮手，照顾孩子与长者、分担日常家务。",
+  "Tell us what a typical day looks like for your parent. We’ll help you find a domestic helper in Singapore with experience in the meals, mobility support and personal care your family needs.": "告诉我们长辈平日的生活安排。我们会在新加坡协助您寻找在备餐、行动协助和个人护理方面具备相关经验的家务帮手。",
+  "Tell our Bukit Timah team what support your household needs. We’ll contact you to discuss suitable domestic helpers.": "请告诉武吉知马团队您家中需要哪些协助。我们会与您联系，讨论合适的家务帮手人选。",
+  "Privacy Policy": "隐私政策",
+  "This policy explains how 1.Alpha Employment Agency handles information when you enquire about a helper, register for work or visit our website.": "本政策说明您咨询聘请帮佣、登记求职或浏览网站时，1.Alpha Employment Agency 如何处理您的资料。",
+  "When you contact us": "当您联系我们时",
+  "We ask for your name and contact number so our team can respond. You can also share an email address and a short message about the help your household needs. Please leave identity numbers and medical records out of this form.": "我们会请您提供姓名和联系电话，以便回复。您也可以留下电子邮箱和简短留言，说明家庭需要的协助。请勿在咨询表格中填写证件号码或病历。",
+  "When you register for work": "当您登记求职时",
+  "We use your contact details, location, languages and work experience to discuss suitable opportunities with you. If you provide a date of birth, identification number, photograph or résumé, these become part of your registration. You can start an enquiry without providing those optional details.": "我们使用您的联系方式、所在地、语言能力和工作经验与您讨论合适的机会。您自愿提供的出生日期、证件号码、照片或简历会成为登记资料的一部分。首次咨询时可以不提供这些选填资料。",
+  "Who can see your information": "谁可以查阅您的资料",
+  "Authorised agency staff can review form entries. We use hosting and website providers to operate the site. We may share relevant details with a prospective employer or placement partner to arrange an introduction you have requested, or with authorities where required by law.": "获授权的中介人员可以查阅表格记录。我们通过托管和网站服务商运营网站。为安排您要求的介绍，我们可能向准雇主或安置合作伙伴提供相关资料，或依法向主管机关提供资料。",
+  "Registration uploads are kept outside the public media library. We keep personal data only while it serves the purpose for which it was collected or while there is a business or legal reason to retain it.": "登记时上传的文件存放于公开媒体库之外。我们只在收集目的仍然适用，或有业务或法律理由时保留个人资料。",
+  "Cookies and external services": "Cookie 与外部服务",
+  "Essential storage remembers your cookie choice and language preference. Optional services include the embedded Google map, Google review media and third-party website tools. You can accept or decline optional cookies and change your choice using Cookie settings in the footer. You can still send an enquiry or registration with optional cookies turned off.": "必要存储用于记住您的 Cookie 选择和语言偏好。可选服务包括嵌入式 Google 地图、Google 评价媒体和第三方网站工具。您可以接受或拒绝可选 Cookie，并通过页脚的 Cookie 设置更改选择。关闭可选 Cookie 后仍可咨询或登记。",
+  "On the agency website, WordPress records your choice, its time, the notice version and a random browser reference. Your browser remembers the choice for 180 days. Consent log entries are scheduled for deletion after one year. The log is separate from enquiry and registration records.": "在中介网站上，WordPress 会记录您的选择、时间、提示版本及随机浏览器编号。浏览器会记住选择 180 天。同意记录将在一年后按计划删除，与咨询及登记记录分开保存。",
+  "When you open WhatsApp, Google or a social media link, the service you choose handles your visit under its own privacy policy.": "当您打开 WhatsApp、Google 或社交媒体链接时，相应服务会按照其隐私政策处理您的访问。",
+  "Access, corrections and withdrawal": "查阅、更正与撤回同意",
+  "To ask about your data, request access or correction, or withdraw consent, email 1.alpha.enq@gmail.com with the subject “Privacy request”. Tell us which enquiry or registration you mean. We may need to verify your identity before responding. If withdrawing consent affects an ongoing introduction, we will explain what that means for you.": "如需查询、查阅或更正资料，或撤回同意，请发电邮至 1.alpha.enq@gmail.com，主题注明“隐私请求”。请说明涉及哪项咨询或登记。回复前，我们可能需要核实您的身份。如撤回同意会影响正在进行的介绍，我们会向您说明。",
+  "To ask about your data, request access or correction, or withdraw consent, email": "如需查询、查阅或更正资料，或撤回同意，请发电邮至",
+  "with the subject “Privacy request”. Tell us which enquiry or registration you mean. We may need to verify your identity before responding. If withdrawing consent affects an ongoing introduction, we will explain what that means for you.": "，主题注明“隐私请求”。请说明涉及哪项咨询或登记。回复前，我们可能需要核实您的身份。如撤回同意会影响正在进行的介绍，我们会向您说明。",
+  "Terms of Use": "使用条款",
+  "These terms cover your use of the 1.Alpha Employment Agency website to explore services, contact our team or register as a domestic helper.": "本条款适用于您通过 1.Alpha Employment Agency 网站了解服务、联系我们或登记为求职帮佣。",
+  "Enquiries and registrations": "咨询与求职登记",
+  "Sending a form asks our team to follow up. A family enquiry does not reserve a helper. A registration does not guarantee an interview, employment or placement. Our team will discuss availability and next steps with you directly.": "提交表格即请我们的团队跟进。家庭咨询不会预留帮佣，求职登记也不保证面试、就业或安置。我们会直接与您讨论人选情况和后续安排。",
+  "Agency services and fees": "中介服务与费用",
+  "Before you engage our services, review the written agreement for the fees, services, timelines and any replacement arrangements that apply to you. Information on the website is a general guide. Eligibility for work permits and training grants is determined by the relevant authorities.": "委托我们提供服务前，请查阅书面协议，了解适用的费用、服务、时间安排和更换安排。本网站资料仅供一般参考。工作准证及培训津贴资格由相关主管机关决定。",
+  "Information you submit": "您提交的资料",
+  "Give accurate contact details and share only information you are entitled to provide. If you upload a photo or résumé, use a file you have permission to share. Contact our team if you need to correct an entry.": "请提供准确的联系方式，并只提交您有权提供的资料。上传照片或简历时，请确认您有权分享该文件。如需更正记录，请联系我们。",
+  "Website content and external links": "网站内容和外部链接",
+  "You may use the guides to plan your own hiring or job search. Please ask before republishing site materials. Third-party reviews reflect their authors’ experiences. When you follow an external link, the destination service sets its own terms.": "您可以使用本站指南规划聘用或求职。如需转载网站资料，请先联系我们。第三方评价反映作者本人的经历。外部链接所指向的服务有各自的使用条款。",
+  "Contact the agency": "联系中介",
+  "For questions about these terms, email 1.alpha.enq@gmail.com or visit our office at 170 Upper Bukit Timah Road, #02-23, Bukit Timah Shopping Centre, Singapore 588179.": "如对本条款有疑问，请发送电邮至 1.alpha.enq@gmail.com，或莅临办事处：新加坡武吉知马上段路 170 号，武吉知马购物中心 #02-23，邮编 588179。",
+  "For questions about these terms, email": "如对本条款有疑问，请发送电邮至",
+  "or visit our office at 170 Upper Bukit Timah Road, #02-23, Bukit Timah Shopping Centre, Singapore 588179.": "，或莅临办事处：新加坡武吉知马上段路 170 号，武吉知马购物中心 #02-23，邮编 588179。",
+  "Cookie settings": "Cookie 设置",
+  "Use optional cookies?": "允许使用可选 Cookie 吗？",
+  "Optional services load Google Maps, review media and third-party site tools. You can change your choice in the footer.": "可选服务用于加载 Google 地图、评价媒体和第三方网站工具。您可以随时在页脚更改选择。",
+  "Accept optional": "接受可选 Cookie",
+  "Decline optional": "拒绝可选 Cookie",
+  "Your current choice is to accept optional cookies.": "您当前已接受可选 Cookie。",
+  "Your current choice is to decline optional cookies.": "您当前已拒绝可选 Cookie。",
+  "We could not save your choice. Please try again.": "无法保存您的选择，请重试。",
+  "Open office map in Google Maps": "在 Google 地图中打开办事处位置",
+  "Close cookie settings": "关闭 Cookie 设置",
+  "Search questions and answers": "搜索问题与解答",
+  "e.g. levy or insurance": "例如：女佣税、保险",
+  "Topic": "主题",
+  "All topics": "全部主题",
+  "Clear filters": "清除筛选",
+  "Frequently Asked Questions": "常见问题",
+  "Plan for hiring costs, work permits and your responsibilities as an employer in Singapore.": "了解在新加坡聘请帮手的费用、工作准证要求及雇主责任。",
+  "Hiring process": "聘用流程",
+  "Costs & levy": "费用与女佣税",
+  "Permits & health": "准证与医疗",
+  "Employer duties": "雇主责任",
+  "Choosing a helper": "挑选帮手",
+  "Is 1.Alpha Employment Agency a licensed employment agency?": "1.Alpha 雇佣中介是持牌机构吗？",
+  "Yes. 1.Alpha Employment Agency is a licensed employment agency registered with the Ministry of Manpower (MOM). Our Employment Agency Licence Number is 21C0788.": "是的。1.Alpha 雇佣中介是新加坡人力部（MOM）注册的持牌雇佣中介，执照号码为 21C0788。",
+  "Check the EA Directory": "查询人力部雇佣中介名录",
+  "Who is eligible to hire a domestic helper in Singapore?": "谁可以在新加坡聘请家务帮手？",
+  "Generally, employers must be at least 21 years old, not an undischarged bankrupt and have the mental capacity to fulfil their responsibilities as an employer. MOM will also consider the employer’s caregiving needs and financial ability to hire and maintain a helper. First-time employers must complete the Employer Orientation Programme (EOP) before applying for a Work Permit.": "一般来说，雇主须年满 21 岁、并非尚未解除破产令的破产人士，并有能力理解和履行雇主责任。人力部也会考虑您的家庭照护需求及承担聘用开支的能力。首次聘请帮手的雇主须在申请工作准证前完成雇主指导课程（EOP）。",
+  "Check employer eligibility": "查看雇主资格",
+  "What documents are needed to hire a domestic helper?": "聘请家务帮手需要哪些文件？",
+  "The documents required depend on your employment and residency status.": "所需文件视您的就业和居留身份而定。",
+  "For Singapore citizens and permanent residents, this may include your NRIC, household members’ details and income-related documents. For expatriate employers, passport copies and valid employment or residency pass details may be required.": "新加坡公民和永久居民可能需要提供身份证、同住家庭成员资料和收入证明。外籍雇主可能需要提供护照副本和有效的工作或居留准证资料。",
+  "Our team can advise you on the documents needed for your particular circumstances before starting the application.": "开始申请前，我们可以根据您的情况说明要准备哪些文件。",
+  "Check the application requirements": "查看申请要求",
+  "How long does it take to hire a helper from overseas?": "从海外聘请帮手需要多久？",
+  "The timeline depends on the helper’s availability, nationality, documentation, Work Permit application and travel arrangements. Some placements may be completed sooner than others.": "办理时间取决于帮手何时可以到岗、国籍、文件是否齐全，以及工作准证申请和行程安排。部分个案会较快完成。",
+  "Our team will provide an estimated timeline based on your preferred helper and the circumstances of the application.": "选定人选后，我们会根据她的情况和申请进度，为您估算到岗时间。",
+  "Can I interview a helper before deciding?": "决定前可以先面试帮手吗？",
+  "Yes. You can request an interview with shortlisted candidates to understand their experience, communication ability and suitability for your household. Interview arrangements depend on the candidate’s availability and location.": "可以。您可以要求面试入围人选，了解她们的经验、沟通能力及是否适合您的家庭。面试安排取决于人选所在地和可配合的时间。",
+  "We encourage employers to discuss their household requirements and expectations before making a final decision.": "建议您在决定前与人选谈谈家里的实际需要和彼此的期望。",
+  "What is the difference between a new helper and a transfer helper?": "从海外新聘的帮手与本地转雇帮手有什么区别？",
+  "A new helper is generally recruited from overseas and may have little or no previous working experience in Singapore. A transfer helper is already working in Singapore and is seeking to move to a new employer.": "新聘帮手通常从海外招募，可能较少或没有在新加坡工作的经验。转雇帮手已在新加坡工作，现正寻找新雇主。",
+  "Transfer helpers may have previous Singapore working experience and can potentially start sooner, depending on their availability and Work Permit transfer arrangements.": "转雇帮手可能具备本地工作经验，也可能较早到岗，具体取决于她可开始工作的日期及工作准证转雇手续。",
+  "Agency & Hiring Process": "中介与聘用流程",
+  "How much does it cost to hire a domestic helper?": "聘请家务帮手需要多少费用？",
+  "The total hiring cost depends on the helper’s nationality, experience, recruitment arrangements and applicable fees.": "聘用总费用取决于帮手的国籍、经验、招募安排和适用收费。",
+  "Costs may include agency fees, overseas recruitment and administrative charges, Work Permit application fees, insurance, security bond arrangements and other related expenses.": "费用可能包括中介费、海外招募及行政费用、工作准证申请费、保险、保证金安排和其他相关支出。",
+  "Contact us for a quotation based on your preferred helper and household requirements. We will explain the applicable costs before you proceed.": "告诉我们您属意的人选和家庭需求，我们会提供报价，并在您决定前解释各项费用。",
+  "Request a quotation": "索取报价",
+  "What is the average salary of a domestic helper?": "家务帮手的平均薪资是多少？",
+  "There is no single standard salary for all domestic helpers. Salary expectations vary depending on nationality, previous working experience, caregiving skills, language abilities and job responsibilities.": "家务帮手没有统一薪资。期望薪资会随国籍、工作经验、照护技能、语言能力和职责而有所不同。",
+  "For example, a helper with prior infant care or elderly care experience may have different salary expectations from a first-time helper.": "例如，有婴儿或长者照护经验的人选，与初次担任帮手的人选，期望薪资可能不同。",
+  "Our team can advise you on current salary expectations based on the candidates available.": "我们可以根据现有人选，向您说明她们的期望薪资。",
+  "What is the monthly maid levy?": "每月的家务帮手女佣税是多少？",
+  "The foreign domestic worker levy is a monthly payment made by employers to MOM for employing a domestic helper.": "雇主聘请家务帮手，须每月向人力部缴付女佣税。",
+  "The current levy rates are:": "目前的每月税额如下。",
+  "First helper: S$300 per month": "首名帮手：每月 300 新元",
+  "Subsequent helper: S$450 per month": "其后每名帮手：每月 450 新元",
+  "Concessionary rate: S$60 per month for eligible households": "符合资格的家庭：优惠税率为每月 60 新元",
+  "The levy is payable monthly and is separate from the helper’s salary. Rates are subject to MOM’s prevailing regulations.": "女佣税须每月另付，与帮手的薪资分开计算。税率以人力部现行规定为准。",
+  "Check current levy rates": "查看现行女佣税税率",
+  "Can I qualify for the concessionary maid levy?": "我可以享有女佣税优惠吗？",
+  "You may qualify for the concessionary levy of S$60 per month if an eligible person lives in your household.": "如果您与符合资格的人士同住，便可能享有每月 60 新元的优惠税率。",
+  "Qualifying circumstances include having a Singapore citizen child below 16 years old, an eligible elderly person aged 67 or above, or a person with disabilities who requires assistance with at least one activity of daily living.": "符合条件的情形包括家中有未满 16 岁的新加坡公民子女、符合资格的 67 岁或以上长者，或至少一项日常生活活动需要协助的残障人士。",
+  "Eligibility requirements apply, and some cases require an application through the relevant authorities. You can check your eligibility with MOM before applying.": "优惠须符合有关规定，部分情况要另行申请。您可以先向人力部查询资格。",
+  "What is the security bond, and are there alternatives?": "什么是保证金？可以怎样办理？",
+  "Employers are generally required to purchase a S$5,000 security bond for each non-Malaysian domestic helper.": "每聘请一名非马来西亚籍家务帮手，雇主须办理 5,000 新元的保证金。",
+  "The security bond is a guarantee to MOM that the employer and helper comply with the relevant Work Permit conditions. It is usually arranged through a bank or insurance company and is not a cash deposit paid directly to MOM.": "这是向人力部提供的担保，确保雇主和帮手遵守相关工作准证条件。保证金由银行或保险公司出具，无须直接向人力部缴付现金押金。",
+  "Ask your bank or insurer about its guarantee options and the cost of arranging the bond.": "您可以向银行或保险公司查询担保方案和费用。",
+  "Read the security bond requirements": "查看保证金规定",
+  "What insurance coverage is required for my helper?": "我需要为帮手购买哪些保险？",
+  "Employers must purchase medical insurance and personal accident insurance for their domestic helpers before they arrive in Singapore.": "帮手抵达新加坡前，雇主须为她购买医疗保险及个人意外保险。",
+  "MOM’s current requirements include:": "人力部目前的要求如下。",
+  "Medical insurance: At least S$60,000 annual coverage for inpatient care and day surgery.": "医疗保险：住院和日间手术的年度保额至少为 60,000 新元。",
+  "Personal accident insurance: At least S$60,000 sum assured per year, covering accidental death and permanent disability.": "个人意外保险：每年保额至少为 60,000 新元，涵盖意外身故或永久残疾。",
+  "The insurance must meet MOM’s requirements, and employers cannot pass the cost of purchasing the insurance to their helpers.": "保单必须符合人力部的要求，雇主须自行承担保费。",
+  "Check the insurance requirements": "查看保险要求",
+  "Hiring Costs & Expenses": "聘用费用与开支",
+  "Which countries can I hire domestic helpers from?": "我可以从哪些国家或地区聘请家务帮手？",
+  "MOM allows employers to hire migrant domestic workers from approved source countries and regions. These include Indonesia, Myanmar, the Philippines and India, among others.": "人力部允许雇主从获准的国家和地区聘请家务帮手，其中包括印度尼西亚、缅甸、菲律宾和印度。",
+  "1.Alpha Employment Agency currently features helpers from four recruitment markets:": "1.Alpha 雇佣中介目前提供来自以下四个地区的帮手人选。",
+  "Philippines": "菲律宾",
+  "The availability, experience and skill sets of individual candidates vary. Speak to our team to explore the options that best match your household’s needs.": "每位人选可到岗的时间、经验和技能各有不同。欢迎与我们讨论适合您家庭需求的人选。",
+  "See all approved countries and regions": "查看所有获准的国家和地区",
+  "Does my helper need to undergo medical examinations?": "帮手需要接受体检吗？",
+  "Yes. Domestic helpers must undergo a medical examination within 14 days of arriving in Singapore, where applicable.": "需要。在适用情况下，帮手须在抵达新加坡后 14 天内接受体检。",
+  "During employment, helpers must also undergo six-monthly medical examinations (6ME) as required by MOM. These examinations screen for specified medical conditions and infectious diseases.": "受雇期间，帮手还须按人力部要求每六个月体检一次（6ME），以筛查指定健康状况及传染病。",
+  "Employers are responsible for arranging and paying for the required medical examinations.": "雇主负责安排规定的体检并支付费用。",
+  "Arrival medical examination": "入境体检",
+  "Six-monthly screening": "每六个月一次的体检",
+  "Who is responsible for my helper’s medical expenses?": "谁负责帮手的医疗费用？",
+  "Employers are responsible for their helpers’ medical expenses, including medical consultations, hospitalisation and required medical examinations.": "雇主负责帮手的医疗费用，包括看诊、住院及规定的体检。",
+  "Medical insurance can help cover eligible inpatient and day surgery expenses, subject to the policy’s terms and conditions. Employers should review the coverage and exclusions carefully when purchasing insurance.": "医疗保险可按保单条款支付符合条件的住院及日间手术费用。投保时请仔细阅读保障范围和除外条款。",
+  "What happens when my helper’s Work Permit expires?": "帮手的工作准证到期时怎么办？",
+  "If your helper will continue working for you, renew her Work Permit before it expires. If her employment ends, follow MOM’s cancellation or transfer procedure.": "如帮手将继续为您工作，请在准证到期前续签。如果雇佣关系结束，应按人力部的规定办理注销或转雇手续。",
+  "MOM generally sends a renewal notification about eight weeks before the expiry date. Employers should check the renewal requirements and arrange the necessary insurance and documents in advance.": "人力部一般会在准证到期前约八周发出续签通知。请查阅续签要求，预先备齐所需保险和文件。",
+  "If you no longer require your helper, you may explore a transfer to another employer or make the necessary arrangements for her to return home.": "如果您不再需要聘用帮手，可以商讨转雇，或为她安排回国。",
+  "Our team can advise on the relevant administrative arrangements.": "我们的团队可以向您说明相关手续。",
+  "Renew a Work Permit": "续签工作准证",
+  "Cancel a Work Permit": "注销工作准证",
+  "Work Permit & Medical Requirements": "工作准证与医疗要求",
+  "What are my responsibilities as an employer?": "作为雇主，我有哪些责任？",
+  "As an employer, you are responsible for your helper’s well-being and must comply with MOM’s employment requirements.": "雇主须照顾帮手的生活与福祉，并遵守人力部的雇佣规定。",
+  "Your responsibilities include:": "您的责任包括以下事项。",
+  "Paying her salary on time.": "按时支付薪资。",
+  "Providing adequate food and acceptable accommodation.": "提供足够的食物和合适的住宿。",
+  "Providing medical care and required insurance.": "提供医疗照顾及所需保险。",
+  "Giving her the required weekly rest days.": "给予规定的每周休息日。",
+  "Ensuring she performs only work permitted under her Work Permit conditions.": "确保帮手只从事工作准证所允许的工作。",
+  "Maintaining a safe and respectful working environment.": "提供安全、相互尊重的工作环境。",
+  "Employers should also communicate clearly with their helpers about household duties, expectations and working arrangements.": "请与帮手清楚沟通家务职责、彼此期望和工作安排。",
+  "Is my helper entitled to weekly rest days?": "帮手每周可以休息吗？",
+  "Yes. Under MOM regulations, domestic helpers are entitled to one rest day per week.": "可以。根据人力部规定，家务帮手每周有一天休息日。",
+  "Agree on rest days together. If your helper agrees to work on a rest day, pay her at least one extra day’s salary on top of her monthly salary.": "雇主应与帮手共同商定休息安排。如果她同意在某个休息日工作，雇主须在月薪之外，另付至少一天薪资作为补偿。",
+  "However, she must receive at least one non-compensable rest day each month.": "每月至少有一天休息日必须实际休息，不能以金钱代替。",
+  "Read the rest day rules": "查看休息日规定",
+  "Can my helper remit money back home?": "帮手可以汇款回家吗？",
+  "Yes. Your helper can use licensed remittance services or other authorised money transfer channels to send money to her family overseas.": "可以。帮手可通过持牌汇款服务或其他获准渠道将款项汇给海外家人。",
+  "You can discuss suitable arrangements with her and allow reasonable access to remittance services during her personal time.": "您可以和她商量合适的安排，让她在私人时间方便地使用汇款服务。",
+  "Find a licensed remittance provider": "查询持牌汇款机构",
+  "What happens if my helper is unsuitable or we cannot work well together?": "如果帮手不适合我的家庭，或双方合作不顺利，该怎么办？",
+  "Adjusting to a new household and working arrangement can take time for both the employer and helper. We encourage employers to communicate their expectations clearly and allow a reasonable adjustment period.": "雇主与帮手都需要时间适应新的家庭环境和工作方式。建议双方清楚沟通期望，并留出合理的适应时间。",
+  "If difficulties arise, contact our team to discuss the situation and possible next steps. Depending on the circumstances and applicable terms, options may include further guidance, a replacement arrangement or transfer to another employer.": "如遇困难，请联络我们商讨下一步。视实际情况和适用条款而定，可能的方案包括进一步指导、替换安排或转雇。",
+  "Any replacement arrangement is subject to the agency’s applicable terms and conditions.": "任何替换安排均须遵守中介的适用条款。",
+  "Contact our team": "联络我们的团队",
+  "Can I transfer my helper to another employer?": "我的帮手可以转到其他雇主名下吗？",
+  "Yes. A domestic helper may be transferred to another employer, subject to her agreement and MOM’s Work Permit requirements.": "可以。转雇须取得帮手同意，并符合人力部的工作准证要求。",
+  "The current employer and new employer must complete the necessary transfer procedures, including the required consent and Work Permit arrangements.": "现任和新雇主须完成相应手续，包括取得同意和办理工作准证。",
+  "If you are considering a transfer, speak to our team so we can explain the process and the available options.": "如果您正在考虑转雇，我们可以说明流程，并与您讨论可行的安排。",
+  "Check the transfer steps": "查看转雇步骤",
+  "Employer Responsibilities": "雇主责任",
+  "How do I choose a helper with suitable experience for my household?": "如何挑选经验适合我家的帮手？",
+  "Start by identifying your household’s main needs. Consider whether you require help with general household duties, infant care, elderly care or looking after young children.": "先确定家里最需要哪方面的协助，例如一般家务、婴儿照护、长者照护，或照顾年幼的孩子。",
+  "You should also consider the helper’s previous work experience, communication ability, practical skills and willingness to take on the required responsibilities.": "也要了解人选过去的工作经验、沟通能力、实务技能，以及她是否愿意承担所需职责。",
+  "Our team can help you shortlist candidates based on your household requirements and arrange interviews where available.": "我们可以根据您的家庭需求筛选人选，并在条件允许时安排面试。",
+  "Can I request a helper with infant care or elderly care experience?": "可以要求有婴儿或长者照护经验的帮手吗？",
+  "Yes. You can let us know if you require a helper with previous infant care or elderly care experience.": "可以。如果您需要曾照顾婴儿或长者的人选，请告诉我们。",
+  "We will help identify suitable candidates based on their previous employment history, relevant experience and available skill sets. You can also discuss the specific care requirements with our consultants before arranging an interview.": "我们会根据人选的工作经历、相关经验和技能进行筛选。您也可以在安排面试前与顾问讨论具体的照护需要。",
+  "Please note that experience and capabilities vary between candidates. Helpers should not be expected to perform medical or nursing duties unless appropriately qualified and authorised.": "每位人选的经验和能力各有不同。医疗或护理工作应由具备相应资格并获准执行的人士承担。",
+  "Choosing the Right Helper": "挑选合适的帮手",
+  "Frequently Asked Questions | 1.Alpha Employment Agency": "常见问题 | 1.Alpha 雇佣中介",
+  "Frequently Asked Questions – 1.Alpha Employment Agency": "常见问题 – 1.Alpha 雇佣中介",
+  "What Our Customers Say About Us": "客户如何评价我们",
+  "Choosing the right domestic helper is an important decision. Hear from families who have trusted 1.Alpha Employment Agency to support their hiring journey.": "选择合适的家务帮手是家中的一项重要决定。听听曾委托 1.Alpha Employment Agency 协助聘请帮手的家庭怎么说。",
+  "Hear from Our Happy Customers": "听听客户的亲身体验",
+  "Leave Us a Review": "为我们写评价",
+  "Read all reviews on Google": "在 Google 查看所有评价",
+  "Read full review": "阅读全文",
+  "Close review": "关闭评价",
+  "Show less": "收起全文",
+  "More Google reviews": "更多 Google 评价",
+  "View original on Google": "在 Google 查看原文",
+  "Let Us Help You Find the Right Helper": "让我们帮您找到合适的家务帮手",
+  "Every family’s needs are different. Speak to our team and let us help you explore suitable domestic helpers for your household.": "每个家庭的需求都不同。欢迎告诉我们您的需要，让我们帮您了解适合您家的帮手人选。",
+  "Caregiver Skills Training for Your Helper": "为家务帮手安排照护技能培训",
+  "Equip your domestic helper with practical caregiving skills to better support your elderly loved ones at home. Find out more about caregiver training and support from the Caregivers Training Grant (CTG).": "帮助家务帮手学习实用的照护技能，让她能在家中更好地照顾长辈。了解照护培训课程，以及看护者培训津贴（CTG）可提供的资助。",
+  "Explore six practical elderly care skills your helper can learn with Aaxonn and find out about support from the Caregivers Training Grant (CTG).": "了解家务帮手可在 Aaxonn 学习的六项长者照护技能，以及看护者培训津贴（CTG）可提供的资助。",
+  "Key Benefits": "培训益处",
+  "Practical caregiving skills for everyday elderly care": "掌握日常照顾长辈所需的实用技能",
+  "Techniques to support your loved ones at home": "学习在家中协助长辈的照护方法",
+  "CTG subsidies for eligible families taking approved courses": "符合条件的家庭可申请 CTG 津贴，资助获认可的课程",
+  "Better Care Starts with the Right Skills": "掌握照护技能，更好地照顾长辈",
+  "Caring for an elderly family member requires patience, understanding and the right skills. Through caregiver skills training, your helper can learn practical techniques to support daily elderly care at home.": "照顾家中长辈需要耐心、体谅和合适的技能。通过照护培训，家务帮手可以学习实用方法，在家中协助长辈的日常起居。",
+  "1.Alpha Employment Agency works with Aaxonn to help employers arrange caregiver training for their helpers. Aaxonn offers elderly care courses approved for CTG funding.": "1.Alpha Employment Agency 与 Aaxonn 合作，协助雇主为家务帮手安排照护培训。Aaxonn 提供可获 CTG 津贴资助的长者照护课程。",
+  "Practical Skills for Everyday Elderly Care": "长者日常照护的实用技能",
+  "The training focuses on practical caregiving skills that can help your helper provide better support in the home environment.": "课程着重练习居家照护技能，帮助家务帮手在日常生活中更好地照顾长辈。",
+  "Personal Care Assistance": "个人护理协助",
+  "Learn techniques for assisting with bathing, dressing and personal hygiene.": "学习如何协助长辈洗澡、更衣并保持个人卫生。",
+  "Mobility & Transfer Skills": "行动与移位技巧",
+  "Understand safer ways to assist seniors with movement, standing and transfers.": "了解如何更安全地协助长辈活动、站立和移位。",
+  "Nutrition & Meal Preparation": "营养与备餐",
+  "Learn about elderly dietary needs and preparing suitable meals.": "了解长辈的饮食需要，学习准备合适的餐食。",
+  "Managing Simple Emergencies": "应对常见突发情况",
+  "Understand basic responses to common caregiving situations at home.": "了解应对居家照护中常见突发情况的基本方法。",
+  "Medication Support": "日常用药协助",
+  "Understand how to support seniors with their medication routines, within the scope of the training.": "学习在培训范围内，如何协助长辈按日常安排用药。",
+  "Emotional & Social Support": "情感支持与社交陪伴",
+  "Understand the importance of companionship and keeping seniors engaged.": "了解陪伴的重要性，以及如何鼓励长辈参与日常活动。",
+  "Review a transfer helper’s local work history and availability before you decide. Start dates depend on the transfer arrangements.": "您可以先了解转雇帮手在新加坡的工作经历和可到职时间，再作决定。具体到职日期视转雇安排而定。",
+  "Tell us about your household. Our consultant can talk you through the available profiles and help you shortlist a suitable helper.": "告诉我们您家的需要。顾问可以和您一起了解现有人选，帮您挑选合适的家务帮手。",
+  "Compare the guides, then ask each helper about the skills that matter to your family.": "浏览各地帮手指南，再向每位帮手了解您家最需要的技能。",
+  "Everyday English": "日常英语交流",
+  "Reading school notices": "阅读学校通知",
+  "Dietary preferences": "饮食偏好",
+  "Hiring costs": "聘请费用",
+  "Malay conversation": "马来语交流",
+  "Indonesian cooking": "印尼菜烹饪",
+  "Spoken English": "英语口语",
+  "Possible start dates": "可到职日期",
+  "After-school routines": "放学后照顾孩子",
+  "Grocery shopping": "买菜和采购日用品",
+  "Experience with seniors": "照顾长者的经验",
+  "Past household duties": "以往负责的家务",
+  "Direct Hiring Enquiry": "直接聘用咨询",
+  "Tell us where your helper is currently living and when you would like her to start.": "请告诉我们帮手目前居住在哪里，以及您希望她何时到职。",
+  "Tell us about your household, care needs and preferences.": "告诉我们您的家庭情况、照护需求和偏好。",
+  "We recommend suitable helpers based on your requirements.": "我们会根据您的需求推荐合适的帮手。",
+  "Review and interview potential helpers before making your decision.": "查看候选人的资料并进行面试，然后再作决定。",
+  "We guide you through the necessary documentation and employment formalities.": "我们会指导您准备所需文件并办理聘用手续。",
+  "Household Experience": "家务经验",
+  "Review experience in cleaning, cooking and managing daily household routines.": "了解帮手在清洁、烹饪和安排日常家务方面的经验。",
+  "Caregiving Experience": "照护经验",
+  "Look for relevant experience if you need infant or elderly care support.": "如果您需要婴儿或长者照护，请了解帮手是否具备相关经验。",
+  "Household Compatibility": "家庭配合",
+  "Discuss your family’s routines, expectations and preferred working arrangements.": "讨论您家的日常作息、期望和希望采用的工作安排。",
+  "Filipino Helpers": "菲律宾帮手",
+  "Filipino Maid Agency in Singapore": "新加坡菲律宾女佣中介",
+  "Looking for a Filipino domestic helper? Explore candidates with different levels of English communication, household skills and caregiving experience.": "正在寻找菲律宾家务帮手吗？了解候选人的英语沟通能力、家务技能和照护经验。",
+  "Why Consider a Filipino Helper?": "为什么考虑菲律宾帮手？",
+  "English Communication": "英语沟通",
+  "For English-speaking families, spoken and written English can help with school notices and everyday conversations with young children. Ask each helper about her experience.": "对使用英语的家庭来说，英语听说和读写能力有助于阅读学校通知，也方便与年幼孩子日常交流。面试时可了解每位帮手的相关经验。",
+  "Consider the level of spoken and written English your household requires.": "考虑您家对英语口语和读写能力的要求。",
+  "Looking for a Filipino Helper?": "正在寻找菲律宾帮手吗？",
+  "Let us understand your household needs and help you explore suitable Filipino helper profiles.": "告诉我们您的家庭需要，我们会协助您了解合适的菲律宾帮手人选。",
+  "Two women discussing a notebook at a table.": "两位女士坐在桌前，一边看笔记一边交谈。",
+  "Myanmar Helpers": "缅甸帮手",
+  "Myanmar Maid Agency in Singapore": "新加坡缅甸女佣中介",
+  "Looking for a Myanmar domestic helper? Explore candidates with different household and caregiving experience to find someone suited to your family’s needs.": "正在寻找缅甸家务帮手吗？了解候选人的家务和照护经验，寻找适合您家需要的人选。",
+  "Why Consider a Myanmar Helper?": "为什么考虑缅甸帮手？",
+  "Dietary Preferences and Hiring Costs": "饮食偏好与聘请费用",
+  "If you have a set budget or specific dietary requirements, ask which foods the helper eats and prepares. Our team can give you a cost breakdown for the candidate you are considering.": "如果您有预算或特定饮食要求，可先了解帮手平常吃什么、擅长准备哪些食物。我们的团队可以就您考虑的人选提供费用明细。",
+  "Language & Communication": "语言与沟通",
+  "Consider your preferred language and how comfortably the helper can understand your household instructions.": "考虑您习惯使用哪种语言，并了解帮手能否听懂日常家务指示。",
+  "Looking for a Myanmar Helper?": "正在寻找缅甸帮手吗？",
+  "Let us understand your household needs and help you explore suitable Burmese-speaking helper profiles.": "告诉我们您的家庭需要，我们会协助您了解合适的缅甸语帮手人选。",
+  "Indonesian Helpers": "印度尼西亚帮手",
+  "Indonesian Maid Agency in Singapore": "新加坡印尼女佣中介",
+  "Looking for an Indonesian domestic helper? Explore candidates with different household and caregiving experience, and find someone whose language abilities and skills suit your family’s needs.": "正在寻找印尼家务帮手吗？了解候选人的家务和照护经验，寻找语言能力与技能符合您家庭需要的人选。",
+  "Why Consider an Indonesian Helper?": "为什么考虑印尼帮手？",
+  "Malay Communication and Familiar Cooking Styles": "马来语沟通与熟悉的烹饪方式",
+  "If someone at home speaks Malay, invite them to talk with the helper about a favourite dish. You can hear how well they understand one another and learn which Indonesian or Singaporean meals she has prepared.": "如果家人使用马来语，可以请他们和帮手聊聊喜爱的菜肴，看看彼此沟通是否顺畅，也了解她做过哪些印尼菜或新加坡菜。",
+  "Candidates also have different levels of household and caregiving experience, so it is important to find one who matches your family’s requirements.": "每位候选人的家务和照护经验各有不同，重要的是找到适合您家庭需要的人选。",
+  "Language Familiarity": "熟悉的语言",
+  "Consider whether Bahasa Indonesia or Malay-language communication is important to your household.": "考虑使用印尼语或马来语沟通对您的家庭是否重要。",
+  "Looking for an Indonesian Helper?": "正在寻找印尼帮手吗？",
+  "Let us understand your household needs and help you explore suitable Indonesian helper profiles.": "告诉我们您的家庭需要，我们会协助您了解合适的印尼帮手人选。",
+  "Mizoram Helpers": "米佐拉姆邦帮手",
+  "Mizoram Maid Agency in Singapore": "新加坡米佐拉姆邦女佣中介",
+  "Looking for a domestic helper from Mizoram? Explore candidates with different language abilities, household skills and caregiving experience.": "正在寻找来自米佐拉姆邦的家务帮手吗？了解候选人的语言能力、家务技能和照护经验。",
+  "Why Consider a Mizoram Helper?": "为什么考虑米佐拉姆邦帮手？",
+  "Families who prefer to speak English can interview helpers from Mizoram, India, in English. If you need an earlier start, ask our team to check the candidate’s availability and expected processing time.": "习惯使用英语的家庭可以用英语面试来自印度米佐拉姆邦的帮手。如果希望尽早到职，请我们的团队确认人选的档期和预计办理时间。",
+  "Discuss your preferred language and confirm each candidate’s actual communication abilities.": "说明您习惯使用的语言，并在面试中确认每位候选人的实际沟通能力。",
+  "Looking for a Mizoram Helper?": "正在寻找米佐拉姆邦帮手吗？",
+  "Let us understand your household needs and help you explore suitable Mizoram helper profiles.": "告诉我们您的家庭需要，我们会协助您了解合适的米佐拉姆邦帮手人选。",
+  "Transfer Maid Agency in Singapore": "新加坡转雇女佣中介",
+  "Looking for a helper who is already in Singapore? Explore transfer helpers with previous local working experience and find someone whose skills and availability suit your household needs.": "正在寻找已在新加坡的帮手吗？了解有本地工作经验的转雇帮手，寻找技能和到职时间适合您家庭需要的人选。",
+  "Why Consider a Transfer Maid?": "为什么考虑转雇女佣？",
+  "Transfer helpers are domestic helpers who are already working in Singapore and seeking a new employer. They may bring previous local household experience, allowing you to understand their work history and duties before making a decision. Their availability and transfer arrangements will depend on individual circumstances.": "转雇帮手已在新加坡工作并正在寻找新雇主。她们可能拥有本地家庭工作经验，让您能在作决定前了解其工作经历和职责。到职时间和转雇安排视个人情况而定。",
+  "Find a Transfer Maid Who Meets Your Needs": "寻找符合您需要的转雇女佣",
+  "Previous Work Experience": "以往工作经验",
+  "Understand the helper’s previous duties, responsibilities and household experience.": "了解帮手过去的工作内容、职责及家庭工作经验。",
+  "Reason for Transfer": "转雇原因",
+  "Find out why the helper is seeking a new employer.": "了解帮手寻找新雇主的原因。",
+  "Availability": "到职时间",
+  "Check the helper’s availability and expected transfer timeline.": "确认帮手可以到职的时间和预计转雇进度。",
+  "Discuss your expectations, daily routines and required support before making a decision.": "在作决定前，讨论您的期望、日常作息以及家中需要的协助。",
+  "Explore Available Helpers": "了解可转雇的人选",
+  "We recommend suitable transfer helpers based on your household needs and preferences.": "我们会根据您家的需要和偏好推荐合适的转雇帮手。",
+  "Review the helper’s experience and interview her before making your decision.": "了解帮手的经验并与她面谈，再作决定。",
+  "Complete the Transfer Process": "完成转雇手续",
+  "We guide you through the necessary documentation and transfer arrangements.": "我们会协助您准备所需文件和安排转雇手续。",
+  "Looking for a Transfer Maid?": "正在寻找转雇女佣吗？",
+  "Tell us about your household requirements and preferred timeline. Speak to our consultant to explore available transfer helpers and find a suitable match.": "告诉我们您家的需要和希望的到职时间。与顾问讨论目前可转雇的帮手，寻找合适人选。",
+  "Find a Helper Who Meets Your Needs": "寻找符合您需要的帮手",
+  "4 Nationalities of Helpers to Choose From": "四个来源地的家务帮手供您选择",
+  "Every family has different preferences. Explore the general strengths of each nationality to help you decide which profiles may suit your household.": "每个家庭的偏好各有不同。了解各来源地帮手的常见特点，帮助您找到可能适合自己家庭的人选。",
+  "Learn More": "了解更多",
+  "Every helper has individual skills, language abilities and experience. Actual profiles vary by candidate.": "每位帮手的技能、语言能力和经验都不同，请以候选人的实际资料为准。",
+  "Not sure which helper is right for your family? Speak to our consultant to understand the available candidates and find a suitable match.": "不确定哪位帮手适合您的家庭？与我们的顾问聊聊，了解可供选择的人选，寻找合适的帮手。",
+  "Looking for a Helper Already in Singapore?": "想找已经在新加坡的帮手吗？",
+  "Transfer helpers are already in Singapore and may have previous local working experience. You can review their employment history and discuss their availability before deciding. Placement timelines depend on individual circumstances and transfer arrangements.": "转雇帮手已在新加坡，可能具备本地工作经验。您可以先了解她们的聘用记录和到职时间，再作决定。安置时间取决于个人情况与转雇安排。",
+  "Explore Transfer Maids": "了解转雇女佣",
+  "Bringing a Helper You Know to Singapore?": "想聘请一位您认识的帮手来新加坡吗？",
+  "We can help you bring a helper you know, who is currently outside Singapore, to work for you.": "如果您认识的帮手目前在新加坡境外，我们可以协助您聘请她来新加坡工作。",
+  "Explore Direct Hiring": "了解直接聘用",
+  "Not Sure Which Helper Is Right for Your Family?": "不确定哪位帮手适合您的家庭？",
+  "Every helper has different skills, language abilities and experience. Speak to our consultant to understand the available candidates and find a suitable match for your household.": "每位帮手的技能、语言能力和经验各有不同。与我们的顾问沟通，了解可供选择的人选，为您的家庭寻找合适的帮手。",
+  "Find the Right Helper for Your Family": "为家人寻找合适的家务帮手",
+  "Explore domestic helpers from the Philippines, Myanmar, Indonesia and Mizoram. Each helper brings different language abilities, skills and experience to suit different household needs.": "了解来自菲律宾、缅甸、印度尼西亚和米佐拉姆邦的家务帮手。每位帮手的语言能力、技能和经验各有不同，可配合不同家庭的需要。",
+  "Choose Your Preferred Helper": "挑选适合您的帮手",
+  "Compare Helpers at a Glance": "各地区帮手一览",
+  "Use these interview examples to explore each helper’s own skills, language abilities and experience.": "参考这些面试例子，了解每位帮手本人的技能、语言能力和工作经验。",
+  "Spoken and written English": "英语会话与读写",
+  "Ask how she would read a school notice and pass the pickup details on to your family.": "请她读一份学校通知，再把接孩子的时间和地点转告家人。",
+  "Meal planning and shopping": "安排膳食与采购",
+  "Ask her to plan a family dinner and put together a shopping list within your grocery budget.": "请她设计一顿家庭晚餐，并按您的买菜预算列出购物清单。",
+  "Malay conversation and cooking": "马来语会话与烹饪",
+  "Invite a Malay-speaking family member to discuss a favourite dish and how they like it prepared.": "邀请说马来语的家人和她聊聊爱吃的菜，以及家人喜欢的做法。",
+  "English and household routines": "英语沟通与家务安排",
+  "Talk through your morning routine in English and ask which tasks she has handled independently.": "用英语聊聊您家早晨的安排，了解哪些事情她曾独立完成。",
+  "Filipino helper guide": "菲律宾帮手指南",
+  "Myanmar helper guide": "缅甸帮手指南",
+  "Indonesian helper guide": "印尼帮手指南",
+  "Mizoram helper guide": "米佐拉姆邦帮手指南",
+  "Compare All Regions": "比较各地区帮手",
+  "Your Guide to Hiring a Domestic Helper": "家务帮手聘请指南",
+  "Hiring a domestic helper is an important decision for your family. At 1.Alpha Employment Agency, we make the process simpler with personalised guidance and support at every step.": "聘请家务帮手是全家的一项重要决定。1.Alpha 就业中介会在每个环节为您提供贴合家庭需要的指导与支持，让聘请过程更简单。",
+  "Get Started": "开始了解",
+  "4 Simple Steps to Finding Your Helper": "四个简单步骤，找到合适的家务帮手",
+  "Share Your Requirements": "告诉我们您的需求",
+  "Tell us about your household, family needs, preferred nationality, experience and other requirements.": "请告诉我们您的家庭情况、家人的需要，以及您对帮手的国籍、经验和其他方面的要求。",
+  "Get Matched": "获取合适的人选",
+  "Our team will recommend suitable helpers based on your household requirements, preferences and care needs.": "我们的团队会根据您家的要求、偏好和照护需要，推荐合适的家务帮手。",
+  "Interview & Select": "面试并挑选帮手",
+  "Review available candidates, understand their experience and interview potential helpers before making your decision.": "查看候选人的资料，了解她们的经验，并与心仪的人选面谈后再作决定。",
+  "Complete the Hiring Process": "完成聘请手续",
+  "Once you have selected your helper, our team will guide you through the necessary documentation, work permit arrangements and employment formalities.": "选好帮手后，我们会指导您准备所需文件、办理工作准证及完成聘用手续。",
+  "Guidance Beyond Helper Selection": "选好帮手后，我们继续为您提供支持",
+  "We are here to make your hiring journey smoother and more reassuring.": "我们会陪您走过聘请过程，让每一步都更顺利、更安心。",
+  "Personalised assistance based on your household needs": "根据您的家庭需要提供个性化协助",
+  "Guidance on helper selection and interviews": "指导您挑选帮手及安排面试",
+  "Assistance with employment documentation and work permit arrangements": "协助准备聘用文件及办理工作准证",
+  "Support with pre-deployment preparations": "协助帮手到职前的准备工作",
+  "Assist with post-deployment support": "在帮手到职后继续提供支持",
+  "Ready to Find the Right Helper?": "准备好寻找合适的家务帮手了吗？",
+  "Let us guide you through the hiring journey. Share your requirements with us and take the first step towards finding a suitable helper for your family.": "让我们陪您走过聘请的每一步。告诉我们您的要求，一起为家人寻找合适的帮手。",
+  "How to Hire a Maid | 1.Alpha Employment Agency": "如何聘请女佣 | 1.Alpha 就业中介",
+  "How to Hire a Maid – 1.Alpha Employment Agency": "如何聘请女佣 – 1.Alpha 就业中介",
+  "More Than Maid Placement": "不止于女佣安置",
+  "We provide additional services to support employers and domestic helpers throughout the employment journey.": "从雇佣之初到日常工作期间，我们为雇主和家务帮手提供额外的支持服务。",
+  "Maid Training School": "女佣培训学校",
+  "Work Permit Renewal": "工作准证续签",
+  "Maid Transport Services": "女佣接送服务",
+  "Maid Hostel & Lodging": "女佣宿舍与住宿安排",
+  "Support That Fits Your Family’s Needs": "适合您家庭需要的帮手",
+  "Finding the right domestic helper can be challenging, especially when your family has specific care needs. Whether you need help caring for young children, supporting elderly parents or managing daily household responsibilities, we are here to help you find a suitable match.": "每个家庭的照护需求都不同，找到合适的家务帮手并不容易。无论您需要有人照顾孩子、陪伴年迈的父母，还是分担日常家务，我们都能协助您寻找合适的人选。",
+  "Need extra support for your aging parents? Find helpers who can assist with daily activities, personal care and companionship.": "年迈的父母需要多一份照顾吗？寻找能协助日常起居、个人护理，并陪伴长者的家务帮手。",
+  "Looking for someone to help care for your baby? Find helpers with relevant infant care experience to support feeding, bathing and daily routines.": "需要人手照顾宝宝吗？寻找具备育婴经验的家务帮手，协助喂奶、洗澡和日常照料。",
+  "Every household is different. Choose from Filipino, Myanmar, Indonesian and Mizoram helpers based on your family’s needs and preferences.": "每个家庭都不一样。您可根据家人的需要和偏好，从菲律宾、缅甸、印度尼西亚及米佐拉姆邦的家务帮手中挑选合适人选。",
+  "Need a helper sooner? Consider transfer helpers who are already in Singapore and may be available for a faster placement.": "希望帮手能尽早到职？您可考虑已在新加坡的转雇女佣，她们有机会更快到您家工作。",
+  "Find Out More": "了解更多",
+  "View Maid Nationalities": "查看女佣来源地",
+  "Pause logo scrolling": "暂停标志滚动",
+  "Helper shortlisting": "筛选女佣人选",
+  "Interview support": "面试安排与指导",
+  "Caregiver courses": "照护培训课程",
+  "Our Accreditation": "我们的资质与认可",
+  "Find the Right Helper": "寻找合适的家务帮手",
+  "for Your Family": "为家人分忧",
+  "Looking for a reliable domestic helper in Singapore? We help you find a suitable match for your household needs, with personalised guidance throughout the hiring process.": "正在新加坡寻找可靠的家务帮手吗？我们会根据您家的需要推荐合适的人选，并在整个雇佣过程中为您提供一对一指导。",
+  "Find Your Helper": "寻找合适的帮手",
+  "Hiring: Find the Right Helper for Your Family, 1 of 3": "雇佣：寻找合适的家务帮手为家人分忧，第 1 张，共 3 张",
+  "Better Care Starts": "学好照护技能",
+  "with the Right Skills": "更好地照顾家人",
+  "Equip your helper with essential caregiving skills to better support your loved ones. Find out more about caregiver training and available grant support.": "让家务帮手掌握实用的照护技能，更好地照顾您的家人。了解照护培训课程和可申请的津贴。",
+  "Explore Training & Grant": "了解培训与津贴",
+  "Training: Better Care Starts with the Right Skills, 2 of 3": "培训：学好照护技能更好地照顾家人，第 2 张，共 3 张",
+  "The Right Support": "找到合适的照护支持",
+  "Find a domestic helper with suitable experience to support your family’s elderly care and infant care needs.": "寻找具备相关经验的家务帮手，协助照顾家中的长者和婴儿。",
+  "Explore Our Services": "了解我们的服务",
+  "Care: The Right Support for Your Family, 3 of 3": "照护：找到合适的照护支持为家人分忧，第 3 张，共 3 张",
+  "Embassy of the Philippines in Singapore": "菲律宾驻新加坡大使馆",
+  "Embassy of the Republic of Indonesia in Singapore": "印度尼西亚共和国驻新加坡大使馆",
+  "Best Maid Agency by The Best Singapore": "The Best Singapore 最佳女佣中介徽章",
+  "Aaxonn": "Aaxonn",
+  "Ministry of Manpower": "新加坡人力部",
   "Maid Agency in Singapore | 1.Alpha Employment Agency": "新加坡女佣中介 | 1.Alpha Employment Agency",
   "Skip to content": "跳至正文",
   "Menu": "菜单",
@@ -1195,6 +2280,8 @@ window.oneAlphaChinese = {
   "Best in Singapore guide": "Best in Singapore 指南",
   "Best Reviews SG feature": "Best Reviews SG 报道",
   "Featured in": "媒体报道",
+  "Featured on & accreditation": "媒体报道与资质认可",
+  "Featured on": "媒体报道",
   "Media features & recognition": "媒体报道与认可",
   "Featured in its guide to Singapore’s top 25 maid agencies.": "入选该刊的新加坡 25 家优秀女佣中介指南。",
   "Read the review of 1.Alpha’s helper matching and training.": "了解该刊对 1.Alpha 女佣配对和培训服务的评价。",
@@ -1205,6 +2292,37 @@ window.oneAlphaChinese = {
   "Best Maid Agency": "最佳女佣中介",
   "Badge from The Best Singapore": "The Best Singapore 徽章",
   "Enquire Now": "立即咨询",
+  "Helping Your Loved Ones Age Comfortably at Home": "让长辈在家安心养老",
+  "Caring for elderly family members can be challenging, especially when balancing work and family commitments. Find a suitable helper to provide daily assistance, companionship and support for your loved ones.": "照顾年长的家人并不容易，尤其是需要兼顾工作与家庭的时候。寻找一位合适的家务帮手，为长辈提供日常协助、陪伴与支持。",
+  "Everyday Care and Support for Your Loved Ones": "为长辈提供日常照护与支持",
+  "From personal care to daily household routines, our helpers can provide practical assistance to help your elderly family members feel comfortable and supported at home.": "从个人护理到日常家务，帮手都可以搭把手，让家中长辈住得舒适，也有人照应。",
+  "Personal Care": "个人护理",
+  "Assist with bathing, grooming and daily personal hygiene.": "协助长辈洗澡、梳洗和保持日常个人卫生。",
+  "Mobility Support": "行动协助",
+  "Help with walking and everyday movement, according to the helper’s capabilities.": "根据帮手的能力，协助长辈走路和进行日常活动。",
+  "Meal Preparation": "餐食准备",
+  "Prepare meals and assist with daily food preparation.": "准备餐点，分担每天的备餐工作。",
+  "Companionship": "日常陪伴",
+  "Provide company, conversation and emotional support.": "陪伴长辈，和他们聊天，给予情感上的支持。",
+  "Daily Wellbeing": "日常起居照料",
+  "Assist with daily routines, hydration and general household care.": "协助照料日常起居，提醒长辈喝水，分担一般家务。",
+  "Help maintain a clean, comfortable and organised home.": "协助保持家居清洁、舒适和整齐。",
+  "Care That Starts with Understanding Your Needs": "从了解您家的需要开始",
+  "Every elderly person’s needs are different. We take the time to understand your family’s care requirements and recommend suitable helpers based on their experience and capabilities.": "每位长辈的需要都不同。我们会仔细了解您家的照护需求，并根据帮手的经验和能力推荐合适的人选。",
+  "Training centre in home countries": "在帮手的原居国设有培训中心",
+  "Pre-deployment household skills training": "上岗前家务技能培训",
+  "Need help hiring a domestic helper? Find out how our hiring process works.": "需要协助聘请家务帮手吗？了解我们的聘请流程。",
+  "Common Questions About Elderly Care": "长者照护常见问题",
+  "Can I hire a helper with prior elderly care experience?": "我可以聘请有长者照护经验的帮手吗？",
+  "Yes. Share your loved one’s care requirements so we can identify helpers with relevant experience.": "可以。请告诉我们您家长辈的照护需要，以便我们为您物色有相关经验的帮手。",
+  "What elderly care duties can a helper assist with?": "帮手可以协助哪些长者照护工作？",
+  "Depending on the helper’s capabilities, assistance may include personal care, mobility support, meal preparation and companionship.": "视帮手的能力而定，她可协助个人护理、行动和备餐，也可以陪伴长辈。",
+  "Can I request a Mandarin-speaking helper?": "我可以要求聘请会说华语的帮手吗？",
+  "Let us know your preferred language and we will advise on suitable available candidates.": "请告诉我们您偏好的语言，我们会为您介绍目前可供选择的合适人选。",
+  "Can a helper care for seniors with specific health conditions?": "帮手可以照顾有特定健康问题的长辈吗？",
+  "This depends on the individual’s care needs and the helper’s experience and capabilities. Speak with our team to discuss your requirements.": "这取决于长辈本人的照护需要，以及帮手的经验和能力。欢迎与我们的团队讨论您家的具体需求。",
+  "Give Your Loved Ones the Support They Deserve": "给予家中长辈应有的照护与陪伴",
+  "Let us understand your family’s needs and help you find a suitable helper for your loved ones.": "让我们了解您家的需要，为您的家人物色合适的帮手。",
   "Caring Support for Your Little One": "为宝宝提供贴心照护",
   "Caring for a baby takes time, patience and attention. Find a domestic helper in Singapore who can support your baby’s daily routines and give your family an extra pair of hands.": "照顾宝宝需要时间、耐心和细心。我们为新加坡家庭介绍合适的家务帮手，分担宝宝的日常照护，让家人多一双帮忙的手。",
   "Supporting Your Baby’s Everyday Needs": "照顾宝宝的日常所需",
@@ -1238,7 +2356,79 @@ window.oneAlphaChinese = {
   "Can I interview the helper before hiring?": "聘请前可以面试帮手吗？",
   "Yes. We help arrange interviews so you can ask about previous infant care duties and discuss your family’s routine.": "可以。我们会协助安排面试，让您了解帮手过去的育儿工作，并与她讨论家里的作息。",
   "Let’s Find the Right Support for Your Family": "一起为您的家庭寻找合适的帮手",
-  "Tell our team what your family needs. We’ll help you find a suitable domestic helper.": "告诉我们您家的需要，我们会协助您寻找合适的家务帮手。"
+  "Tell our team what your family needs. We’ll help you find a suitable domestic helper.": "告诉我们您家的需要，我们会协助您寻找合适的家务帮手。",
+  "Tell us who needs help at home. We’ll shortlist domestic helpers for you to interview.": "告诉我们家里谁需要帮助，我们会推荐合适的家务帮手供您面试。",
+  "Explore home care courses and the Caregivers Training Grant for eligible families.": "了解居家照护课程，以及符合条件的家庭可申请的看护者培训津贴。",
+  "Find a helper with experience caring for babies or supporting an elderly parent.": "寻找有育婴或长者照护经验的家务帮手。",
+  "11 Oct 2025 – 11 Oct 2026": "2025年10月11日至2026年10月11日",
+  "MOM 21C0788 · Issued 28 Nov 2021": "人力部执照 21C0788 · 2021年11月28日签发",
+  "Practical guides to interviewing a helper, sharing care routines and settling in together.": "从面试帮手、交接照护习惯到一起适应新生活，这里有实用的家庭指南。",
+  "All articles": "全部文章",
+  "Back to all articles": "返回全部文章",
+  "New articles will appear here when published.": "新文章发布后将在此显示。",
+  "Looking for Work in Singapore?": "想在新加坡工作吗？",
+  "Join 1.Alpha Employment Agency and take the next step towards finding a suitable employment opportunity in Singapore. Register with us and let our team understand your skills, experience and job preferences.": "加入 1.Alpha 雇佣中介，在新加坡寻找适合您的工作机会。请填写登记表，让我们的团队了解您的技能、经验和工作意向。",
+  "Register Now": "立即登记",
+  "Your Skills. Your Experience. Your Next Opportunity.": "让您的技能与经验，开启下一个工作机会",
+  "We understand that finding the right employer is important. Our team is here to guide you through the registration and matching process, helping you explore suitable employment opportunities based on your experience and abilities.": "我们明白找到合适的雇主很重要。我们的团队会引导您完成登记与配对，根据您的经验和能力，一起寻找合适的工作机会。",
+  "Suitable Employer Matching": "配对合适的雇主",
+  "We take your experience, skills and preferences into consideration when identifying potential employers.": "我们会考虑您的经验、技能和意愿，为您寻找可能合适的雇主。",
+  "Guidance Throughout the Process": "全程指引",
+  "Our team will guide you through the registration, interview and employment process, so you know what to expect at each stage.": "从登记、面试到受聘，我们都会提供指引，让您了解每个阶段的安排。",
+  "Skills Development Opportunities": "技能提升机会",
+  "Build on your existing skills and experience to explore more suitable employment opportunities.": "在原有技能和经验的基础上，探索更适合您的工作机会。",
+  "Support from Our Team": "团队支持",
+  "Have questions or need assistance? Our team will guide you through the necessary steps and provide support during the placement process.": "如有疑问或需要协助，我们会为您说明所需步骤，并在工作配对期间提供支持。",
+  "Register with Us Today": "立即登记求职",
+  "Looking for the Right Helper for Your Family?": "正在为家人寻找合适的帮手吗？",
+  "Tell us what you are looking for and our team will get in touch to assist you.": "告诉我们您需要怎样的帮助，我们的团队会与您联系。",
+  "Arrange an office visit": "预约到访",
+  "Register as a domestic helper with 1.Alpha Employment Agency in Singapore. Tell us about your experience, languages and work preferences.": "向新加坡 1.Alpha 雇佣中介登记求职，告诉我们您的经验、语言能力和工作意向。",
+  "Send 1.Alpha a family enquiry about hiring a domestic helper, or find our Bukit Timah office and opening hours.": "向 1.Alpha 咨询家庭聘请帮手事宜，或查看武吉知马办公室地址及开放时间。",
+  "Full name": "姓名",
+  "Email address": "电子邮箱",
+  "What can we help you with?": "您需要什么帮助？",
+  "(optional)": "（选填）",
+  "Personal details": "个人资料",
+  "Nationality": "国籍",
+  "Date of birth": "出生日期",
+  "Current location or country": "目前所在地点或国家",
+  "FIN, Work Permit or passport number": "外国人身份证号、工作准证号或护照号码",
+  "Employment background": "工作背景",
+  "Have you worked in Singapore before?": "您以前在新加坡工作过吗？",
+  "Yes": "是",
+  "No": "否",
+  "Previous work experience": "过往工作经验",
+  "Languages spoken": "会说的语言",
+  "Additional information": "补充资料",
+  "Recent photo": "近期照片",
+  "Résumé or employment profile": "简历或工作资料",
+  "JPG or PNG, up to 2 MB": "JPG 或 PNG，最大 2 MB",
+  "PDF, up to 2 MB": "PDF，最大 2 MB",
+  "Additional remarks": "补充说明",
+  "I agree to be contacted by 1.Alpha Employment Agency regarding my enquiry.": "我同意 1.Alpha 雇佣中介就本次咨询与我联系。",
+  "I agree that 1.Alpha Employment Agency may contact me regarding my registration and potential employment opportunities. I note that submitting the form does not guarantee employment or placement.": "我同意 1.Alpha 雇佣中介就我的登记和潜在工作机会与我联系。我了解，提交表格并不保证获得工作或成功配对雇主。",
+  "Submit": "提交",
+  "Submit Registration": "提交登记",
+  "Open the working form": "打开可提交的表格",
+  "Enquiry received": "已收到您的咨询",
+  "Registration received": "已收到您的登记",
+  "Thank you for contacting 1.Alpha Employment Agency. We have received your enquiry and our team will be in touch with you shortly.": "感谢您联系 1.Alpha 雇佣中介。我们已收到您的咨询，团队将尽快与您联系。",
+  "Thank you for registering with 1.Alpha Employment Agency. Our team has received your details and will review your registration.": "感谢您向 1.Alpha 雇佣中介登记。我们的团队已收到您的资料，并将审阅您的登记。",
+  "Tell us about the helper you would like to hire directly.": "请告诉我们您想直接聘用的帮手的情况。",
+  "Please check the form below.": "请检查以下表格。",
+  "The form could not be verified. Please try again.": "未能验证表格，请重试。",
+  "Complete the required fields and check the length of your answers.": "请填写必填项目，并检查回答的长度。",
+  "Enter a valid contact number, including your country code if outside Singapore.": "请输入有效联系电话；如在新加坡境外，请加上国家区号。",
+  "Enter a valid email address or leave it blank.": "请输入有效的电子邮箱，或留空。",
+  "Choose Yes or No for previous work in Singapore.": "请选择您以前是否在新加坡工作过。",
+  "Enter a valid date of birth.": "请输入有效的出生日期。",
+  "Please confirm that the agency may contact you.": "请确认您同意中介与您联系。",
+  "Please choose the file again and keep each upload under 2 MB.": "请重新选择文件，每个文件不能超过 2 MB。",
+  "Use a JPG or PNG photo and a PDF résumé.": "请上传 JPG 或 PNG 格式的照片以及 PDF 格式的简历。",
+  "The upload could not be saved. Please choose your files and try again.": "无法保存上传文件，请重新选择文件后再试。",
+  "We could not save your submission. Please try again.": "未能保存您提交的资料，请重试。",
+  "Please wait a few minutes before submitting again.": "请稍候几分钟再提交。"
 };
 // Translate the current document in place, retaining form values, focus and component state.
 (() => {
