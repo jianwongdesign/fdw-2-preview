@@ -51,7 +51,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.24.6
+Version: 0.24.7
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -557,9 +557,17 @@ body:has(> .preview-header),.wp-site-blocks:has(> .site-main) {
 }
 body > #content,.wp-site-blocks > .site-main { flex: 1; }
 
-/* Place the gap on main so WordPress block margin resets cannot collapse it. */
+/* Give unboxed content breathing room above the footer. */
 main:is(.site-main, #content) {
   padding-block-end: clamp(36px, 4.5vw, 64px);
+}
+
+/* Full-width enquiry bands already have space below their button. */
+main:is(.site-main, #content):has(
+  > :is(.care-contact, .infant-contact, .selection-contact):last-child,
+  > .wp-block-post-content:last-child > :is(.care-contact, .infant-contact, .selection-contact):last-child
+) {
+  padding-block-end: 0;
 }
 
 /* Unboxed final sections get their outer spacing from main. */
