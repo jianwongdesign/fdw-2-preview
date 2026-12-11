@@ -51,7 +51,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.23.0
+Version: 0.23.1
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -1209,6 +1209,43 @@ a.office-map.map-placeholder[hidden] { display: none; }
   .compact-menu[open] { animation: compact-menu-in .18s ease-out; }
   @keyframes compact-menu-in { from { transform: translateX(25px); opacity: .7; } }
 }
+
+/* The training pages pair a Singapore household scene with the three decisions families make. */
+.grant-overview.wrap, .grant-questions.wrap, .grant-enquire.wrap { width: min(90%, 74rem); }
+.grant-overview { margin-block-start: clamp(24px, 3vw, 46px); }
+.grant-window { display: grid; grid-template-columns: 1fr 1.04fr; overflow: hidden; border-radius: 12px 48px 0 0; background: #e5eee8; }
+.grant-window-copy { align-self: center; padding: clamp(28px, 4.8vw, 68px); }
+.grant-window-copy :is(h1,h2) { max-width: 16ch; color: #234f48; font-size: clamp(2.35rem,4.2vw,4.2rem); line-height: 1.04; letter-spacing: -.035em; }
+.grant-window-copy p { margin-block: 1rem 1.35rem; max-width: 44ch; }
+.grant-window-copy .wp-block-button__link { background: #624577; color: white; border-radius: 100px; }
+.grant-window-picture { margin: 0; min-height: 100%; }
+.grant-window-picture img { display: block; width: 100%; height: 100%; max-height: 550px; object-fit: cover; object-position: 54% 58%; }
+.grant-facts { display: grid; grid-template-columns: 1.33fr 1fr 1fr; gap: 14px clamp(20px, 3vw, 48px); padding: clamp(22px, 3vw, 40px) clamp(22px, 4vw, 56px); background: #f4ecdb; border-radius: 0 0 12px 30px; }
+.grant-facts-heading { grid-column: 1 / -1; color: #234f48; font-size: clamp(1.35rem, 2vw, 1.8rem); }
+.grant-fact h3 { color: #283f44; font: 700 1rem/1.4 var(--sans); }
+.grant-fact p { margin-top: .4rem; font-size: .96rem; line-height: 1.52; }
+.grant-fact .grant-figure { color: #234f48; font: 650 clamp(1.15rem, 1.8vw, 1.55rem)/1.2 var(--sans); }
+.grant-fact a { display: inline-block; padding-block: 4px; color: #513660; text-underline-offset: .2em; font-weight: 650; }
+.grant-questions { padding-block: clamp(30px, 4vw, 62px); }
+.grant-questions h2, .grant-enquire h2 { font-size: clamp(1.8rem, 3.1vw, 2.8rem); line-height: 1.1; }
+.grant-questions .questions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; column-gap: clamp(22px, 4vw, 60px); margin-top: 17px; }
+.grant-questions .questions details { margin: 0; border: 0; border-bottom: 1px solid #c7d3cb; }
+.grant-questions .questions summary { min-height: 62px; padding-block: 15px; font-size: clamp(1rem,1.35vw,1.18rem); }
+.grant-enquire-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px 26px; padding: clamp(24px, 3.5vw, 46px); border-radius: 12px 30px 12px 12px; background: #49344f; color: #fff9f3; }
+.grant-enquire h2 { max-width: 28ch; color: inherit; }
+.grant-enquire p { grid-column: 1; max-width: 65ch; color: #f4eaf1; }
+.grant-enquire .wp-block-buttons { grid-column: 2; grid-row: 1 / 3; }
+.grant-enquire .wp-block-button__link { background: #fff2da; color: #42304a; border-radius: 100px; }
+@media (max-width: 760px) {
+  .grant-window { grid-template-columns: 1fr; border-top-right-radius: 28px; }
+  .grant-window-copy { padding: 24px; }
+  .grant-window-picture { min-height: auto; }
+  .grant-window-picture img { aspect-ratio: 2.3; height: auto; }
+  .grant-facts, .grant-questions .questions, .grant-enquire-inner { grid-template-columns: 1fr; }
+  .grant-facts { gap: 15px; }
+  .grant-fact + .grant-fact { border-top: 1px solid #d9cfbd; padding-top: 13px; }
+  .grant-enquire .wp-block-buttons { grid-area: auto; margin-top: 12px; }
+}
 </style>
 </head>
 <body>
@@ -1597,6 +1634,17 @@ a.office-map.map-placeholder[hidden] { display: none; }
 })();
 // Simplified Chinese copy shared by the WordPress theme and static preview.
 window.oneAlphaChinese = {
+  "Caregiver training FAQs": "照护培训常见问题",
+  "The Caregivers Training Grant (CTG) can help pay for your helper to learn the skills your loved one needs at home. The Agency for Integrated Care (AIC) assesses eligibility for approved courses.": "照护者培训补助金（CTG）可协助支付学费，让帮手学习在家照顾您亲人的技能。护联中心（AIC）负责审核获批课程的资助资格。",
+  "Illustration of two women sharing breakfast at home in Singapore.": "插画：两位女士在新加坡的家中共进早餐。",
+  "Who qualifies?": "谁符合申请条件？",
+  "Your helper must be the main caregiver for a Singapore citizen or permanent resident who is 65 or older, or who meets AIC’s disability criteria.": "帮手须是主要照护者。受照护者须是新加坡公民或永久居民，年满 65 岁，或符合护联中心的残障评估条件。",
+  "What will I pay?": "我需要支付多少？",
+  "S$10 minimum": "至少 10 新元",
+  "Each approved course has a co-payment. Ask the provider what you will owe after the available grant balance is applied.": "每项获批课程都有自付费用。请向培训机构确认使用补助金余额后还需支付的金额。",
+  "When should I apply?": "我应何时申请？",
+  "At least 2 weeks before": "至少提前两周",
+  "Tell the training provider you want to use the CTG before the course starts. They will help you complete the application.": "请在开课前告诉培训机构您打算使用补助金。他们会协助您完成申请。",
   "What is the Caregivers Training Grant (CTG)?": "什么是照护者培训补助金（CTG）？",
   "The CTG helps pay for approved caregiving courses. The Agency for Integrated Care (AIC) administers the grant. Eligible caregivers can use it to learn skills suited to the person they care for.": "照护者培训补助金由护联中心（AIC）管理，可用于支付获批照护课程的部分费用。符合条件的照护者可选择适合受照护者需要的课程。",
   "Can my domestic helper attend caregiver training?": "我的家务帮手可以参加照护培训吗？",
