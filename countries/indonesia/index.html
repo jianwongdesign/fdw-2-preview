@@ -51,7 +51,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.24.1
+Version: 0.24.2
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -1371,46 +1371,78 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
 .contact-card .contact-portrait img { aspect-ratio: 4/3; object-fit: cover; }
 .contact-card .contact-family h1 { padding-inline: var(--banner-inset); }
 
-/* Home keeps its three slides and their pause and navigation controls. */
+/* Size the homepage opening to its content, including on tall screens. */
+.home-opening {
+  min-height: 0;
+  grid-template-rows: auto auto auto;
+}
 .home-opening .story-cover:has(.banner-captions) {
   width: var(--banner-width);
-  margin: var(--banner-space) auto;
+  margin: clamp(16px, 1.6vw, 24px) auto 8px;
   padding: 0;
+  min-height: 0;
   grid-template-columns: minmax(0,1fr) minmax(0,1.04fr);
-  grid-template-rows: minmax(240px,1fr) auto;
-  align-content: stretch;
+  grid-template-rows: auto;
+  align-content: start;
   gap: 0;
   overflow: hidden;
   border-radius: var(--banner-corners);
   background: var(--banner-paper);
 }
 .home-opening .story-cover .banner-captions {
-  grid-area: 1 / 1 / 3 / 2;
+  grid-area: 1 / 1;
   align-self: center;
-  padding: var(--banner-inset);
+  margin: 0;
+  padding: clamp(20px, 2vw, 32px) clamp(20px, 2.8vw, 42px);
 }
 .home-opening .story-cover .banner-captions :is(h1,h2) {
-  font-size: var(--banner-title);
+  font-size: clamp(1.85rem, 3.35vw, 3.2rem);
   line-height: 1.07;
   color: var(--banner-ink);
+}
+.home-opening .story-cover .banner-copy > p {
+  max-width: 52ch;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 .home-opening .story-cover .story-gallery {
   grid-area: 1 / 2;
   align-self: stretch;
   height: auto;
+  min-height: 0;
   margin: 0;
   border-radius: 0;
   box-shadow: none;
 }
 .home-opening .story-cover .banner-controls {
-  grid-area: 2 / 2;
-  align-self: stretch;
-  background: var(--banner-paper);
+  grid-area: 1 / 2;
+  place-self: end center;
+  z-index: 2;
+  display: flex;
+  gap: 2px;
+  margin: 0 8px 10px;
+  padding: 3px;
+  background: #fffaf4;
+  border-radius: 32px;
+  box-shadow: 0 1px 8px #28323f33;
+}
+.home-opening .story-cover .banner-page {
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px clamp(12px, 1.15vw, 18px);
+  border: 0;
+  border-radius: 24px;
+  font-size: .875rem;
+}
+.home-opening .banner-page[aria-current=true] { color: #fff; background: #624577; }
+.home-opening .banner-page:focus-visible { outline: 2px solid #253e59; outline-offset: -3px; }
+.home-opening .banner-page[aria-current=true]:focus-visible { outline-color: white; }
+@media (forced-colors: active) {
+  .home-opening .banner-page[aria-current=true] { border: 2px solid Highlight; }
 }
 
 @media (max-width: 760px) {
-  .family-banner, .journal-opening.family-banner.has-cover,
-  .home-opening .story-cover:has(.banner-captions) { grid-template-columns: minmax(0,1fr); }
+  .family-banner, .journal-opening.family-banner.has-cover { grid-template-columns: minmax(0,1fr); }
   .family-banner > .family-banner-art {
     grid-area: auto;
     min-height: 0;
@@ -1420,11 +1452,19 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
   .training-benefits.wrap, .training-benefits.wrap .hiring-support { grid-template-columns: 1fr; gap: 8px; }
   .training-benefits.wrap { gap: 12px; }
   .contact-card .contact-family h1 { font-size: clamp(1.5rem,5vw,2.2rem); padding-inline: 20px 0; }
-  .home-opening .story-cover:has(.banner-captions) { grid-template-rows: auto auto auto; }
-  .home-opening .story-cover .banner-captions { grid-area: 1 / 1; row-gap: 12px; }
-  .home-opening .story-cover .story-gallery { grid-area: 2 / 1; aspect-ratio: 1.9; min-height: 0; }
-  .home-opening .story-cover .banner-controls { grid-area: 3 / 1; grid-auto-flow: column; grid-template-columns: repeat(3,1fr) auto; }
-  .home-opening .story-cover .banner-page { min-height: 44px; }
+}
+@media (max-width: 700px) {
+  .home-opening .story-cover:has(.banner-captions) {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto auto;
+  }
+  .home-opening .story-cover .banner-captions { padding: 20px; }
+  .home-opening .story-cover .banner-captions em { display: inline; }
+  .home-opening .story-cover .story-gallery {
+    grid-area: 2 / 1;
+    height: clamp(154px, 43vw, 240px);
+  }
+  .home-opening .story-cover .banner-controls { grid-area: 2 / 1; margin-bottom: 6px; }
 }
 </style>
 </head>
