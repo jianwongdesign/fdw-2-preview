@@ -51,7 +51,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.24.3
+Version: 0.24.4
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -1371,22 +1371,22 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
 .contact-card .contact-portrait img { aspect-ratio: 4/3; object-fit: cover; }
 .contact-card .contact-family h1 { padding-inline: var(--banner-inset); }
 
-/* Let the opening fill the viewport while the banner keeps its content height. */
+/* The illustration takes the spare viewport height. The evidence below stays together. */
 .home-opening {
-  grid-template-rows: auto auto auto;
-  align-content: space-between;
+  grid-template-rows: minmax(max-content, 1fr) auto auto;
+  align-content: stretch;
 }
 .home-opening .story-cover:has(.banner-captions) {
   width: var(--banner-width);
-  margin: clamp(16px, 1.6vw, 24px) auto 8px;
+  margin: clamp(16px, 1.6vw, 24px) auto 0;
   padding: 0;
   min-height: 0;
   grid-template-columns: minmax(0,1fr) minmax(0,1.04fr);
   grid-template-rows: auto;
-  align-content: start;
+  align-content: stretch;
   gap: 0;
   overflow: hidden;
-  border-radius: var(--banner-corners);
+  border-radius: 8px 32px 0 0;
   background: var(--banner-paper);
 }
 .home-opening .story-cover .banner-captions {
@@ -1456,15 +1456,33 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
 @media (max-width: 700px) {
   .home-opening .story-cover:has(.banner-captions) {
     grid-template-columns: minmax(0,1fr);
-    grid-template-rows: auto auto;
+    grid-template-rows: auto minmax(154px, 1fr);
   }
   .home-opening .story-cover .banner-captions { padding: 20px; }
   .home-opening .story-cover .banner-captions em { display: inline; }
   .home-opening .story-cover .story-gallery {
     grid-area: 2 / 1;
-    height: clamp(154px, 43vw, 240px);
+    min-height: clamp(154px, 43vw, 240px);
   }
   .home-opening .story-cover .banner-controls { grid-area: 2 / 1; margin-bottom: 6px; }
+}
+
+/* In a tall window, give the artwork a wide frame below the introduction. */
+@media (min-width: 701px) and (max-aspect-ratio: 5/4) and (min-height: 760px),
+       (min-width: 701px) and (min-height: 1080px) {
+  .home-opening .story-cover:has(.banner-captions) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(260px, 1fr);
+  }
+  .home-opening .story-cover .banner-captions { grid-area: 1 / 1; }
+  .home-opening .banner-captions .banner-copy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+    column-gap: clamp(20px, 3vw, 48px);
+  }
+  .home-opening .banner-copy :is(h1, h2) { grid-area: 1 / 1 / span 3 / 2; }
+  .home-opening .banner-copy > :is(p, ul, .story-actions) { grid-column: 2; }
+  .home-opening .story-cover :is(.story-gallery, .banner-controls) { grid-area: 2 / 1; }
 }
 </style>
 </head>
@@ -2328,7 +2346,6 @@ window.oneAlphaChinese = {
   "Need a helper sooner? Consider transfer helpers who are already in Singapore and may be available for a faster placement.": "希望帮手能尽早到职？您可考虑已在新加坡的转雇女佣，她们有机会更快到您家工作。",
   "Find Out More": "了解更多",
   "View Maid Nationalities": "查看女佣来源地",
-  "Pause logo scrolling": "暂停标志滚动",
   "Helper shortlisting": "筛选女佣人选",
   "Interview support": "面试安排与指导",
   "Caregiver courses": "照护培训课程",

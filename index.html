@@ -51,7 +51,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.24.3
+Version: 0.24.4
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -1714,49 +1714,52 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
   }
   .home-opening .story-gallery { min-height: clamp(190px,min(30vw,36svh),23rem); }
   .home-opening .story-origins { display: grid; align-items: center; }
-  .home-opening .recognition-group { align-self: center; }
 }
-.home-press {
-  width: min(90%,78rem); display: grid; align-items: center;
-  grid-template-columns: minmax(0, .83fr) minmax(0,1.17fr); gap: clamp(12px,2vw,30px);
-  padding-block: clamp(10px,1.6vh,20px);
+.home-opening .home-press {
+  width: var(--banner-width);
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  column-gap: clamp(20px, 3vw, 48px);
+  margin: 0 auto;
+  padding: 16px clamp(16px, 2.8vw, 42px) 20px;
+  background: #fffdf9;
+  border: 1px solid #e3d9cb;
+  border-top: 0;
+  border-radius: 0 0 24px 12px;
 }
-.recognition-group { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: clamp(8px,1vw,16px); min-width: 0; }
-.recognition-group + .recognition-group { border-inline-start: 1px solid #d1c3d5; padding-inline-start: clamp(12px,2vw,30px); }
-.home-press h2 { margin: 0; color: #324d70; font-size: clamp(.95rem,1.24vw,1.2rem); font-weight: 650; line-height: 1.15; }
-.recognition-scroll { min-width: 0; display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; }
-.recognition-scroll::-webkit-scrollbar { display: none; }
-.recognition-scroll > * { flex: 0 0 100%; min-width: 0; }
+.home-press .recognition-group { display: grid; gap: 8px; min-width: 0; }
+.home-press h2 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.25; color: #324d70; }
 .home-press .press-logos { margin: 0; gap: 8px; }
-.home-press .publisher-mark a { height: 52px; min-height: 44px; padding: 6px 8px; border-radius: 8px; }
+.home-press .publisher-mark a { height: 48px; min-height: 44px; padding: 6px 10px; border-radius: 8px; }
 .home-press .publisher-mark img { width: 100%; height: 100%; object-fit: contain; }
 .home-press .accreditation-logos {
-  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.4fr));
-  align-items: center; gap: clamp(6px,1vw,14px); margin: 0; padding: 3px 8px;
-  background: white; border: 1px solid #dbd2dd; border-radius: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) repeat(2, minmax(0, 1.5fr));
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 .home-press .accreditation-logos > figure { width: auto; min-width: 0; margin: 0; }
-.home-press .accreditation-logos img { height: 44px; width: 100%; object-fit: contain; }
-.home-press .recognition-scroll > [aria-hidden], .recognition-motion { display: none; }
-@media (max-width: 820px) {
-  .home-press { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr) auto; gap: clamp(5px,1.5vw,12px); }
-  .home-press:not(:has(.recognition-motion)), .home-press:has(.recognition-motion[hidden]) { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
-  .recognition-group { grid-template-columns: minmax(0,1fr); gap: 4px; align-self: start; }
-  .recognition-group + .recognition-group { padding-inline-start: clamp(6px,1.5vw,12px); }
-  .home-press h2 { font-size: clamp(.8rem,2.4vw,1rem); }
-  .recognition-scroll { mask-image: linear-gradient(to right,transparent,#000 3px,#000 calc(100% - 3px),transparent); }
-  .recognition-scroll > * { flex-basis: max(100%,var(--strip-width)); }
-  .home-press .press-logos { --strip-width: 218px; }
-  .home-press .accreditation-logos { --strip-width: 330px; padding-block: 2px; }
-  .home-press .accreditation-logos img { height: 38px; }
-  .home-press .publisher-mark a { height: 44px; }
+.home-press .accreditation-logos img { width: 100%; height: 48px; object-fit: contain; }
+.home-opening > .story-origins { background: transparent; }
+.home-opening .agency-record.wrap {
+  width: var(--banner-width);
+  margin: 0 auto;
+  padding-block: clamp(16px, 1.6vw, 24px);
 }
-@media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
-  .home-press .recognition-scroll.is-moving > [aria-hidden] { display: grid; }
-  .recognition-motion:not([hidden]) { display: grid; place-items: center; flex: none; width: 44px; height: 44px;
-    border: 1px solid #d9cfd5; border-radius: 50%; background: transparent; color: #624475; cursor: pointer; }
-  .recognition-motion::before { content: ""; height: 12px; width: 9px; box-sizing: border-box; border-inline: 3px solid; }
-  .recognition-motion[aria-pressed="true"]::before { width: 0; height: 0; border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: currentColor; }
+@media (max-width: 700px) {
+  .home-opening .home-press { grid-template-columns: 1fr; row-gap: 16px; }
+  .home-press .press-logos { max-width: 26rem; }
+}
+@media (max-width: 440px) {
+  .home-press .accreditation-logos { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px 12px; }
+  .home-press .accreditation-logos > figure { grid-column: span 2; }
+  .home-press .accreditation-logos > figure:nth-child(n+4) { grid-column: span 3; }
+  .home-press .accreditation-logos img { height: 40px; }
 }
 @media (max-width: 700px) {
   .home-opening {
@@ -1769,7 +1772,6 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
   .home-opening .story-cover-photo { height: auto; min-height: 130px; }
   .home-opening .banner-captions { row-gap: 8px; }
   .home-opening .banner-captions .banner-copy > p { line-height: 1.4; }
-  .home-press { padding-block: 10px; }
   .home-opening .agency-record { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding-block: 12px; }
   .home-opening .record-intro { grid-column: 1/-1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 10px; padding: 0; }
   .home-opening .record-intro h2 { font-size: 1.18rem; }
@@ -1814,7 +1816,6 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
 }
 
 @media (max-width: 700px) and (max-height: 730px) {
-  .home-press { padding-block: 5px; }
   .home-opening .story-cover:has(.banner-captions) { padding-inline: 4.5%; padding-bottom: 8px; }
 }
 @media (max-width: 390px) and (max-height: 680px) {
@@ -1826,7 +1827,6 @@ body:not(.editor-styles-wrapper) .story-cover[data-gallery] .banner-copy.is-curr
 
 @media (max-width: 360px) and (max-height: 600px) {
   .home-opening .story-cover:has(.banner-captions) { padding: 2px 3.75% 3px; row-gap: 3px; }
-  .home-press { padding-block: 2px; }
   .home-opening .agency-record { gap: 3px; padding-block: 3px; }
   .home-opening .banner-captions { row-gap: 2px; }
   .home-opening .banner-captions .banner-copy > p { font-size: .9375rem; line-height: 1.35; }
@@ -1955,22 +1955,22 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
 .contact-card .contact-portrait img { aspect-ratio: 4/3; object-fit: cover; }
 .contact-card .contact-family h1 { padding-inline: var(--banner-inset); }
 
-/* Let the opening fill the viewport while the banner keeps its content height. */
+/* The illustration takes the spare viewport height. The evidence below stays together. */
 .home-opening {
-  grid-template-rows: auto auto auto;
-  align-content: space-between;
+  grid-template-rows: minmax(max-content, 1fr) auto auto;
+  align-content: stretch;
 }
 .home-opening .story-cover:has(.banner-captions) {
   width: var(--banner-width);
-  margin: clamp(16px, 1.6vw, 24px) auto 8px;
+  margin: clamp(16px, 1.6vw, 24px) auto 0;
   padding: 0;
   min-height: 0;
   grid-template-columns: minmax(0,1fr) minmax(0,1.04fr);
   grid-template-rows: auto;
-  align-content: start;
+  align-content: stretch;
   gap: 0;
   overflow: hidden;
-  border-radius: var(--banner-corners);
+  border-radius: 8px 32px 0 0;
   background: var(--banner-paper);
 }
 .home-opening .story-cover .banner-captions {
@@ -2040,15 +2040,33 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
 @media (max-width: 700px) {
   .home-opening .story-cover:has(.banner-captions) {
     grid-template-columns: minmax(0,1fr);
-    grid-template-rows: auto auto;
+    grid-template-rows: auto minmax(154px, 1fr);
   }
   .home-opening .story-cover .banner-captions { padding: 20px; }
   .home-opening .story-cover .banner-captions em { display: inline; }
   .home-opening .story-cover .story-gallery {
     grid-area: 2 / 1;
-    height: clamp(154px, 43vw, 240px);
+    min-height: clamp(154px, 43vw, 240px);
   }
   .home-opening .story-cover .banner-controls { grid-area: 2 / 1; margin-bottom: 6px; }
+}
+
+/* In a tall window, give the artwork a wide frame below the introduction. */
+@media (min-width: 701px) and (max-aspect-ratio: 5/4) and (min-height: 760px),
+       (min-width: 701px) and (min-height: 1080px) {
+  .home-opening .story-cover:has(.banner-captions) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(260px, 1fr);
+  }
+  .home-opening .story-cover .banner-captions { grid-area: 1 / 1; }
+  .home-opening .banner-captions .banner-copy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+    column-gap: clamp(20px, 3vw, 48px);
+  }
+  .home-opening .banner-copy :is(h1, h2) { grid-area: 1 / 1 / span 3 / 2; }
+  .home-opening .banner-copy > :is(p, ul, .story-actions) { grid-column: 2; }
+  .home-opening .story-cover :is(.story-gallery, .banner-controls) { grid-area: 2 / 1; }
 }
 </style>
 </head>
@@ -2850,79 +2868,8 @@ document.querySelectorAll('.featured-reviews').forEach(track => {
     layout();
 });
 
-/* Both mobile logo strips share a pause control. Their labels stay in place. */
-document.querySelectorAll('.home-press').forEach(section => {
-    const strips = Array.from(section.querySelectorAll('.recognition-scroll'), viewport => {
-        const row = viewport.firstElementChild;
-        const repeat = row.cloneNode(true);
-        repeat.setAttribute('aria-hidden', 'true');
-        repeat.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
-        viewport.append(repeat);
-        return {viewport, row, width: 0, position: 0, moving: false};
-    });
-    if (!strips.length) return;
-    const control = document.createElement('button');
-    control.type = 'button';
-    control.className = 'recognition-motion';
-    control.setAttribute('aria-label', 'Pause logo scrolling');
-    control.setAttribute('aria-pressed', 'false');
-    section.append(control);
-
-    const motion = matchMedia('(max-width: 820px) and (prefers-reduced-motion: no-preference)');
-    let visible = false;
-    let paused = false;
-    let frame = 0;
-    let previousTime = 0;
-
-    function advance(now) {
-        const elapsed = previousTime ? Math.min(now - previousTime, 64) : 0;
-        previousTime = now;
-        for (const strip of strips) {
-            if (!strip.moving) continue;
-            strip.position = (strip.position + elapsed * .032) % strip.width;
-            strip.viewport.scrollLeft = strip.position;
-        }
-        frame = requestAnimationFrame(advance);
-    }
-
-    function sync() {
-        cancelAnimationFrame(frame);
-        for (const strip of strips) {
-            strip.width = strip.row.getBoundingClientRect().width;
-            strip.moving = motion.matches && strip.width > strip.viewport.clientWidth + 1;
-            strip.viewport.classList.toggle('is-moving', strip.moving);
-            strip.position = strip.viewport.scrollLeft;
-        }
-        control.hidden = !strips.some(strip => strip.moving);
-        if (control.hidden || !visible || paused || document.hidden) return;
-        previousTime = 0;
-        frame = requestAnimationFrame(advance);
-    }
-
-    function setPaused(value) {
-        paused = value;
-        control.setAttribute('aria-pressed', String(value));
-        sync();
-    }
-
-    control.addEventListener('click', () => setPaused(!paused));
-    const resize = new ResizeObserver(sync);
-    for (const {viewport} of strips) {
-        resize.observe(viewport);
-        for (const event of ['pointerdown','wheel','focusin']) {
-            viewport.addEventListener(event, () => { if (motion.matches) setPaused(true); }, {passive: true});
-        }
-    }
-    motion.addEventListener('change', sync);
-    document.addEventListener('visibilitychange', sync);
-    new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        sync();
-    }).observe(section);
-});
-
 // Give keyboard users the same horizontal scrolling available by touch.
-document.querySelectorAll('.recognition-scroll, .agency-pillars, .featured-reviews').forEach((track, index) => {
+document.querySelectorAll('.agency-pillars, .featured-reviews').forEach((track, index) => {
     const heading = track.parentElement.querySelector('h2') || track.closest('section')?.querySelector('h2');
     if (heading) {
         if (!heading.id) heading.id = 'home-scroll-heading-' + index;
@@ -3570,7 +3517,6 @@ window.oneAlphaChinese = {
   "Need a helper sooner? Consider transfer helpers who are already in Singapore and may be available for a faster placement.": "希望帮手能尽早到职？您可考虑已在新加坡的转雇女佣，她们有机会更快到您家工作。",
   "Find Out More": "了解更多",
   "View Maid Nationalities": "查看女佣来源地",
-  "Pause logo scrolling": "暂停标志滚动",
   "Helper shortlisting": "筛选女佣人选",
   "Interview support": "面试安排与指导",
   "Caregiver courses": "照护培训课程",
