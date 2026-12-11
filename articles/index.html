@@ -51,7 +51,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.24.2
+Version: 0.24.3
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -1507,10 +1507,10 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
 .contact-card .contact-portrait img { aspect-ratio: 4/3; object-fit: cover; }
 .contact-card .contact-family h1 { padding-inline: var(--banner-inset); }
 
-/* Size the homepage opening to its content, including on tall screens. */
+/* Let the opening fill the viewport while the banner keeps its content height. */
 .home-opening {
-  min-height: 0;
   grid-template-rows: auto auto auto;
+  align-content: space-between;
 }
 .home-opening .story-cover:has(.banner-captions) {
   width: var(--banner-width);
