@@ -51,7 +51,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.24.7
+Version: 0.24.8
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -65,7 +65,8 @@ License: GNU General Public License v2 or later
 }
 :root, .editor-styles-wrapper {
   --masthead-height: 72px;
-  --section-follow-top: calc(var(--wp-admin--admin-bar--height, 0px) + 24px);
+  --masthead-top: var(--wp-admin--admin-bar--height, 0px);
+  --section-follow-top: calc(var(--masthead-top) + var(--masthead-height) + 24px);
   --feedback-time: 160ms;
   --feedback-ease: cubic-bezier(.2,.7,.25,1);
   --paper: #faf9f5;
@@ -100,7 +101,7 @@ a:hover { text-decoration-thickness: 2px; }
 a:focus-visible,button:focus-visible,summary:focus-visible { outline: 3px solid #ca6035; outline-offset: 4px; }
 ::selection { color: #fff; background: var(--blue); }
 .wrap { width: min(90%,87rem); margin-inline: auto; }
-:where(main [id]) { scroll-margin-block-start: var(--section-follow-top); }
+:where(main [id]) { scroll-margin-block-start: 24px; }
 .wp-site-blocks > * { margin-block-start: 0; }
 .masthead { display: flex; align-items: center; gap: clamp(18px,3.4vw,54px); min-height: var(--masthead-height); }
 .brand-logo { width: 149px; flex: none; }
@@ -753,6 +754,14 @@ header:has(> .masthead) {
   background: #fff;
   color: var(--ink);
 }
+@media screen {
+  html { scroll-padding-block-start: calc(var(--masthead-top) + var(--masthead-height)); }
+  header:has(> .masthead) { position: sticky; inset-block-start: var(--masthead-top); }
+}
+/* On phones the WordPress toolbar scrolls away with the document. */
+@media screen and (max-width: 600px) {
+  :root { --masthead-top: 0px; }
+}
 .masthead.wrap {
   --sans: Arial, Helvetica, sans-serif;
   --action-lift: 0px;
@@ -999,6 +1008,7 @@ html:has(.testimonial-reader[open]) { overflow: hidden; }
 :is(.care-section,.infant-section) h2 { color: #304b6d; font-size: clamp(1.85rem,3vw,3rem); }
 :is(.care-hero-photo,.infant-hero-photo) img { width: 100%; display: block; aspect-ratio: 3/2; object-fit: cover; border-radius: 10px 54px 10px 54px; }
 :is(.care-intro,.care-section,.infant-intro,.infant-section) p { margin-top: 12px; max-width: 60ch; }
+.care-assistance .care-section > p { max-width: none; }
 :is(.care-intro,.care-section,.infant-intro,.infant-section) .wp-block-buttons { margin-top: 20px; }
 :is(.care-intro,.care-section,.infant-intro,.infant-section) .wp-block-button__link { background: #624577; border-radius: 24px; }
 :is(.care-assistance,.infant-assistance) { background: #f3eef4; }
@@ -1362,7 +1372,7 @@ a.office-map.map-placeholder[hidden] { display: none; }
 .journal-contents a:hover { text-decoration: underline; }
 .journal-body { width: 100%; max-width: 65ch; min-width: 0; margin-inline: auto; font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.72; overflow-wrap: anywhere; }
 .journal-body > * + *, .journal-body :is(.journal-zh,.journal-en) > * + * { margin-block-start: 1em; }
-.journal-body h2, .journal-body h3 { margin-block: 1.4em .55em; scroll-margin-top: var(--section-follow-top, 24px); }
+.journal-body h2, .journal-body h3 { margin-block: 1.4em .55em; scroll-margin-top: 24px; }
 .journal-body h2 { color: var(--journal-plum); font: 400 clamp(1.75rem, 2.6vw, 2.25rem)/1.15 var(--journal-serif); letter-spacing: -.025em; }
 .journal-body h3 { font-size: 1.35rem; line-height: 1.25; }
 .journal-body > :first-child, .journal-body :is(.journal-zh,.journal-en) > :first-child { margin-top: 0; }
@@ -1466,6 +1476,8 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
   object-fit: cover;
   object-position: center;
 }
+.care-intro .family-banner-art img, .care-elder .care-photo img { object-position: 46% 4%; }
+.infant-intro .family-banner-art img, .care-infant .care-photo img { object-position: 68% 48%; }
 .grant-overview .family-banner { border-radius: 8px 32px 0 0; }
 .grant-overview.wrap { padding-top: var(--banner-space); }
 .grant-facts { background: #f2eee7; }
@@ -1687,7 +1699,7 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
 <div class="wp-block-group footer-bar">
 <p class="agency-channels"><a href="https://wa.me/6588832566">WhatsApp</a> <a href="https://www.instagram.com/1.alphaemploymentagency/">Instagram</a> <a href="https://www.facebook.com/profile.php?id=100088337870947">Facebook</a> <a href="https://share.google/cA7vHMlhRLJ0Vrem0">Google reviews</a> <a href="../privacy-policy/index.html">Privacy Policy</a> <a href="../terms-of-use/index.html">Terms of Use</a> <a href="#cookie-settings" data-cookie-settings hidden>Cookie settings</a></p>
 <p><a href="https://adcendes.com.sg/">Design by AdCendes</a></p>
-<p><a href="#page-top">Back to top</a></p>
+<p><a href="#">Back to top</a></p>
 </div>
 </div>
 </div>
@@ -1981,6 +1993,10 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
 })();
 // Simplified Chinese copy shared by the WordPress theme and static preview.
 window.oneAlphaChinese = {
+  "A baby rests against his mother’s shoulder as she holds him close.": "宝宝依偎在妈妈的肩头。",
+  "A baby in his mother’s arms": "妈妈怀里的宝宝",
+  "A woman holds her seated mother’s hand beside a living room sofa.": "女儿在客厅沙发旁握着母亲的手。",
+  "An afternoon together at home": "居家陪伴的午后",
   "Preparing a family meal": "准备家庭餐点",
   "Companionship at home": "居家陪伴",
   "Meeting a domestic helper": "与家务帮手见面",
@@ -2971,7 +2987,7 @@ window.oneAlphaChinese = {
   "Helping Your Loved Ones Age Comfortably at Home": "让长辈在家安心养老",
   "Caring for elderly family members can be challenging, especially when balancing work and family commitments. Find a suitable helper to provide daily assistance, companionship and support for your loved ones.": "照顾年长的家人并不容易，尤其是需要兼顾工作与家庭的时候。寻找一位合适的家务帮手，为长辈提供日常协助、陪伴与支持。",
   "Everyday Care and Support for Your Loved Ones": "为长辈提供日常照护与支持",
-  "From personal care to daily household routines, our helpers can provide practical assistance to help your elderly family members feel comfortable and supported at home.": "从个人护理到日常家务，帮手都可以搭把手，让家中长辈住得舒适，也有人照应。",
+  "Our helpers assist with personal care and daily routines so your loved ones can feel comfortable at home.": "帮手协助长辈打理个人起居和日常生活，让他们在家住得舒适。",
   "Personal Care": "个人护理",
   "Assist with bathing, grooming and daily personal hygiene.": "协助长辈洗澡、梳洗和保持日常个人卫生。",
   "Mobility Support": "行动协助",
