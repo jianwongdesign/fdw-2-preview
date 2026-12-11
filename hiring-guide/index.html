@@ -51,7 +51,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.23.2
+Version: 0.24.0
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -230,7 +230,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline: 3px solid 
 }
 .region-media { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 15px 15px 0 0; }
 .region-media .region-photo,.region-photo img { display: block; width: 100%; height: 100%; }
-.region-photo img { object-fit: cover; object-position: center 16%; }
+.region-photo img { object-fit: cover; object-position: center 40%; }
 .region-card:has(a:focus-visible) { border-color: #795185; }
 @media (hover: hover) and (pointer: fine) {
   .region-card:has(a:hover) { border-color: #ab93b5; box-shadow: 0 5px 16px rgb(64 43 74 / 10%); }
@@ -331,7 +331,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline: 3px solid 
   }
   .region-media { grid-row: 1 / 4; aspect-ratio: auto; min-height: 100%; border-radius: 15px 0 0 15px; }
   .region-media .region-photo { position: absolute; inset: 0; }
-  .region-philippines .region-photo img { object-position: 55% center; }
+  .region-indonesia .region-photo img { object-position: 36% center; }
+  .region-mizoram .region-photo img { object-position: 65% center; }
   .region-media .region-flag { left: 8px; bottom: 8px; }
   .region-card h3 { margin: 12px 10px 0 0; }
   .region-card .region-topics { margin: 0 8px 0 0; gap: 4px; }
@@ -1246,6 +1247,185 @@ a.office-map.map-placeholder[hidden] { display: none; }
   .grant-fact + .grant-fact { border-top: 1px solid #d9cfbd; padding-top: 13px; }
   .grant-enquire .wp-block-buttons { grid-area: auto; margin-top: 12px; }
 }
+/* Shared opening styles for the public pages and their editable WordPress blocks. */
+:root {
+  --banner-paper: #f5ebd9;
+  --banner-ink: #253e59;
+  --banner-width: min(90%, 78rem);
+  --banner-space: clamp(20px, 2.6vw, 40px);
+  --banner-inset: clamp(24px, 3.6vw, 54px);
+  --banner-corners: 8px 32px 8px 32px;
+  --banner-title: clamp(2.25rem, 3.55vw, 3.6rem);
+}
+
+.family-banner, .journal-opening.family-banner.has-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--banner-corners);
+  background: var(--banner-paper);
+  color: var(--banner-ink);
+}
+.family-banner.wrap, .grant-overview.wrap, .grant-questions.wrap, .grant-enquire.wrap {
+  width: var(--banner-width);
+}
+main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .family-banner.wrap {
+  margin: var(--banner-space) auto;
+}
+.family-banner > .family-banner-copy {
+  position: static;
+  align-self: center;
+  min-width: 0;
+  padding: var(--banner-inset);
+}
+.family-banner .family-banner-copy :is(h1,h2), .resource-intro h1, .faq-intro h1, .contact-card .contact-family h1 {
+  max-width: 21ch;
+  margin-block: 0;
+  color: var(--banner-ink);
+  font: 650 var(--banner-title)/1.07 var(--sans);
+  letter-spacing: -.035em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.family-banner-copy > p, .family-banner .journal-deck {
+  max-width: 48ch;
+  margin: 14px 0 0;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.family-banner .family-banner-copy .wp-block-buttons { margin-top: 20px; }
+.family-banner .wp-block-button__link { background: #624577; color: #fff; border-radius: 2rem; }
+.family-banner .wp-block-button__link:is(:hover,:focus-visible) { background: #493158; color: #fff; }
+.family-banner > .family-banner-art {
+  position: relative;
+  top: auto;
+  align-self: stretch;
+  width: auto;
+  height: auto;
+  min-height: clamp(260px, 26vw, 385px);
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0;
+}
+.family-banner .family-banner-art img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.grant-overview .family-banner { border-radius: 8px 32px 0 0; }
+.grant-overview.wrap { padding-top: var(--banner-space); }
+.grant-facts { background: #f2eee7; }
+.testimonials-hero { background: transparent; display: flow-root; }
+
+.training-benefits.wrap {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: start;
+  gap: 16px clamp(18px,3vw,46px);
+  width: var(--banner-width);
+  margin: 0 auto var(--banner-space);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.training-benefits.wrap h2 { margin: 0; font-size: 1.2rem; color: var(--banner-ink); }
+.training-benefits.wrap .hiring-support {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+.training-benefits.wrap li { padding-block: 0; }
+.training-benefits.wrap li::before { top: .25em; }
+.matching-services.wrap { width: var(--banner-width); margin: 0 auto; }
+
+/* Readers can reach a search field, a policy or a contact form directly from its opening. */
+.resource-intro, .faq-heading {
+  padding: var(--banner-inset);
+  border-radius: var(--banner-corners);
+  background: var(--banner-paper);
+}
+.resource-intro > p { margin: 12px 0 0; max-width: 64ch; font-size: 1rem; line-height: 1.55; }
+.article-index, .faq-page.wrap, .journal-story { width: var(--banner-width); padding-top: var(--banner-space); }
+.article-index > .resource-intro { margin-bottom: var(--banner-space); }
+.policy-page { width: var(--banner-width); max-width: none; margin: var(--banner-space) auto; }
+.policy-page > :not(.resource-intro) { width: min(100%, 46rem); margin-inline: auto; }
+.policy-page > .resource-intro > :is(h1,p) { margin-left: 0; }
+.policy-page > .resource-intro { margin-bottom: var(--banner-space); }
+.journal-opening.family-banner .journal-context { margin-bottom: 14px; color: #60456d; }
+.journal-opening.family-banner .journal-topic { color: inherit; }
+.journal-opening.family-banner:not(.has-cover) { grid-template-columns: 1fr; }
+.contact-card.wrap { width: var(--banner-width); border-radius: var(--banner-corners); margin: var(--banner-space) auto; }
+.contact-card .contact-family { color: var(--banner-ink); background: var(--banner-paper); }
+.contact-card .contact-portrait img { aspect-ratio: 4/3; object-fit: cover; }
+.contact-card .contact-family h1 { padding-inline: var(--banner-inset); }
+
+/* Home keeps its three slides and their pause and navigation controls. */
+.home-opening .story-cover:has(.banner-captions) {
+  width: var(--banner-width);
+  margin: var(--banner-space) auto;
+  padding: 0;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.04fr);
+  grid-template-rows: minmax(240px,1fr) auto;
+  align-content: stretch;
+  gap: 0;
+  overflow: hidden;
+  border-radius: var(--banner-corners);
+  background: var(--banner-paper);
+}
+.home-opening .story-cover .banner-captions {
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: center;
+  padding: var(--banner-inset);
+}
+.home-opening .story-cover .banner-captions :is(h1,h2) {
+  font-size: var(--banner-title);
+  line-height: 1.07;
+  color: var(--banner-ink);
+}
+.home-opening .story-cover .story-gallery {
+  grid-area: 1 / 2;
+  align-self: stretch;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.home-opening .story-cover .banner-controls {
+  grid-area: 2 / 2;
+  align-self: stretch;
+  background: var(--banner-paper);
+}
+
+@media (max-width: 760px) {
+  .family-banner, .journal-opening.family-banner.has-cover,
+  .home-opening .story-cover:has(.banner-captions) { grid-template-columns: minmax(0,1fr); }
+  .family-banner > .family-banner-art {
+    grid-area: auto;
+    min-height: 0;
+    aspect-ratio: 1.9;
+  }
+  .family-banner .family-banner-copy { grid-area: auto; }
+  .training-benefits.wrap, .training-benefits.wrap .hiring-support { grid-template-columns: 1fr; gap: 8px; }
+  .training-benefits.wrap { gap: 12px; }
+  .contact-card .contact-family h1 { font-size: clamp(1.5rem,5vw,2.2rem); padding-inline: 20px 0; }
+  .home-opening .story-cover:has(.banner-captions) { grid-template-rows: auto auto auto; }
+  .home-opening .story-cover .banner-captions { grid-area: 1 / 1; row-gap: 12px; }
+  .home-opening .story-cover .story-gallery { grid-area: 2 / 1; aspect-ratio: 1.9; min-height: 0; }
+  .home-opening .story-cover .banner-controls { grid-area: 3 / 1; grid-auto-flow: column; grid-template-columns: repeat(3,1fr) auto; }
+  .home-opening .story-cover .banner-page { min-height: 44px; }
+}
 </style>
 </head>
 <body>
@@ -1779,6 +1959,19 @@ a.office-map.map-placeholder[hidden] { display: none; }
 })();
 // Simplified Chinese copy shared by the WordPress theme and static preview.
 window.oneAlphaChinese = {
+  "A helper and a child read a picture book together.": "帮手与孩子一起阅读绘本。",
+  "A helper and an employer discuss a household schedule.": "帮手与雇主一起讨论家中的日程安排。",
+  "A helper and a grandmother talk beside an open window.": "帮手与祖母在窗边交谈。",
+  "A helper joins a video interview from a home in Mizoram.": "一位帮手在米佐拉姆邦的家中参加视频面试。",
+
+  "A family member and a helper speak with an agency consultant.": "雇主与帮手正和中介顾问交谈。",
+  "A senior and a helper pot a young plant together.": "长者与帮手一起种植幼苗。",
+  "Two women prepare vegetables together in a Singapore kitchen.": "两位女士在新加坡家中的厨房一起准备蔬菜。",
+  "A family discusses a training calendar at home.": "一家人在家中商量培训日程。",
+  "A trainer and a helper discuss a care routine with a seated senior.": "培训导师和帮手正与一位坐着的长者讨论日常照护。",
+  "A helper cradles an infant while the mother sits nearby.": "帮手抱着婴儿，妈妈坐在一旁。",
+
+  "From shortlisting helpers to arranging interviews and preparing for arrival, our team guides your family through each step.": "从筛选帮手、安排面试到准备迎接帮手到来，我们的团队会陪同您的家人完成每一步。",
   "Caregiver training FAQs": "照护培训常见问题",
   "The Caregivers Training Grant (CTG) can help pay for your helper to learn the skills your loved one needs at home. The Agency for Integrated Care (AIC) assesses eligibility for approved courses.": "照护者培训补助金（CTG）可协助支付学费，让帮手学习在家照顾您亲人的技能。护联中心（AIC）负责审核获批课程的资助资格。",
   "Illustration of two women sharing breakfast at home in Singapore.": "插画：两位女士在新加坡的家中共进早餐。",
