@@ -51,7 +51,7 @@
 <style>/*
 Theme Name: One Alpha
 Description: Corporate block theme for 1.Alpha Employment Agency.
-Version: 0.23.1
+Version: 0.23.2
 Requires at least: 6.7
 Requires PHP: 7.4
 Text Domain: one-alpha
@@ -1212,7 +1212,7 @@ a.office-map.map-placeholder[hidden] { display: none; }
 
 /* The training pages pair a Singapore household scene with the three decisions families make. */
 .grant-overview.wrap, .grant-questions.wrap, .grant-enquire.wrap { width: min(90%, 74rem); }
-.grant-overview { margin-block-start: clamp(24px, 3vw, 46px); }
+.grant-overview { padding-block-start: clamp(24px, 3vw, 46px); }
 .grant-window { display: grid; grid-template-columns: 1fr 1.04fr; overflow: hidden; border-radius: 12px 48px 0 0; background: #e5eee8; }
 .grant-window-copy { align-self: center; padding: clamp(28px, 4.8vw, 68px); }
 .grant-window-copy :is(h1,h2) { max-width: 16ch; color: #234f48; font-size: clamp(2.35rem,4.2vw,4.2rem); line-height: 1.04; letter-spacing: -.035em; }
@@ -1778,7 +1778,9 @@ This staff changed our perception of helper agency- given the bad experience we 
   });
   dialog.addEventListener('close', () => opener.setAttribute('aria-expanded', 'false'));
   compact.addEventListener('change', () => { if (!compact.matches && dialog.open) dialog.close(); });
-  window.addEventListener('pageshow', () => { if (dialog.open) dialog.close(); });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && dialog.open) dialog.close();
+  });
 })();
 // Simplified Chinese copy shared by the WordPress theme and static preview.
 window.oneAlphaChinese = {
