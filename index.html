@@ -2110,17 +2110,24 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
   .home-opening .banner-captions .story-actions a { font-size: 1rem; min-height: 50px; }
 }
 
-/* Keep both subjects visible when a tall viewport would stretch the photo column. */
-@media (min-width: 701px) and (max-aspect-ratio: 5/4) and (min-height: 760px),
-       (min-width: 701px) and (min-height: 1200px) {
-  .home-opening { min-height: 0; }
-  .home-opening .story-cover:has(.banner-captions) { min-height: clamp(20rem, 34vw, 30rem); }
-}
-
 .home-opening .story-gallery .training-scene img { object-position: 50% 32%; }
 @media (max-width: 700px) {
   .home-opening .story-gallery img { object-position: 50% 36%; }
   .home-opening .story-gallery .training-scene img { object-position: 50% 10%; }
+}
+@media (min-width: 701px) {
+  .home-opening { --opening-space: clamp(14px, calc(6svh - 32px), 28px); }
+  .home-opening .home-press { margin-top: var(--opening-space); }
+  .home-opening .agency-record.wrap { padding-top: var(--opening-space); }
+}
+@media (max-width: 700px) {
+  .home-opening .home-press { margin-top: 24px; }
+  .home-opening .agency-record.wrap { padding-top: 32px; }
+}
+@media (min-width: 701px) and (max-width: 1050px) and (orientation: portrait) {
+  .home-opening .story-cover:has(.banner-captions) {
+    grid-template-columns: minmax(16rem, .77fr) minmax(0, 1.23fr);
+  }
 }
 </style>
 </head>
