@@ -2074,22 +2074,47 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
   .home-opening .story-cover .banner-controls { grid-area: 2 / 1; margin-bottom: 6px; }
 }
 
-/* In a tall window, give the artwork a wide frame below the introduction. */
-@media (min-width: 701px) and (max-aspect-ratio: 5/4) and (min-height: 760px),
-       (min-width: 701px) and (min-height: 1080px) {
+/* Phones use a full-width photograph, a separate row of controls and natural reading height. */
+@media (max-width: 700px) {
+  .home-opening { --banner-width: min(92%, 36rem); grid-template-rows: repeat(4,auto); }
+  .home-opening::before { content: none; }
   .home-opening .story-cover:has(.banner-captions) {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(260px, 1fr);
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: clamp(144px, 40vw, 240px) auto auto;
+    margin-top: 16px;
   }
-  .home-opening .story-cover .banner-captions { grid-area: 1 / 1; }
-  .home-opening .banner-captions .banner-copy {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-    align-items: center;
-    column-gap: clamp(20px, 3vw, 48px);
+  .home-opening .story-cover .story-gallery { grid-area: 1 / 1; min-height: 0; }
+  .home-opening .story-gallery img { object-position: 50% 36%; }
+  .home-opening .story-gallery .training-scene img { object-position: 50% 10%; }
+  .home-opening .story-cover .banner-controls {
+    grid-area: 2 / 1; place-self: stretch; margin: 0;
+    display: grid; grid-template-columns: 1fr 1.1fr 1fr;
+    padding: 0; gap: 0; border-radius: 0; box-shadow: none; background: #fffaf4;
   }
-  .home-opening .banner-copy :is(h1, h2) { grid-area: 1 / 1 / span 3 / 2; }
-  .home-opening .banner-copy > :is(p, ul, .story-actions) { grid-column: 2; }
-  .home-opening .story-cover :is(.story-gallery, .banner-controls) { grid-area: 2 / 1; }
+  .home-opening .story-cover .banner-page {
+    min-height: 56px; padding: 8px 5px; border-radius: 0;
+    white-space: normal; line-height: 1.25; font-weight: 700; text-wrap: balance;
+  }
+  .home-opening .story-cover .banner-arrow { display: none; }
+  .home-opening .story-cover .banner-captions {
+    grid-area: 3 / 1; padding: 26px clamp(18px,5.5vw,32px) 28px;
+  }
+  .home-opening .banner-captions .banner-copy { align-self: stretch; align-content: space-between; gap: 16px; }
+  .home-opening .story-cover .banner-captions :is(h1,h2) { font-size: clamp(1.875rem,8vw,2.45rem); line-height: 1.1; }
+  .home-opening .story-cover .banner-captions em { display: inline; }
+  .home-opening:lang(zh) .story-cover .banner-captions :is(h1,h2) { font-size: min(8vw,2.3rem); line-height: 1.22; }
+  .home-opening:lang(zh) .story-cover .banner-captions em { display: block; }
+  .home-opening .story-cover .banner-copy > p { font-size: 1rem; line-height: 1.55; }
+  .home-opening .banner-checks { display: grid; gap: 8px; font-size: .95rem; }
+  .home-opening .banner-captions .story-actions { grid-template-columns: minmax(0, 20rem); margin-top: 4px; }
+  .home-opening .banner-captions .story-actions a { font-size: 1rem; min-height: 50px; }
+}
+
+/* Keep both subjects visible when a tall viewport would stretch the photo column. */
+@media (min-width: 701px) and (max-aspect-ratio: 5/4) and (min-height: 760px),
+       (min-width: 701px) and (min-height: 1200px) {
+  .home-opening { min-height: 0; }
+  .home-opening .story-cover:has(.banner-captions) { min-height: clamp(20rem, 34vw, 30rem); }
 }
 
 .home-opening .story-gallery .training-scene img { object-position: 50% 32%; }
@@ -2120,11 +2145,11 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
 <h1 class="wp-block-heading">Find the Right Helper <em>for Your Family</em></h1>
 <p>Our maid agency in Bukit Timah helps families across Singapore find a domestic helper for childcare, elderly care and everyday life at home.</p>
 <ul class="wp-block-list banner-checks">
-<li>Helper shortlisting</li>
-<li>Interview support</li>
+<li>Personalised Helper Matching</li>
+<li>Interview &amp; Hiring Guidance</li>
 </ul>
 <div class="wp-block-group story-actions">
-<div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://wa.me/6588832566">Find Your Helper</a></div>
+<div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" data-zh="联系我们" href="contact/index.html#enquiry">Enquire Now</a></div>
 </div>
 </div>
 </div>
@@ -2142,10 +2167,11 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
 </div>
 <div id="banner-care" class="wp-block-group story-cover-type banner-copy">
 <h2 class="wp-block-heading">The Right Support <em>for Your Family</em></h2>
-<p>Find a domestic helper with suitable experience to support your family’s elderly care and infant care needs.</p>
+<p>Find a suitable domestic helper in Singapore for elderly care, infant care and everyday household support. We help match families with helpers based on their needs, preferences and experience.</p>
 <ul class="wp-block-list banner-checks">
-<li>Elderly care</li>
-<li>Infant care</li>
+<li data-zh="长者护理">Elderly Care</li>
+<li data-zh="婴幼儿照护">Infant Care</li>
+<li>Everyday Household Support</li>
 </ul>
 <div class="wp-block-group story-actions">
 <div class="wp-block-buttons"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="services/index.html">Explore Our Services</a></div>
@@ -2677,7 +2703,7 @@ document.querySelectorAll('.story-cover').forEach(cover => {
         const controls = document.createElement('nav');
         controls.className = 'banner-controls';
         controls.setAttribute('aria-label', 'Homepage banners');
-        const topicLabels = {'banner-hiring': 'Hiring', 'banner-training': 'Training', 'banner-care': 'Care'};
+        const topicLabels = {'banner-hiring': 'Hire a Helper', 'banner-training': 'Training & Grant', 'banner-care': 'Care Services'};
         banners.forEach((banner, index) => {
             const button = document.createElement('button');
             button.type = 'button';
@@ -3074,6 +3100,13 @@ if (typeof target === 'string') location.replace(target);
 })();
 // Simplified Chinese copy shared by the WordPress theme and static preview.
 window.oneAlphaChinese = {
+  "Care Services": "照护服务",
+  "Everyday Household Support": "日常家务协助",
+  "Find a suitable domestic helper in Singapore for elderly care, infant care and everyday household support. We help match families with helpers based on their needs, preferences and experience.": "在新加坡寻找合适的家务帮手，为长者护理、婴幼儿照护及日常家务提供支持。我们根据每个家庭的需求、偏好及帮佣的经验，协助寻找合适人选。",
+  "Hire a Helper": "聘请帮佣",
+  "Interview & Hiring Guidance": "面试与聘请指导",
+  "Personalised Helper Matching": "个性化帮佣配对",
+
   "Planning the family routine together": "一起商量家庭日常安排",
   "A helper and a mother discuss the family routine over a notebook at the dining table.": "一位帮佣和一位母亲在餐桌旁翻看笔记本，讨论家中的日常安排。",
   "Practising caregiver skills at home": "在家练习照护技巧",
