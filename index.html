@@ -2116,8 +2116,9 @@ main .family-banner.wrap, #countries.family-banner, .editor-styles-wrapper .fami
   .home-opening .story-gallery .training-scene img { object-position: 50% 10%; }
 }
 @media (min-width: 701px) {
-  .home-opening { --opening-space: clamp(14px, calc(6svh - 32px), 28px); }
-  .home-opening .home-press { margin-top: var(--opening-space); }
+  .home-opening { --opening-space: clamp(14px, calc(13svh - 85px), min(5.5vw, 46px)); }
+  .home-opening .home-press { margin-top: var(--opening-space); padding-block: calc(var(--opening-space) * .8); }
+  .home-opening .record-fact { padding-block: calc(var(--opening-space) * .65); }
   .home-opening .agency-record.wrap { padding-top: var(--opening-space); }
 }
 @media (max-width: 700px) {
